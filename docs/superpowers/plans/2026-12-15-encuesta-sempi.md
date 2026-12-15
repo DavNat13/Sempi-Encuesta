@@ -162,7 +162,7 @@
 ### Task 21: Consultas de estadísticas
 **Archivos:** crear `supabase/migrations/004_estadisticas.sql`, `src/lib/stats/{queries,threshold,words}.ts` y pruebas.
 **Produce:** funciones SQL `stats_resumen`, `stats_edad`, `stats_piezas`, `stats_satisfaccion`, `stats_diario`, todas con `(p_section text, p_from date, p_to date, p_age text)`; `applyMinGroup<T extends {count:number}>(rows: T[], min = 3): T[]`; `wordFrequency(texts: string[]): { word: string; count: number }[]` (sin palabras vacías en español).
-- [ ] Pruebas con datos de prueba conocidos: las cifras coinciden con un conteo manual; filtro con `p_section = "x'; DROP TABLE submissions;--"` se rechaza por Zod antes de llegar a SQL; grupos de 1 o 2 envíos no aparecen; `wordFrequency` ignora "de", "la", "que".
+- [ ] Pruebas con datos de prueba conocidos: las cifras coinciden con un conteo manual; filtro con `p_section = "x'; DROP TABLE submissions;--"` se rechaza por Zod antes de llegar a SQL; grupos de 1 o 2 envíos no aparecen y, si uno se oculta, tampoco se devuelve un total que permita deducirlo por resta (supresión complementaria; `applyMinGroup` debe devolver también `totalVisible: number | null`); `wordFrequency` ignora "de", "la", "que".
 - [ ] Implementar. Commit: `feat: consultas parametrizadas de estadísticas`.
 
 ### Task 22: Interfaz de estadísticas

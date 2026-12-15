@@ -42,7 +42,7 @@ Prioridad: **M** = imprescindible, **D** = deseable. Cada requisito tiene un ide
 | Voz vs texto | Proporción de respuestas por voz y por escrito por pregunta |
 | Calidad de datos | Preguntas más saltadas y tasa de envíos completos |
 
-Reglas: sin página pública; no mostrar un grupo con menos de 3 envíos al filtrar (evita identificar a una pareja); cada gráfico lleva su cifra en texto y es accesible.
+Reglas: sin página pública; no mostrar un grupo con menos de 3 envíos al filtrar (evita identificar a una pareja) y aplicar **supresión complementaria**: si se oculta un grupo, tampoco se muestra un total que permita deducirlo por resta; cada gráfico lleva su cifra en texto y es accesible.
 
 ## Requisitos no funcionales
 
