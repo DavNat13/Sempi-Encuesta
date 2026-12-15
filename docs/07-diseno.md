@@ -51,6 +51,19 @@ Los textos largos y de ayuda siempre van sobre **tarjeta sólida**, nunca direct
 | **Poppins Bold** | Títulos y destacados | |
 | **Broadley Script** | **Solo** títulos y decoración | Nunca en párrafos, etiquetas de campos ni botones. **Pendiente: archivo con licencia web** |
 
+### Estado de Broadley Script (revisado el 2026-12-15)
+El archivo recibido es **"Broadley Script DEMO"** (Letterhend Studio, © 2021, versión 1.001, 101 glifos). Hallazgos:
+- **Licencia** (página https://www.letterhend.com/licenses/, 7 niveles de pago; no existe un nivel gratuito ni DEMO): incrustar la fuente con `@font-face` figura expresamente solo en **Extended** y en **Webfont/E-Pub** (1 sitio, 100.000 visitas/mes). **Standard** no menciona sitios web. Uso académico, atribución y redistribución no se tratan en esa página (pueden estar en los PDF de términos). **No sabemos qué licencia declara el archivo DEMO**: revisar su ficha en dafont y leer el PDF de Webfont/E-Pub antes de publicar.
+- **Faltan letras del español**: no tiene `á é í ó ú ü ñ Á É Í Ó Ú Ñ ¡ ¿ – —`. Sí tiene letras sin tilde, números y `! ? . , : ; ( ) " '`. Es un problema real: "¡Ya nos casamos!" y "¡Nos vamos a casar!" llevan `¡`.
+- **Regla provisional**: Broadley solo para palabras sin tilde ni ñ ni signos de apertura (por ejemplo la marca "Sempi", "Gracias", números de paso), o se usa la versión completa con licencia, que probablemente sí los incluya. Los títulos con `¡`, tildes o `ñ` van en Poppins Bold hasta tener la versión completa.
+- **Repositorio**: el archivo **no se sube a GitHub** (licencia incierta) y queda en `assets-privados/` ignorado por git.
+- **Decisión de Katalina (2026-12-15): se usa la fuente DEMO tal como está.** Katalina asume el riesgo de licencia; no se compra otra por ahora. Consecuencias de diseño:
+  - Broadley **nunca** muestra `á é í ó ú ü ñ ¡ ¿ – —`; esos textos van en Poppins Bold.
+  - Ningún texto con Broadley se escribe sin pasar por un chequeo automático de caracteres (`questions.ts` y componentes): si aparece un carácter ausente, la prueba falla.
+  - Los títulos en Broadley deben ser palabras o frases cortas sin tildes (marca "Sempi", "Gracias", "Hola", números de paso); ver lista en el sistema de diseño (fase 3).
+  - Para que Vercel la sirva, el archivo debe estar en el repositorio: se decidirá en la fase 4 (repositorio privado recomendado, o `assets-privados/` + carga en el despliegue). Mientras tanto sigue ignorado por git.
+  - Si más adelante se publica el enlace ampliamente o se cuestiona la licencia, se compra la Webfont/E-Pub y se reemplaza el archivo sin tocar el diseño.
+
 Escala sugerida (móvil): cuerpo 17 px / interlineado 1,55; pregunta 20 px Bold; título de paso 28 px Broadley; portada 40 px Broadley. Textos nunca por debajo de 16 px en campos (evita zoom en iOS).
 
 ## 5. Imágenes, ilustraciones y textura

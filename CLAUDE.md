@@ -38,4 +38,4 @@ Encuesta para el proyecto de título SEMPI de Katalina Sandoval Garrido (Diseño
 - Borrar, sobrescribir o publicar sin confirmar con Katalina.
 
 ## Pendientes conocidos
-Fuente Broadley Script (licencia web), logo SVG, stickers individuales, correo de contacto, fecha de aprobación del título, confirmar derechos de las fotos.
+Broadley Script: se usa la versión DEMO por decisión de Katalina (sin tildes, `ñ` ni `¡¿`: esos textos van en Poppins Bold; el archivo no se sube al repositorio sin decidirlo en la fase 4). Logo SVG, stickers individuales, correo de contacto, fecha de aprobación del título, confirmar derechos de las fotos.

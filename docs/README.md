@@ -35,7 +35,7 @@ Encuesta web para el proyecto de título **SEMPI · Estudio creativo** de Katali
 | Audios | Suben directo a Storage con URL firmada (no pasan por el servidor) | Propuesta de Claude |
 
 ## Pendientes de Katalina
-- Archivo de la fuente **Broadley Script** (con licencia que permita uso web).
+- **Broadley Script**: se usará la versión **DEMO** por decisión de Katalina (sin tildes, `ñ` ni `¡¿`; riesgo de licencia asumido). Reglas de uso en [07-diseno](07-diseno.md).
 - Logotipo en SVG o PNG de alta calidad (con las variaciones de color).
 - Correo de contacto para derechos de las personas participantes.
 - Fecha estimada de aprobación del título (define la fecha de borrado).
