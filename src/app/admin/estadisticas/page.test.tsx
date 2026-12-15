@@ -3,7 +3,7 @@ import { render, screen } from "@testing-library/react";
 import { requireAdmin } from "@/lib/admin-guard";
 import { cargarPanel } from "@/lib/stats/cargar";
 import PaginaEstadisticas, { metadata } from "./page";
-import { estadisticasDePrueba } from "@/components/stats/panel.test-helper";
+import { estadisticasDePrueba } from "../../../../tests/stats/panel.test-helper";
 
 vi.mock("@/lib/admin-guard", () => ({ requireAdmin: vi.fn(async () => undefined) }));
 vi.mock("@/lib/stats/cargar", () => ({ cargarPanel: vi.fn() }));

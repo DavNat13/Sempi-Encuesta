@@ -8,9 +8,9 @@ import { Hoja } from "./Hoja";
 export function BloqueEdad({ edad }: { edad: Estadisticas["edad"] }) {
   const filas = filasEdad(edad);
   return (
-    <Hoja>
+    <Hoja titulo="Edad">
       <GraficoBarras
-        titulo="Edad"
+        titulo="Rangos de edad"
         idea="Cómo se reparten los envíos según el rango de edad."
         cifra={cifraMayor(filas)}
         filas={filas}

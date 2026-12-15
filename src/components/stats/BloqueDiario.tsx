@@ -8,9 +8,9 @@ import { Hoja } from "./Hoja";
 export function BloqueDiario({ diario }: { diario: Estadisticas["diario"] }) {
   const filas = filasDiario(diario);
   return (
-    <Hoja>
+    <Hoja titulo="Envíos por día">
       <GraficoBarras
-        titulo="Envíos por día"
+        titulo="Días con más envíos"
         idea="Días en que llegaron más envíos, en hora de Chile."
         cifra={cifraMayor(filas)}
         filas={filas}

@@ -9,11 +9,11 @@ import { Hoja } from "./Hoja";
 export function BloquePiezas({ piezas }: { piezas: Estadisticas["piezas"] }) {
   const filas = filasPiezas(piezas);
   return (
-    <Hoja>
+    <Hoja titulo="Piezas de papelería">
       <GraficoBarras
-        titulo="Piezas de papelería"
+        titulo="Frecuencia por pieza"
         idea="Qué piezas de papelería se marcan con más frecuencia."
-        cifra={cifraMayor(filas)}
+        cifra={cifraMayor(filas, "menciones")}
         filas={filas}
       />
       {piezas.totalVisible !== null && (

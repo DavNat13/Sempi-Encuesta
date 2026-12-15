@@ -68,8 +68,17 @@ export function filasDiario(bloque: Bloque<{ dia: string; count: number }>): Fil
 }
 
 // Cifra en texto junto al gráfico: el grupo con más registros entre los visibles.
-export function cifraMayor(filas: Fila[]): string {
+export function cifraMayor(filas: Fila[], unidad?: string): string {
   if (filas.length === 0) return "No hay grupos con al menos 3 envíos para mostrar.";
   const mayor = filas.reduce((a, b) => (b.valor > a.valor ? b : a));
-  return `Mayor: ${mayor.etiqueta}, con ${mayor.valor}.`;
+  const sufijo = unidad ? ` ${unidad}` : "";
+  return `Mayor: ${mayor.etiqueta}, con ${mayor.valor}${sufijo}.`;
+}
+
+// Si algún bloque oculta grupos, ningún bloque puede mostrar totales (un total de otro bloque
+// permitiría deducir el grupo oculto).
+export function hayGruposOcultos(datos: Estadisticas): boolean {
+  return [datos.resumen, datos.edad, datos.piezas, datos.satisfaccion, datos.diario].some(
+    (bloque) => bloque.totalVisible === null,
+  );
 }

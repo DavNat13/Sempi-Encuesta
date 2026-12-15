@@ -8,7 +8,8 @@ test("sin sesión, /admin/estadisticas redirige al acceso", async ({ page }) => 
   await expect(page.getByRole("heading", { name: "Estadísticas" })).toHaveCount(0);
 });
 
-test("la página privada no es indexable", async ({ request }) => {
-  const respuesta = await request.get("/admin/login");
+// Sin sesión la respuesta es una redirección, pero la cabecera noindex debe venir igual.
+test("la página privada de estadísticas no es indexable", async ({ request }) => {
+  const respuesta = await request.get("/admin/estadisticas", { maxRedirects: 0 });
   expect(respuesta.headers()["x-robots-tag"]).toContain("noindex");
 });

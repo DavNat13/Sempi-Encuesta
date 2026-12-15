@@ -1,6 +1,15 @@
 import { describe, expect, it } from "vitest";
 import type { Estadisticas } from "./queries";
-import { cifraMayor, filasDiario, filasEdad, filasPiezas, filasSatisfaccion, sumasResumen, porcentaje } from "./vista";
+import {
+  cifraMayor,
+  filasDiario,
+  filasEdad,
+  filasPiezas,
+  filasSatisfaccion,
+  hayGruposOcultos,
+  porcentaje,
+  sumasResumen,
+} from "./vista";
 
 const vacio: Estadisticas = {
   resumen: { grupos: [], totalVisible: 0 },
@@ -85,5 +94,21 @@ describe("cifraMayor", () => {
 
   it("avisa cuando no hay grupos visibles", () => {
     expect(cifraMayor([])).toBe("No hay grupos con al menos 3 envíos para mostrar.");
+  });
+
+  it("usa la unidad indicada, por ejemplo menciones para piezas", () => {
+    expect(cifraMayor([{ etiqueta: "Menú", valor: 5 }], "menciones")).toBe("Mayor: Menú, con 5 menciones.");
+  });
+});
+
+describe("hayGruposOcultos", () => {
+  it("es falso si todos los bloques muestran todos sus grupos", () => {
+    const visible = { ...vacio, resumen: { ...vacio.resumen, totalVisible: 4 } };
+    expect(hayGruposOcultos(visible)).toBe(false);
+  });
+
+  it("es verdadero si cualquier bloque tiene un grupo oculto", () => {
+    const oculto = { ...vacio, edad: { grupos: [], totalVisible: null } };
+    expect(hayGruposOcultos(oculto)).toBe(true);
   });
 });
