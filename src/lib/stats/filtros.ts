@@ -5,7 +5,8 @@ import { z } from "zod";
 // Rangos de edad tal como se guardan en submissions.age_range.
 export const RANGOS_EDAD = ["18-24", "25-34", "35-44", "45+"] as const;
 
-const fecha = z.iso.date().refine((f) => !Number.isNaN(Date.parse(f)), "Fecha inválida");
+// z.iso.date() ya rechaza fechas inexistentes (p. ej. 2026-02-30) y formatos distintos de AAAA-MM-DD.
+const fecha = z.iso.date();
 
 export const esquemaFiltros = z
   .object({

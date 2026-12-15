@@ -5,6 +5,10 @@ import "server-only";
 const PALABRAS_VACIAS = new Set([
   "de", "la", "que", "el", "y", "a", "en", "los", "las", "un", "una",
   "es", "por", "con", "para",
+  "pero", "como", "más", "mas", "se", "su", "sus", "al", "lo", "o", "si", "no",
+  "del", "mi", "mis", "le", "les", "me", "te", "ya", "muy", "también", "cuando",
+  "donde", "porque", "este", "esta", "eso", "esos", "esas", "ese", "ni", "sin",
+  "sobre", "entre", "hasta", "desde", "nos", "nosotros",
 ]);
 
 export interface FrecuenciaPalabra {
