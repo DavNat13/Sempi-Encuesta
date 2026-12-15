@@ -10,7 +10,7 @@ export function Footer() {
   return (
     <footer className="bg-marino px-5 py-8 text-papel">
       {/* eslint-disable-next-line @next/next/no-img-element -- GIF animado del logotipo; no pasa por el optimizador */}
-      <img src="/logo-sempi.gif" alt="Sempi, estudio creativo" className="mb-4 h-10 w-auto" />
+      <img src="/logo-sempi.gif" alt="Sempi, estudio creativo" className="mb-4 h-14 w-auto" />
       <nav aria-label="Documentos legales">
         <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
           {ENLACES.map((enlace) => (
