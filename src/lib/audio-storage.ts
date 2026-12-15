@@ -15,7 +15,7 @@ export interface AlmacenAudios {
 
 let cliente: SupabaseClient | undefined;
 
-function obtenerCliente(): SupabaseClient {
+export function obtenerCliente(): SupabaseClient {
   if (cliente) return cliente;
   const url = process.env.SUPABASE_URL;
   const llave = process.env.SUPABASE_SERVICE_ROLE_KEY;
