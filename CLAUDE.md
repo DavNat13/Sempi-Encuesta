@@ -26,7 +26,7 @@ Encuesta para el proyecto de título SEMPI de Katalina Sandoval Garrido (Diseño
 - Audios: suben directo a Storage con URL firmada (~2 min); bucket privado; nunca URL pública.
 - Datos: `submissions` y `audio_answers`, RLS activada, sin políticas públicas; `service role` solo en módulos `server-only`.
 - Dos áreas: encuesta **pública** y área **privada** `/admin` (envíos, audios) con `/admin/estadisticas` (solo Katalina; agregados server-side, umbral mínimo de 3 envíos, sin página pública de resultados).
-- Preguntas: una sola fuente, `src/lib/questions.ts`, copiando `docs/10-preguntas-de-la-encuesta.md`.
+- Preguntas: una sola fuente, carpeta `src/lib/questions/` (types, shared, casados, por-casarse, index), copiando `docs/10-preguntas-de-la-encuesta.md`.
 - Diseño: línea gráfica SEMPI (`docs/07-diseno.md`). Nada predeterminado ni de aspecto genérico. Poppins + Broadley Script (solo títulos y decoración).
 - Legal: borradores en `docs/legal/`; son borradores hasta que Katalina los apruebe. No presentarlos como asesoría jurídica.
 

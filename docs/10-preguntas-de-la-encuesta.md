@@ -132,6 +132,14 @@ Totales: 23 preguntas base + 10 condicionales = 33.
 
 ---
 
+## Opciones de respuesta
+Opciones de las preguntas de opción y casillas que no están listadas en el brief.
+
+- **Forma de las invitaciones** (sección 1, P10; sección 2, P10): Impresas · Digitales · Ambas. *Decisión de implementación, pendiente de confirmación de Katalina.*
+- **Lugar** (sección 1, P17; sección 2, P17): Al aire libre · Bajo techo · Ambas. *Decisión de implementación, pendiente de confirmación de Katalina.*
+
+---
+
 ## Textos fijos
 - **Mensaje final**: "¡Gracias por tu tiempo! Tus respuestas me ayudan muchísimo a construir SEMPI. Si conoces a otra pareja que quiera participar, compártele esta encuesta."
 - **Portada y consentimiento**: ver [legal/texto-de-consentimiento.md](legal/texto-de-consentimiento.md).
