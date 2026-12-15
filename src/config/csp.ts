@@ -4,7 +4,7 @@
 
 export type OpcionesCsp = { nonce: string; supabaseOrigen: string | null };
 
-// Cloudflare Turnstile: solo el script y el iframe del captcha del acceso de administración.
+// Cloudflare Turnstile: solo el script y el iframe de Turnstile, en la portada de la encuesta y en el acceso de administración.
 const TURNSTILE_ORIGEN = "https://challenges.cloudflare.com";
 
 export function generarNonce(): string {
