@@ -5,6 +5,7 @@
     "test": "vitest run"
   },
   "devDependencies": {
+    "@fontsource/poppins": "^5.3.1",
     "typescript": "^5.6.0",
     "vitest": "^2.1.0"
   }
