@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { PORTADA } from "@/components/cover/textos";
 import type { Section } from "@/lib/questions";
 import { guardarCodigoEnvio, tieneConsentimiento } from "@/lib/sesion-publica";
+import { CabeceraSeccion } from "./CabeceraSeccion";
 import { EncuestaPorPasos } from "./EncuestaPorPasos";
 
 // Envío pendiente: la conexión con /api/session, /api/upload-url y /api/submit
@@ -38,6 +39,7 @@ export function EncuestaSeccion({ section }: { section: Section }) {
 
   return (
     <main id="main" className="mx-auto grid max-w-2xl gap-8 px-5 py-10">
+      <CabeceraSeccion />
       <h1 className="m-0 text-3xl font-bold text-marino">{titulo}</h1>
       <EncuestaPorPasos
         section={section}
