@@ -7,9 +7,6 @@ function valor(lista: { key: string; value: string }[], clave: string): string |
 
 describe("cabeceras de seguridad", () => {
   it("define cada cabecera requerida con su valor exacto", () => {
-    expect(valor(SECURITY_HEADERS, "Content-Security-Policy")).toBe(
-      "default-src 'self'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self' https://*.supabase.co; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
-    );
     expect(valor(SECURITY_HEADERS, "Strict-Transport-Security")).toBe(
       "max-age=63072000; includeSubDomains; preload",
     );

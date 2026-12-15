@@ -37,8 +37,20 @@ Basado en la revisión de seguridad del diseño. Cada control tiene un identific
 | S-21 | Fuga de datos por el panel de estadísticas | Misma sesión y verificación por handler que `/admin`; solo agregados al navegador; umbral mínimo de 3 con supresión complementaria (no mostrar totales que revelen por resta un grupo oculto); filtros validados con Zod; RPC con parámetros tipados; sin enviar textos a servicios externos |
 | S-20 | XSS/CSRF | CSP estricta, cookies `SameSite=Strict`, verificación de origen en POST, sin HTML de usuario |
 
-## Cabeceras (en `next.config`)
-`Content-Security-Policy` (solo orígenes propios y Supabase para subir audios), `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy: microphone=(self), camera=(), geolocation=()`, `X-Frame-Options: DENY`.
+## Cabeceras (en `next.config` y middleware)
+`Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy: microphone=(self), camera=(), geolocation=()`, `X-Frame-Options: DENY` se definen en `src/config/headers.ts` (`next.config.ts`). `/admin` y `/api` añaden `X-Robots-Tag: noindex, nofollow` y `Cache-Control: no-store`.
+
+### Política de contenido (CSP)
+Se construye en `src/config/csp.ts` y la aplica `src/middleware.ts` con un nonce por petición. No va en `headers()`, para no duplicarla.
+- `script-src 'self' 'nonce-…' 'strict-dynamic'`: sin `'unsafe-inline'` ni `'unsafe-eval'`. Next aplica el nonce a sus scripts; por eso el layout raíz lee las cabeceras y las páginas son dinámicas (coste aceptado para una encuesta con `/admin`).
+- `style-src 'self' 'unsafe-inline'`: se mantiene porque React y Next escriben atributos `style` en el HTML del servidor. Solo afecta a estilos.
+- `connect-src 'self'` más el origen de `SUPABASE_URL` (subida de audios a Storage). Sin comodines. Si la variable falta en build, solo `'self'`.
+- `media-src 'self' blob:` más el origen de Supabase (audios firmados y previsualizaciones).
+- `img-src 'self'` (sin `data:`), `font-src 'self'`, `frame-ancestors 'none'`, `base-uri 'self'`, `form-action 'self'`.
+- Al arrancar en producción, `src/instrumentation.ts` registra un error en español si falta `SUPABASE_URL` (la app responde 500 hasta corregirlo).
+
+### HSTS preload
+`Strict-Transport-Security` incluye `preload`. Enviar el dominio a la lista de precarga de navegadores requiere confirmación expresa de Katalina; no se hace sin su aprobación.
 
 ## Gestión de secretos
 - `.env.local` fuera del repositorio (`.gitignore`); `.env.example` sin valores.

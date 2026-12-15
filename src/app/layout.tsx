@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { headers as leerCabeceras } from "next/headers";
 import type { ReactNode } from "react";
 import "@fontsource/poppins/400.css";
 import "@fontsource/poppins/600.css";
@@ -16,7 +17,10 @@ export const viewport: Viewport = {
   themeColor: "#222752",
 };
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default async function RootLayout({ children }: { children: ReactNode }) {
+  // Leer las cabeceras hace la página dinámica: el nonce de la CSP (middleware)
+  // solo puede aplicarse a los scripts de cada petición, no al HTML prerenderizado.
+  await leerCabeceras();
   return (
     <html lang="es-CL">
       <body>
