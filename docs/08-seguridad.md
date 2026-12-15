@@ -33,7 +33,7 @@ Basado en la revisión de seguridad del diseño. Cada control tiene un identific
 | S-16 | **Bots** | **Cloudflare Turnstile activo desde el día 1** en la creación de sesión de envío y el login de admin (sin cookies de seguimiento; se declara en privacidad y cookies); honeypot; tiempo mínimo; verificación del token en el servidor |
 | S-17 | **DDoS y abuso de volumen** | Vercel Firewall/WAF con reglas de límite de peticiones por IP y por ruta, desafío ante tráfico anómalo y bloqueo de países/ASN si hace falta; límite de tamaño de cuerpo; respuestas baratas (sin consultas pesadas en rutas públicas); topes diarios de envíos y bytes; alerta de uso y modo mantenimiento (variable) que cierra subidas |
 | S-18 | Spam repetido | Límite por IP (hash con sal) y por sesión firmada; un envío por `submission_id`; rechazo de duplicados idénticos |
-| S-19 | Dependencias vulnerables | `npm audit` y Dependabot; versiones fijadas; revisión antes de cada despliegue |
+| S-19 | Dependencias vulnerables | `npm audit`; versiones fijadas; revisión antes de cada despliegue |
 | S-21 | Fuga de datos por el panel de estadísticas | Misma sesión y verificación por handler que `/admin`; solo agregados al navegador; umbral mínimo de 3 con supresión complementaria (no mostrar totales que revelen por resta un grupo oculto); filtros validados con Zod; RPC con parámetros tipados; sin enviar textos a servicios externos |
 | S-20 | XSS/CSRF | CSP estricta, cookies `SameSite=Strict`, verificación de origen en POST, sin HTML de usuario |
 

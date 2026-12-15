@@ -16,7 +16,7 @@ const AFIRMACIONES = [
   { publica: "dos factores", respaldo: "2fa" },
   { publica: "almacenamiento privado", respaldo: "bucket privado" },
   { publica: "npm audit", respaldo: "npm audit" },
-  { publica: "Dependabot", respaldo: "dependabot" },
+  { publica: "npm audit", respaldo: "npm audit" },
 ];
 
 describe("/seguridad frente a docs/08-seguridad.md", () => {

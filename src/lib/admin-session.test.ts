@@ -69,13 +69,13 @@ describe("createAdminSession / verifyAdminSession", () => {
 });
 
 describe("cookieAdmin", () => {
-  it("usa httpOnly, Secure, SameSite=Strict, ruta /admin y 8 horas", () => {
+  it("usa httpOnly, Secure, SameSite=Strict, ruta / y 8 horas", () => {
     const cabecera = cookieAdmin("valor");
     expect(cabecera.startsWith(`${ADMIN_COOKIE}=valor`)).toBe(true);
     expect(cabecera).toContain("HttpOnly");
     expect(cabecera).toContain("Secure");
     expect(cabecera).toContain("SameSite=Strict");
-    expect(cabecera).toContain("Path=/admin");
+    expect(cabecera).toContain("Path=/");
     expect(cabecera).toContain("Max-Age=28800");
   });
 

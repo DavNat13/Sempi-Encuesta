@@ -50,13 +50,13 @@ describe("POST /api/admin/login", () => {
     expect(res.headers.get("Cache-Control")).toBe("no-store");
   });
 
-  it("con la clave correcta responde 200 y una cookie httpOnly, Secure, Strict, /admin de 8 h", async () => {
+  it("con la clave correcta responde 200 y una cookie httpOnly, Secure, Strict, Path=/ de 8 h", async () => {
     const { handler } = manejador();
     const res = await handler(pedido(CUERPO));
     expect(res.status).toBe(200);
     const cookie = res.headers.get("Set-Cookie") ?? "";
     expect(cookie).toMatch(/^sempi_admin=/);
-    for (const atributo of ["HttpOnly", "Secure", "SameSite=Strict", "Path=/admin", "Max-Age=28800"]) {
+    for (const atributo of ["HttpOnly", "Secure", "SameSite=Strict", "Path=/", "Max-Age=28800"]) {
       expect(cookie).toContain(atributo);
     }
     expect(res.headers.get("Cache-Control")).toBe("no-store");

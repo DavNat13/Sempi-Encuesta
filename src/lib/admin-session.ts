@@ -1,6 +1,6 @@
 // Sesión del panel /admin (S-05, docs/08-seguridad.md). Token = payload base64url + "." + firma
 // HMAC-SHA256 con SESSION_SECRET. El propósito "admin" impide reutilizar tokens de envío.
-// La cookie es httpOnly, Secure, SameSite=Strict, Path=/admin y vence a las 8 h.
+// La cookie es httpOnly, Secure, SameSite=Strict, Path=/ y vence a las 8 h.
 import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 
 export const ADMIN_COOKIE = "sempi_admin";
@@ -57,7 +57,7 @@ export function verifyAdminSession(token: string | undefined, ahora: number = Da
 export function cookieAdmin(valor: string, borrar = false): string {
   const atributos = [
     `${ADMIN_COOKIE}=${valor}`,
-    "Path=/admin",
+    "Path=/",
     `Max-Age=${borrar || valor === "" ? 0 : ADMIN_TTL_MS / 1000}`,
     "HttpOnly",
     "Secure",
