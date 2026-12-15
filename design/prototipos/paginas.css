@@ -3,7 +3,7 @@
 .marca { text-decoration: none; color: var(--marino); display: inline-flex; align-items: center; gap: var(--e3); }
 .marca__circulo { display: grid; place-items: center; width: 62px; height: 62px; border: var(--borde); border-radius: 50%;
   background: var(--rosa); font-size: 27px; transform: rotate(-6deg); box-shadow: 3px 3px 0 var(--marino); padding-bottom: 4px; }
-.marca__sub { font-size: 13px; font-weight: 700; line-height: 1.2; max-width: 9ch; }
+.marca__sub { font-size: 14px; font-weight: 700; line-height: 1.2; max-width: 9ch; }
 
 .sticker { position: absolute; z-index: 1; pointer-events: none; width: var(--w, 84px); rotate: var(--g, 0deg); }
 .relativo { position: relative; }
@@ -11,19 +11,18 @@
 /* Portada */
 .pagina--ancha { width: min(100% - 32px, 1060px); }
 .portada { display: grid; gap: var(--e6); }
-.portada__intro { position: relative; display: grid; gap: var(--e4); align-content: start; }
+.portada__intro { position: relative; display: grid; gap: var(--e4); align-content: start; padding: var(--e5); color: #fff; background: var(--marino); border: var(--borde); border-radius: var(--r-hoja); box-shadow: var(--sombra-hoja); }
 .portada h1 { display: grid; gap: var(--e2); }
-.titulo-sempi { font-size: clamp(76px, 22vw, 132px); color: var(--azul); }
+.titulo-sempi { font-size: clamp(76px, 22vw, 132px); color: var(--lima); }
 .titulo-hola { font-size: clamp(25px, 6.4vw, 34px); font-weight: 700; line-height: 1.15; }
 .polaroid { position: relative; width: 178px; padding: 8px 8px 30px; background: #fff; border: var(--borde); box-shadow: var(--sombra);
   transform: rotate(3.5deg); justify-self: end; margin: var(--e2) var(--e3) 0 0; }
 .polaroid__foto { aspect-ratio: 5 / 6; background: var(--periwinkle) url("../../assets-privados/proto/pareja.jpg") center / cover; }
 .polaroid .cinta { position: absolute; top: -14px; left: 50%; translate: -50% 0; font-size: 12px; padding: 4px 18px; }
-.vacio-foto { display: none; }
 .lista-confianza { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--e3); }
 .lista-confianza li { display: grid; grid-template-columns: 28px 1fr; gap: var(--e3); align-items: start; font-size: 16px; }
 .lista-confianza .i { margin-top: 3px; color: var(--azul); }
-.datos { margin-top: var(--e4); border: var(--borde); border-radius: 8px; background: color-mix(in srgb, var(--lima) 45%, #fff); }
+.datos { margin-top: var(--e4); border: var(--borde); border-radius: 8px; background: color-mix(in srgb, var(--periwinkle) 22%, #fff); }
 .datos summary { min-height: 44px; display: flex; align-items: center; padding: 0 var(--e4); font-weight: 700; cursor: pointer; }
 .datos ul { margin: 0; padding: 0 var(--e4) var(--e4) 36px; font-size: 15px; display: grid; gap: var(--e2); }
 
@@ -52,9 +51,9 @@
 
 /* Gracias */
 .gracias { text-align: center; display: grid; gap: var(--e5); justify-items: center; padding-top: var(--e5); }
-.gracias h1 { font-size: clamp(64px, 22vw, 120px); color: var(--fucsia); }
+.gracias h1 { font-size: clamp(64px, 22vw, 120px); color: var(--marino); text-shadow: 4px 4px 0 var(--fucsia); }
 .codigo { display: inline-block; padding: var(--e3) var(--e5); font: 700 26px/1 var(--f-cuerpo); letter-spacing: .12em;
-  border: 2px dashed var(--marino); background: var(--lima); border-radius: 6px; }
+  border: 2px dashed var(--marino); background: var(--rosa); border-radius: 6px; }
 .sello-gracias { width: 100%; aspect-ratio: 4 / 3; padding: 14px; background: #fff;
   --r: 6px; --p: 22px; }
 .sello-gracias div { height: 100%; background: var(--periwinkle) url("../../assets-privados/proto/colina.jpg") center / cover; border: var(--borde); }
@@ -73,8 +72,23 @@
 }
 
 /* Bloque condicional: aparece como nota pegada */
-.bloque-si { position: relative; padding: var(--e5); background: color-mix(in srgb, var(--lima) 50%, #fff); border: var(--borde); border-radius: var(--r-hoja);
+.bloque-si { position: relative; padding: var(--e5); background: color-mix(in srgb, var(--periwinkle) 22%, #fff); border: var(--borde); border-radius: var(--r-hoja);
   box-shadow: var(--sombra); animation: pega .35s var(--rebote); }
 .bloque-si[hidden] { display: none; }
 @keyframes pega { from { opacity: 0; transform: translateY(-10px) rotate(-1.5deg); } }
-.aviso-borra { display: flex; gap: var(--e3); font-size: 15px; padding: var(--e3) var(--e4); background: #fff; border: 2px dashed var(--marino); border-radius: 8px; }
+.aviso-borra { margin-top: 0; display: flex; gap: var(--e3); font-size: 15px; padding: var(--e3) var(--e4); background: #fff; border: 2px dashed var(--marino); border-radius: 8px; }
+
+.portada__intro a { color: var(--lima); }
+.portada__intro .cinta { color: var(--marino); }
+.cab .sticker { position: static; }
+.hola-sticker { right: 6%; top: -6px; }
+.codigo-aviso { margin-inline: auto; font-size: 16px; }
+.gracias-msg { font: 700 24px/1.25 var(--f-cuerpo); }
+.gracias .hoja { width: 100%; text-align: center; }
+.sello-ancho { width: min(100%, 300px); }
+.h1-paso { font-size: 26px; margin: var(--e3) 0 0; }
+.h2-seccion { font-size: 24px; }
+.confirma { display: grid; gap: var(--e3); padding: var(--e4); background: var(--rosa); border: var(--borde); border-radius: 8px; }
+.confirma[hidden] { display: none; }
+.gracias .codigo { margin: var(--e3) auto; }
+.aviso--peri { background: color-mix(in srgb, var(--periwinkle) 22%, #fff); }

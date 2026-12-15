@@ -35,3 +35,9 @@ Anillo de foco azul con borde blanco, `aria-live` en la grabadora, `role=progres
 
 ## Pendientes de assets
 Archivos individuales de stickers (los SVG son redibujos propios, no los del PDF), logo SVG, fotos optimizadas y derechos, textura final, Broadley Script con licencia web y su ubicación en el repositorio (fase 4).
+
+## Revisiones y estado de G3
+- Ya se hicieron las revisiones de `ui-designer` y `accessibility-tester`. Cambios: skip link, foco movido en la grabadora, `role="alert"` en el error, lectura accesible de gráficos (tabla "Ver datos"), confirmación antes de descartar el paso 5, portada con fondo marino, micrófono grande con anillo de matasellos, lima solo para "listo/seleccionado", barras con azul/periwinkle/oliva, numeración de preguntas en Broadley, ingreso solo con contraseña y marcador de Cloudflare Turnstile, y supresión de totales que revelen grupos ocultos.
+- **Pendiente**: verificación en navegador real (Safari, Firefox, dispositivos) y a 320 px con lector de pantalla. Solo se probó en el navegador integrado (Chromium).
+- **G3 espera la aprobación de Katalina.**
+- `@fontsource/poppins` (devDependency) es solo la fuente de los `.woff2` de Poppins; el sitio final los servirá desde el propio proyecto.

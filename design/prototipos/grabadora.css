@@ -13,7 +13,7 @@
   background: #fff; border: 2px dashed var(--marino); border-radius: 999px; }
 .estados button[aria-pressed="true"] { background: var(--lima); border-style: solid; box-shadow: 3px 3px 0 var(--marino); }
 
-.grabadora { display: grid; gap: var(--e4); padding: var(--e5); background: #fff; border: var(--borde); border-radius: var(--r-hoja); box-shadow: var(--sombra-hoja); }
+.grabadora { display: grid; gap: var(--e4); padding: var(--e2) 0; }
 .grabadora[hidden], [data-estado][hidden] { display: none; }
 .grabadora__estado { display: flex; align-items: center; gap: var(--e3); font: 700 18px/1.3 var(--f-cuerpo); }
 .grabadora__sub { font-size: 16px; }
@@ -31,7 +31,7 @@
 
 /* Barras de tiempo y de subida: riel de cuaderno con tramos */
 .barra { height: 18px; border: var(--borde); border-radius: 9px; background: repeating-linear-gradient(90deg, #fff 0 10px, var(--linea) 10px 12px); overflow: hidden; }
-.barra > span { display: block; height: 100%; background: var(--lima); border-right: var(--borde); }
+.barra > span { display: block; height: 100%; background: var(--periwinkle); border-right: var(--borde); }
 .barra--limite > span { background: var(--rosa); }
 .tiempos { display: flex; justify-content: space-between; font-size: 15px; font-variant-numeric: tabular-nums; }
 .reproductor { display: grid; grid-template-columns: 56px 1fr; gap: var(--e4); align-items: center; }
@@ -40,3 +40,12 @@
 .play:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--marino); }
 .mensaje-error { display: grid; gap: var(--e3); padding: var(--e4); background: color-mix(in srgb, var(--rosa) 55%, #fff); border: var(--borde); border-radius: 8px; }
 .mensaje-error p { font-size: 16px; }
+
+/* Reposo: el micrófono grande con anillo de matasellos es lo primero que se ve */
+.mic-grande { position: relative; display: grid; place-items: center; width: 96px; height: 96px; margin: var(--e5) auto var(--e4); border: var(--borde);
+  border-radius: 50%; background: var(--fucsia); color: var(--marino); font-size: 46px; box-shadow: var(--sombra); }
+.mic-grande::before { content: ""; position: absolute; inset: -14px; border: 3px dashed var(--marino); border-radius: 50%; rotate: -8deg; }
+.mic-grande::after { content: ""; position: absolute; inset: -26px; border: 2px solid var(--marino); border-radius: 50%; border-top-color: transparent; border-bottom-color: transparent; }
+.grabadora--centro { text-align: center; justify-items: center; }
+.grabadora__estado:focus { outline: none; }
+.grabadora__sub--bajo { margin: 0 0 4px; }
