@@ -47,6 +47,13 @@ describe("ScaleInput", () => {
     expect(onCambio).toHaveBeenLastCalledWith("2");
   });
 
+  it("la selección se ve por forma: marca visible en el sello elegido", () => {
+    const { container } = render(<ScaleInput legend={TEXTO} valor="4" onCambio={vi.fn()} />);
+    const marcas = container.querySelectorAll("[data-marca]");
+    expect(marcas).toHaveLength(1);
+    expect(screen.getByRole("radio", { name: "4" }).closest("label")).toContainElement(marcas[0] as HTMLElement);
+  });
+
   it("cada sello tiene al menos 44 px", () => {
     render(<ScaleInput legend={TEXTO} valor="" onCambio={vi.fn()} />);
     const sello = screen.getByRole("radio", { name: "1" }).closest("label");
