@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { headers as leerCabeceras } from "next/headers";
 import type { ReactNode } from "react";
+import { Footer } from "@/components/Footer";
 import "@fontsource/poppins/400.css";
 import "@fontsource/poppins/600.css";
 import "@fontsource/poppins/700.css";
@@ -28,6 +29,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
           Saltar al contenido
         </a>
         {children}
+        <Footer />
       </body>
     </html>
   );
