@@ -1,8 +1,14 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { crearManejadorLimpieza } from "./manejador";
+import type { ResumenLimpieza } from "@/lib/limpieza-tipos";
 
 const SECRETO = "secreto-cron-de-prueba-0123456789abcdef";
-const RESUMEN = { revisados: 3, borrados: 1, finalesHuerfanos: 1, pendientesConFila: 0 };
+const RESUMEN: ResumenLimpieza = {
+  revisados: 3,
+  borrados: 1,
+  finalesHuerfanos: ["final/otro/p1.webm"],
+  pendientesConFila: [],
+};
 const original = process.env.CRON_SECRET;
 
 beforeEach(() => {
@@ -20,7 +26,7 @@ function pedido(cabecera?: string): Request {
   return new Request("http://localhost/api/cron/limpieza", { method: "GET", headers });
 }
 
-function manejador(ejecutar = async () => RESUMEN) {
+function manejador(ejecutar: () => Promise<ResumenLimpieza> = async () => RESUMEN) {
   let llamadas = 0;
   const GET = crearManejadorLimpieza({
     ejecutar: async () => {
@@ -39,11 +45,12 @@ describe("GET /api/cron/limpieza", () => {
     expect(llamadas()).toBe(0);
   });
 
-  it("responde 401 con un secreto erroneo", async () => {
+  it("responde 401 con un secreto erroneo, sin cuerpo de datos", async () => {
     const { GET, llamadas } = manejador();
     const r = await GET(pedido("Bearer otro-secreto-que-no-coincide-xx"));
     expect(r.status).toBe(401);
     expect(llamadas()).toBe(0);
+    expect(await r.json()).toEqual({ error: "No autorizado" });
   });
 
   it("responde 401 si el servidor no tiene CRON_SECRET", async () => {
@@ -53,14 +60,21 @@ describe("GET /api/cron/limpieza", () => {
     expect(r.status).toBe(401);
   });
 
-  it("con el secreto correcto ejecuta y responde solo conteos", async () => {
+  it("con el secreto correcto ejecuta y devuelve conteos y listas de rutas", async () => {
     const { GET, llamadas } = manejador();
     const r = await GET(pedido(`Bearer ${SECRETO}`));
     expect(r.status).toBe(200);
     expect(llamadas()).toBe(1);
-    const cuerpo = (await r.json()) as Record<string, unknown>;
-    expect(cuerpo).toEqual(RESUMEN);
-    for (const valor of Object.values(cuerpo)) expect(typeof valor).toBe("number");
+    expect(await r.json()).toEqual(RESUMEN);
+  });
+
+  it("no filtra campos extra del resumen al cuerpo", async () => {
+    const extra = { ...RESUMEN, contenido: "respuesta de la persona" } as ResumenLimpieza;
+    const { GET } = manejador(async () => extra);
+    const r = await GET(pedido(`Bearer ${SECRETO}`));
+    expect(Object.keys((await r.json()) as object).sort()).toEqual(
+      ["borrados", "finalesHuerfanos", "pendientesConFila", "revisados"],
+    );
   });
 
   it("responde 503 generico si la limpieza falla, sin detalles", async () => {

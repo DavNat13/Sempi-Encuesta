@@ -1,5 +1,6 @@
 // Adaptador real de la limpieza (solo servidor, service role). Lista en páginas y borra por lotes.
 import { BUCKET_AUDIOS, obtenerCliente } from "./audio-storage";
+import { asegurarRutasBorrables } from "./limpieza-borrado";
 import type { AlmacenLimpieza, ObjetoAudio } from "./limpieza-tipos";
 
 const PAGINA = 100;
@@ -26,6 +27,8 @@ async function listarPaginas(carpeta: string): Promise<EntradaStorage[]> {
 }
 
 export const almacenLimpiezaSupabase: AlmacenLimpieza = {
+  // Sin límite de carpetas por corrida: se listan todas las de pending/ y final/ en una sola
+  // invocación. Con mucho volumen puede acercarse al límite de duración de la función (T13).
   async listarCarpetas(prefijo) {
     const entradas = await listarPaginas(prefijo);
     return entradas.filter((e) => e.id === null && UUID.test(e.name)).map((e) => e.name);
@@ -70,6 +73,7 @@ export const almacenLimpiezaSupabase: AlmacenLimpieza = {
   },
 
   async borrar(rutas) {
+    asegurarRutasBorrables(rutas);
     for (const lote of trocear(rutas, PAGINA)) {
       const { error } = await obtenerCliente().storage.from(BUCKET_AUDIOS).remove(lote);
       if (error) throw new Error("No se pudieron borrar audios huérfanos.");

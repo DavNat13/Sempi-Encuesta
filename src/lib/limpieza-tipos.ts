@@ -14,13 +14,14 @@ export interface AlmacenLimpieza {
   idsExistentes(ids: string[]): Promise<Set<string>>;
   // Rutas de audio_answers que todavía apuntan a pending/.
   rutasPendientesConFila(): Promise<string[]>;
-  // Borra objetos del bucket (solo los que el plan autoriza).
+  // Borra objetos del bucket (solo los que el plan autoriza; el adaptador rechaza no-pending/).
   borrar(rutas: string[]): Promise<void>;
 }
 
+// Solo rutas (nunca contenido). Las listas son para decisión de Katalina; no se borran solas.
 export interface ResumenLimpieza {
   revisados: number;
   borrados: number;
-  finalesHuerfanos: number;
-  pendientesConFila: number;
+  finalesHuerfanos: string[];
+  pendientesConFila: string[];
 }

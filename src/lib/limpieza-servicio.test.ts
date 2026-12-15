@@ -12,18 +12,7 @@ const CONFILA = `pending/${ID}/p09-con-fila.webm`;
 const FINAL_HUERFANO = `final/${OTRO}/p10-huerfano.webm`;
 
 function dependencias(almacen = crearAlmacenLimpiezaFalso(datos())) {
-  const informes: string[] = [];
-  return {
-    almacen,
-    informes,
-    deps: {
-      almacen,
-      ahora: () => AHORA,
-      escribirInforme: async (texto: string) => {
-        informes.push(texto);
-      },
-    },
-  };
+  return { almacen, ahora: () => AHORA };
 }
 
 function datos() {
@@ -40,43 +29,28 @@ function datos() {
 }
 
 describe("ejecutarLimpieza", () => {
-  it("borra solo el pending antiguo sin fila y devuelve conteos", async () => {
-    const { deps, almacen } = dependencias();
-    const resumen = await ejecutarLimpieza(deps);
+  it("borra solo el pending antiguo sin fila y devuelve conteos y rutas", async () => {
+    const almacen = crearAlmacenLimpiezaFalso(datos());
+    const resumen = await ejecutarLimpieza(dependencias(almacen));
     expect(almacen.borrados).toEqual([VIEJO]);
     expect(resumen).toEqual({
       revisados: 4,
       borrados: 1,
-      finalesHuerfanos: 1,
-      pendientesConFila: 1,
+      finalesHuerfanos: [FINAL_HUERFANO],
+      pendientesConFila: [CONFILA],
     });
   });
 
-  it("nunca borra finales huerfanos, solo los lista en el informe", async () => {
-    const { deps, almacen, informes } = dependencias();
-    await ejecutarLimpieza(deps);
+  it("nunca borra finales huerfanos, solo los devuelve como rutas", async () => {
+    const almacen = crearAlmacenLimpiezaFalso(datos());
+    const resumen = await ejecutarLimpieza(dependencias(almacen));
     expect(almacen.borrados).not.toContain(FINAL_HUERFANO);
-    expect(informes).toHaveLength(1);
-    expect(informes[0]).toContain(FINAL_HUERFANO);
-    expect(informes[0]).toContain(CONFILA);
+    expect(resumen.finalesHuerfanos).toContain(FINAL_HUERFANO);
+    expect(resumen.pendientesConFila).toContain(CONFILA);
   });
 
   it("no deja pasar un fallo de borrado sin informar", async () => {
     const almacen = crearAlmacenLimpiezaFalso({ ...datos(), fallarBorrado: true });
-    const { deps } = dependencias(almacen);
-    await expect(ejecutarLimpieza(deps)).rejects.toThrow();
-  });
-
-  it("si el informe no se puede escribir, la limpieza sigue y se registra", async () => {
-    const { deps, almacen } = dependencias();
-    const conFallo = {
-      ...deps,
-      escribirInforme: async () => {
-        throw new Error("disco lleno");
-      },
-    };
-    const resumen = await ejecutarLimpieza(conFallo);
-    expect(almacen.borrados).toEqual([VIEJO]);
-    expect(resumen.borrados).toBe(1);
+    await expect(ejecutarLimpieza(dependencias(almacen))).rejects.toThrow();
   });
 });
