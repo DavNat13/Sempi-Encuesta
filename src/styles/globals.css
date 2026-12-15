@@ -6,6 +6,7 @@
 @import "./formulario.css";
 @import "./grabadora.css";
 @import "./gracias.css";
+@import "./pie.css";
 
 /* Los tokens de tokens.css alimentan las utilidades de Tailwind (bg-marino, text-fucsia, etc.). */
 @theme inline {

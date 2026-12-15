@@ -5,30 +5,30 @@ const ENLACES = [
   { href: "/seguridad", texto: "Seguridad" },
 ];
 
-// Pie común: logotipo sobre tarjeta clara, enlaces legales con áreas táctiles de 44 px y la línea del proyecto.
+// Pie común: hoja de papelería con cinta adhesiva, logotipo sobre papel, enlaces legales como sellos (44 px) y la línea del proyecto.
 export function Footer() {
   return (
-    <footer className="bg-marino px-5 py-10 text-papel">
-      <div className="mx-auto grid max-w-2xl gap-8">
-        <div className="justify-self-start rounded-xl border-2 border-marino bg-papel p-3">
+    <footer className="pie">
+      <div className="pie__hoja">
+        <span className="pie__cinta pie__cinta--izq" aria-hidden="true" />
+        <span className="pie__cinta pie__cinta--der" aria-hidden="true" />
+        <div className="pie__cabecera">
           {/* eslint-disable-next-line @next/next/no-img-element -- GIF animado del logotipo; no pasa por el optimizador */}
-          <img src="/logo-sempi.gif" alt="Sempi, estudio creativo" className="h-[72px] w-auto md:h-24" />
+          <img src="/logo-sempi.gif" alt="Sempi, estudio creativo" className="pie__logo" />
+          <nav aria-label="Documentos legales">
+            <ul className="pie__lista">
+              {ENLACES.map((enlace) => (
+                <li key={enlace.href}>
+                  <a href={enlace.href} className="pie__sello">
+                    {enlace.texto}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
-        <nav aria-label="Documentos legales">
-          <ul className="grid divide-y divide-periwinkle/40 border-y border-periwinkle/40">
-            {ENLACES.map((enlace) => (
-              <li key={enlace.href}>
-                <a
-                  href={enlace.href}
-                  className="flex min-h-11 items-center py-2 text-base underline decoration-rosa underline-offset-4 hover:text-rosa"
-                >
-                  {enlace.texto}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <p className="text-sm text-lima">
+        <hr className="pie__linea" />
+        <p className="pie__proyecto">
           Proyecto de título SEMPI · Katalina Sandoval Garrido · Diseño Gráfico, Santo Tomás
         </p>
       </div>
