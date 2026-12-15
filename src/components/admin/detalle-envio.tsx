@@ -1,8 +1,9 @@
-// Detalle de un envío: respuestas como texto y reproductores con URL firmada de 60 s (generada en cada petición).
+// Detalle de un envío: respuestas como texto y reproductores que piden el audio a la API,
+// que firma una URL de 60 s en cada petición (302).
 import { getQuestions, type Section } from "@/lib/questions";
 import { ETIQUETA_SECCION, formatearFecha } from "./etiquetas";
 
-export type AudioDetalle = { id: string; question_key: string; duration_s: number; url: string };
+export type AudioDetalle = { id: string; question_key: string; duration_s: number };
 
 type Props = {
   section: Section;
@@ -51,7 +52,7 @@ export function DetalleEnvio({ section, code, created_at, answers, piezas, audio
               <figcaption className="text-sm font-bold">
                 {pregunta ? `${pregunta.n}. ${pregunta.text}` : a.question_key} ({a.duration_s} s)
               </figcaption>
-              <audio controls preload="none" src={a.url} className="w-full">
+              <audio controls preload="none" src={`/api/admin/audio?id=${a.id}`} className="w-full">
                 Tu navegador no puede reproducir este audio.
               </audio>
             </figure>

@@ -1,11 +1,10 @@
-// Detalle privado de un envío (S-05, S-21). Requiere sesión; URL de audio firmada por petición.
+// Detalle privado de un envío (S-05, S-21). Requiere sesión; los audios se piden a /api/admin/audio.
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireAdmin } from "@/lib/admin-guard";
 import { esquemaId } from "@/lib/admin-esquemas";
 import { almacenAdminSupabase } from "@/lib/admin-supabase";
-import { urlAudioFirmada } from "@/lib/admin-servicio";
 import { DetalleEnvio, type AudioDetalle } from "@/components/admin/detalle-envio";
 import { FormularioBorrado } from "@/components/admin/formulario-borrado";
 
@@ -26,14 +25,12 @@ export default async function PaginaDetalleAdmin({ params }: Props) {
   const envio = await almacenAdminSupabase.obtenerEnvio(valido.data);
   if (!envio) notFound();
 
-  const audios: AudioDetalle[] = await Promise.all(
-    envio.audios.map(async (a) => ({
-      id: a.id,
-      question_key: a.question_key,
-      duration_s: a.duration_s,
-      url: await urlAudioFirmada(almacenAdminSupabase, a.storage_path),
-    })),
-  );
+  // La ruta del ensobre no sale del servidor: el reproductor pide /api/admin/audio?id=.
+  const audios: AudioDetalle[] = envio.audios.map((a) => ({
+    id: a.id,
+    question_key: a.question_key,
+    duration_s: a.duration_s,
+  }));
 
   return (
     <main className="mx-auto flex max-w-3xl flex-col gap-8 px-6 py-10">
