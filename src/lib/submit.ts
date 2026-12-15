@@ -6,7 +6,6 @@ import type { Section } from "./questions";
 import type { SubmissionInput } from "./schema";
 import { verifySessionToken } from "./session";
 import {
-  devolverAPending,
   filasAudio,
   moverAudios,
   moverOCompensar,
@@ -14,6 +13,7 @@ import {
   validarRutas,
   verificarAudios,
 } from "./submit-audios";
+import { guardarOCompensar } from "./submit-guardar";
 import { ErrorEnvio, conAlmacen } from "./submit-error";
 import {
   TIEMPO_MINIMO_ENVIO_MS,
@@ -93,25 +93,6 @@ async function completarExistente(almacen: AlmacenEnvios, id: string, reglas: Re
   const audios: AudioEntrada[] = reglas.audios.filter((a) => vigentes.has(a.path));
   await conAlmacen(() => moverAudios(almacen, id, audios));
   await borrarDescartados(almacen, reglas.descartados, pendientes);
-}
-
-// Guarda la fila con la RPC. Si falla y el envío no quedó guardado, devuelve los audios a pending/.
-async function guardarOCompensar(
-  almacen: AlmacenEnvios,
-  id: string,
-  audios: AudioEntrada[],
-  fila: FilaEnvio,
-): Promise<string> {
-  try {
-    const { code } = await conAlmacen(() => almacen.guardarEnvio(fila));
-    return code;
-  } catch (e) {
-    // Si la RPC llegó a confirmarse pero la respuesta se perdió, no se deshace nada.
-    const guardado = await conAlmacen(() => almacen.buscarCodigo(id));
-    if (guardado !== null) return guardado;
-    await conAlmacen(() => devolverAPending(almacen, id, audios));
-    throw e;
-  }
 }
 
 // Solo después de confirmar el envío. Si el borrado falla, el envío ya está guardado.
