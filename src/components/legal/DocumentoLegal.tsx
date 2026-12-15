@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { type Bloque, parsearMarkdown } from "@/lib/legal/parser";
+import { versionPublica } from "@/lib/legal/publico";
 import { textoInline } from "./inline";
 
 const TITULOS = {
@@ -72,7 +73,7 @@ function renderBloque(bloque: Bloque, clave: number): ReactNode {
 export function DocumentoLegal({ md }: { md: string }) {
   return (
     <main id="main" className="mx-auto max-w-2xl px-5 py-10 sm:py-14">
-      <article>{parsearMarkdown(md).map(renderBloque)}</article>
+      <article>{parsearMarkdown(versionPublica(md)).map(renderBloque)}</article>
     </main>
   );
 }

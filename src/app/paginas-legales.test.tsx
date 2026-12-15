@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { CONTENIDO_SEGURIDAD } from "@/lib/legal/contenido-seguridad";
+import { versionPublica } from "@/lib/legal/publico";
 import PaginaCookies from "./cookies/page";
 import PaginaPrivacidad from "./privacidad/page";
 import PaginaSeguridad from "./seguridad/page";
@@ -61,9 +62,25 @@ describe.each(CASOS)("página legal $nombre", ({ Pagina, md, version }) => {
   it("contiene cada párrafo del Markdown sin texto añadido", () => {
     render(<Pagina />);
     const visible = normalizar(document.body.textContent ?? "");
-    for (const fragmento of fragmentos(md())) {
+    for (const fragmento of fragmentos(versionPublica(md()))) {
       expect(visible).toContain(normalizar(fragmento));
     }
+  });
+});
+
+describe("contenido interno no se publica", () => {
+  afterEach(() => cleanup());
+
+  it("/cookies no muestra la sección para quien implemente ni Turnstile", () => {
+    render(<PaginaCookies />);
+    expect(document.body.innerHTML).not.toContain("Notas para quien implemente");
+    expect(document.body.innerHTML).not.toContain("Turnstile");
+  });
+
+  it("/privacidad no muestra la nota para completar los campos", () => {
+    render(<PaginaPrivacidad />);
+    expect(document.body.textContent).not.toContain("Completar");
+    expect(document.body.textContent).not.toContain("[campos]");
   });
 });
 
