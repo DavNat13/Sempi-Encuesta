@@ -1,0 +1,82 @@
+/* Formulario por pasos: barra de sello, hoja por paso, casillas, boletos de edad y fichas. */
+
+.paso-hoja {
+  gap: 1.5rem;
+}
+
+.paso-hoja > * + * {
+  border-top: 2px dashed var(--linea);
+  padding-top: 1.5rem;
+}
+
+/* Botones de navegación del paso: sombra plana, mínimo 44 px */
+.nav-sempi .btn-sempi {
+  min-height: 48px;
+}
+
+.nav-sempi .btn-sempi--fucsia {
+  min-width: 9rem;
+}
+
+/* Boletos de edad: tarjetas recortadas con muescas laterales */
+.boleto {
+  position: relative;
+  background: var(--papel);
+  border: var(--borde);
+  border-radius: 8px;
+  box-shadow: 3px 3px 0 var(--marino);
+}
+
+.boleto:has(input:checked) {
+  background: var(--lima);
+}
+
+.boleto:has(input:focus-visible) {
+  outline: 3px solid var(--azul);
+  outline-offset: 3px;
+}
+
+/* Fichas de piezas de papelería: hoja con leve giro alterno y sombra al marcar */
+.ficha {
+  transition: transform 0.15s var(--rebote), background 0.15s;
+}
+
+.ficha:nth-child(odd) {
+  transform: rotate(-0.35deg);
+}
+
+.ficha:hover {
+  transform: translateY(-2px);
+}
+
+.ficha:has(input:checked) {
+  background: var(--lima);
+  box-shadow: var(--sombra);
+}
+
+.ficha:has(input:focus-visible) {
+  outline: 3px solid var(--azul);
+  outline-offset: 3px;
+}
+
+/* Respuesta de sí/no con forma de etiqueta */
+.sino-op {
+  border-radius: 999px;
+}
+
+.sino-op:has(input:checked) {
+  box-shadow: 3px 3px 0 var(--periwinkle);
+}
+
+.campo-sempi {
+  border-radius: 8px;
+  box-shadow: 3px 3px 0 var(--periwinkle);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ficha,
+  .ficha:hover {
+    transition: none;
+    transform: none;
+  }
+}

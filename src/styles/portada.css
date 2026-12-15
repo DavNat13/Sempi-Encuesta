@@ -1,0 +1,98 @@
+/* Portada: bloque de presentación en marino y hojas de consentimiento. */
+
+/* Bloque de presentación: marino con títulos en lima y texto blanco */
+.portada-intro {
+  position: relative;
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+  padding: 1.5rem;
+  color: var(--papel);
+  background: var(--marino);
+  border: var(--borde);
+  border-radius: var(--r-hoja);
+  box-shadow: var(--sombra-hoja);
+}
+
+.portada-intro p {
+  margin: 0;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+.portada-intro .cinta {
+  justify-self: start;
+  color: var(--marino);
+}
+
+.portada-intro h1 {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.portada-titulo-script {
+  color: var(--lima);
+  font-family: var(--fuente-script);
+  font-size: clamp(3.5rem, 16vw, 6.5rem);
+  line-height: 1;
+}
+
+.portada-titulo {
+  font-size: clamp(1.5rem, 6vw, 2rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--papel);
+}
+
+/* Lista de confianza y bloques de la hoja de consentimiento */
+.hoja-consentimiento {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.hoja-consentimiento + .hoja-consentimiento {
+  margin-top: 0;
+}
+
+/* Botones de sección: a ancho completo, apilados, con descripción debajo */
+.seccion-op {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.seccion-op p {
+  font-size: 15px;
+}
+
+/* Aviso de estado de la elección (marcar ambas casillas) */
+.ayuda-estado {
+  padding: 0.75rem 1rem;
+  background: var(--rosa);
+  border: var(--borde);
+  border-radius: 8px;
+  color: var(--marino);
+  font-weight: 700;
+}
+
+.ayuda-estado[data-listo] {
+  background: var(--lima);
+}
+
+/* Enlaces de la portada: lima sobre marino, azul sobre papel */
+.portada-intro a {
+  color: var(--lima);
+  font-weight: 700;
+}
+
+@media (min-width: 880px) {
+  .portada-intro {
+    padding: 2rem;
+  }
+}
+
+/* Sticker decorativo de la portada: en la esquina del bloque marino, nunca sobre el texto */
+.sticker-portada {
+  --w: 56px;
+  top: -18px;
+  right: -10px;
+}

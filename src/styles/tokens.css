@@ -1,4 +1,4 @@
-/* Tokens de diseño SEMPI (docs/07-diseno.md, sección Paleta). */
+/* Tokens de diseño SEMPI (docs/07-diseno.md, sección Paleta y Componentes). */
 :root {
   /* Texto principal y logo */
   --marino: #222752;
@@ -16,4 +16,15 @@
   --oliva: #637600;
   /* Superficie de lectura (se combina con textura) */
   --papel: #ffffff;
+
+  /* Derivados de marca: fondo de página, líneas suaves */
+  --fondo: color-mix(in srgb, var(--periwinkle) 16%, #fff);
+  --linea: color-mix(in srgb, var(--periwinkle) 55%, #fff);
+  /* Trazo de papelería: borde marino de 2 px y sombra plana tipo sticker */
+  --borde: 2px solid var(--marino);
+  --sombra: 4px 4px 0 var(--marino);
+  --sombra-hoja: 7px 7px 0 var(--periwinkle);
+  /* Esquinas irregulares, como hojas recortadas a mano */
+  --r-hoja: 5px 16px 7px 13px;
+  --rebote: cubic-bezier(0.3, 1.5, 0.5, 1);
 }

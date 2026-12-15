@@ -1,0 +1,127 @@
+/* Piezas de papelería: hoja de cuaderno, cinta adhesiva y botones con sombra plana. */
+
+/* Hoja de cuaderno: superficie de lectura, nunca texto directo sobre la textura */
+.hoja {
+  position: relative;
+  background: var(--papel);
+  border: var(--borde);
+  border-radius: var(--r-hoja);
+  box-shadow: var(--sombra-hoja);
+  padding: 2rem 1.5rem 1.5rem;
+}
+
+.hoja--gira {
+  transform: rotate(-0.6deg);
+}
+
+/* Espiral: argollas que cruzan el borde superior de la hoja */
+.hoja--espiral {
+  padding-top: 2.75rem;
+}
+
+.hoja--espiral::before {
+  content: "";
+  position: absolute;
+  top: -13px;
+  left: 18px;
+  right: 18px;
+  height: 26px;
+  pointer-events: none;
+  background: radial-gradient(
+      ellipse 7px 10px at 50% 50%,
+      var(--fondo) 0 55%,
+      var(--marino) 60% 88%,
+      transparent 92%
+    )
+    0 0 / 28px 26px repeat-x;
+}
+
+/* Cinta adhesiva: etiqueta con bordes dentados y leve giro */
+.cinta {
+  display: inline-block;
+  padding: 5px 20px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--marino);
+  background: color-mix(in srgb, var(--periwinkle) 92%, transparent);
+  clip-path: polygon(
+    0 0, 4% 12%, 0 25%, 4% 38%, 0 50%, 4% 62%, 0 75%, 4% 88%, 0 100%,
+    100% 100%, 96% 88%, 100% 75%, 96% 62%, 100% 50%, 96% 38%, 100% 25%, 96% 12%, 100% 0
+  );
+  transform: rotate(-2.5deg);
+}
+
+/* Botones con sombra plana; se hunden al pulsar. Mínimo 44 px de alto (56 en los grandes). */
+.btn-sempi {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0 18px;
+  font-weight: 700;
+  font-size: 17px;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--marino);
+  background: var(--papel);
+  border: var(--borde);
+  border-radius: 10px;
+  box-shadow: var(--sombra);
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.15s var(--rebote), box-shadow 0.15s;
+}
+
+.btn-sempi:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 var(--marino);
+}
+
+.btn-sempi:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 var(--marino);
+}
+
+/* Fucsia con texto marino: solo texto grande y en negrita (docs/07, contraste 4,10). */
+.btn-sempi--fucsia {
+  background: var(--fucsia);
+  font-size: 20px;
+}
+
+/* Azul con texto blanco (sobre azul el blanco pasa AA). */
+.btn-sempi--azul {
+  background: var(--azul);
+  color: var(--papel);
+  font-size: 19px;
+}
+
+.btn-sempi--grande {
+  min-height: 58px;
+  width: 100%;
+  padding: 0 1rem;
+}
+
+.btn-sempi--suave {
+  box-shadow: none;
+  border-style: dashed;
+  background: transparent;
+}
+
+.btn-sempi[disabled],
+.btn-sempi[aria-disabled="true"] {
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+  border-style: dashed;
+  background: repeating-linear-gradient(135deg, var(--papel) 0 7px, color-mix(in srgb, var(--rosa) 45%, #fff) 7px 9px);
+}
+
+.sticker {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  width: var(--w, 72px);
+  rotate: var(--g, 0deg);
+}

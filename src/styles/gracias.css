@@ -1,0 +1,56 @@
+/* Gracias: código de envío en etiqueta punteada y sello de agradecimiento. */
+
+.gracias-titulo {
+  font-family: var(--fuente-script);
+  font-size: clamp(3.5rem, 18vw, 6rem);
+  line-height: 1;
+  color: var(--marino);
+  text-shadow: 4px 4px 0 var(--fucsia);
+}
+
+/* Código de envío: etiqueta con borde punteado marino y fondo rosa */
+.codigo-envio {
+  display: inline-block;
+  padding: 0.75rem 1.25rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.12em;
+  color: var(--marino);
+  background: var(--rosa);
+  border: 2px dashed var(--marino);
+  border-radius: 6px;
+}
+
+/* Hoja del código con leve giro (sin sombra de tarjeta genérica) */
+.hoja-codigo {
+  background: var(--papel);
+}
+
+.sticker-gracias-anillo {
+  --w: 52px;
+  --g: -14deg;
+  top: 0;
+  left: 0;
+}
+
+.sticker-gracias-destellos {
+  --w: 48px;
+  --g: 12deg;
+  top: 0;
+  right: 0;
+}
+
+/* Ancho máximo de la composición de la página de gracias */
+.gracias-pagina {
+  justify-items: center;
+  text-align: center;
+}
+
+.gracias-pagina .hoja {
+  width: 100%;
+}
+
+.enlace-volver {
+  justify-self: center;
+}

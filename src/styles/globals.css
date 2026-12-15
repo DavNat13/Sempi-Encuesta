@@ -1,5 +1,11 @@
 @import "tailwindcss";
 @import "./tokens.css";
+@import "./hoja.css";
+@import "./sello.css";
+@import "./portada.css";
+@import "./formulario.css";
+@import "./grabadora.css";
+@import "./gracias.css";
 
 /* Los tokens de tokens.css alimentan las utilidades de Tailwind (bg-marino, text-fucsia, etc.). */
 @theme inline {
@@ -18,18 +24,34 @@
 :root {
   --fuente-texto: "Poppins", system-ui, sans-serif;
   /*
-   * Gancho para Broadley Script: la licencia web aún está pendiente y el
-   * repositorio es público, así que NO se versiona. Cuando el repositorio sea
-   * privado y exista licencia, declarar aquí un @font-face con el archivo y
-   * anteponer "Broadley Script" a esta pila.
+   * Gancho para Broadley Script: la fuente NO se distribuye (licencia DEMO sin
+   * decidir, ver docs/07-diseno.md). Mientras tanto se usa la pila genérica.
    */
   --fuente-script: cursive;
 }
 
 html {
-  background: var(--papel);
+  background: var(--fondo);
   color: var(--marino);
   font-family: var(--fuente-texto);
+}
+
+/* Papel: textura CSS sutil (la imagen de papel no está en el repositorio). */
+body {
+  min-height: 100vh;
+  background-color: var(--fondo);
+  background-image: repeating-linear-gradient(115deg, transparent 0 38px, color-mix(in srgb, var(--periwinkle) 9%, transparent) 38px 39px),
+    repeating-linear-gradient(25deg, transparent 0 56px, color-mix(in srgb, var(--periwinkle) 6%, transparent) 56px 57px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 .saltar-contenido {
@@ -38,9 +60,11 @@ html {
   top: -4rem;
   z-index: 50;
   padding: 0.5rem 1rem;
-  background: var(--marino);
-  color: var(--papel);
+  background: var(--papel);
+  color: var(--marino);
+  border: var(--borde);
   border-radius: 0.5rem;
+  font-weight: 700;
 }
 
 .saltar-contenido:focus {
