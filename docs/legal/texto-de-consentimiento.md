@@ -20,7 +20,7 @@ Con esta encuesta quiero conocer cómo viven las parejas la organización de su 
 ## Cómo cuidamos tus datos (resumen)
 - Guardo tus respuestas y audios hasta la aprobación de mi título más 6 meses; después los borro.
 - Mis proveedores técnicos (Vercel y Supabase) almacenan los datos por mí y sus servidores pueden estar fuera de Chile.
-- Puedes pedirme ver o borrar tu envío en cualquier momento: `[CORREO DE CONTACTO]`, indicando el código que verás al terminar.
+- Puedes pedirme ver o borrar tu envío en cualquier momento: `kata.proyecto.t@gmail.com`, indicando el código que verás al terminar.
 - Detalles completos en la [Política de privacidad](politica-de-privacidad.md) y los [Términos y condiciones](terminos-y-condiciones.md).
 - Por favor, **no menciones datos de otras personas** (nombres completos, teléfonos, etc.) ni de menores en tus respuestas o audios.
 
@@ -29,7 +29,7 @@ Con esta encuesta quiero conocer cómo viven las parejas la organización de su 
 
 [ ] **Soy mayor de 18 años.**
 
-*Puedes retirar tu consentimiento cuando quieras escribiendo a `[CORREO DE CONTACTO]` con tu código de envío.*
+*Puedes retirar tu consentimiento cuando quieras escribiendo a `kata.proyecto.t@gmail.com` con tu código de envío.*
 
 ## Elige tu sección
 - **¡Ya nos casamos!** Para parejas que ya celebraron su matrimonio. No importa si fue hace meses o hace muchos años.

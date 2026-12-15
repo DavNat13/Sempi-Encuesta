@@ -4,7 +4,7 @@
 > Versión: `privacy-v0.1` · Vigente desde: `[fecha]`
 
 ## 1. Quién es responsable
-**Katalina Sandoval Garrido**, estudiante de Diseño Gráfico de Santo Tomás, responsable de esta encuesta desarrollada para su proyecto de título SEMPI. Contacto: `[CORREO DE CONTACTO]`.
+**Katalina Sandoval Garrido**, estudiante de Diseño Gráfico de Santo Tomás, responsable de esta encuesta desarrollada para su proyecto de título SEMPI. Contacto: `kata.proyecto.t@gmail.com`.
 
 ## 2. Para qué usamos tus datos
 Exclusivamente para **fines educativos**: analizar cómo las parejas buscan y contratan papelería para su matrimonio y fundamentar el proyecto de título. No se usan para publicidad, no se venden y no se comparten con terceros para otros fines.
@@ -36,7 +36,7 @@ Sus servidores pueden estar **fuera de Chile** (transferencia internacional de d
 Hasta la **aprobación del título más 6 meses** (fecha estimada de borrado: `[fecha]`). Luego se eliminan todos los datos y audios, incluidas las copias de análisis.
 
 ## 8. Tus derechos
-Puedes pedir **acceso** a tus datos, **rectificarlos**, **borrarlos**, **oponerte** a su tratamiento y **recibirlos** en un formato utilizable. Escribe a `[CORREO DE CONTACTO]` con tu **código de envío**; responderé en un máximo de `[15 días hábiles]`. Si no estás conforme, puedes recurrir a la autoridad de protección de datos que corresponda.
+Puedes pedir **acceso** a tus datos, **rectificarlos**, **borrarlos**, **oponerte** a su tratamiento y **recibirlos** en un formato utilizable. Escribe a `kata.proyecto.t@gmail.com` con tu **código de envío**; responderé en un máximo de `[15 días hábiles]`. Si no estás conforme, puedes recurrir a la autoridad de protección de datos que corresponda.
 
 ## 9. Menores de edad
 Esta encuesta es **solo para personas mayores de 18 años**. Si crees que respondió un menor, escríbenos y borraremos esos datos.
@@ -51,4 +51,4 @@ Aplicamos medidas técnicas y organizativas: acceso restringido con autenticaci�
 Si la cambiamos, publicaremos la nueva versión con su fecha. Para cada envío guardamos qué versión aceptaste.
 
 ## 13. Contacto
-`[CORREO DE CONTACTO]` · Katalina Sandoval Garrido · Santo Tomás (Diseño Gráfico).
+`kata.proyecto.t@gmail.com` · Katalina Sandoval Garrido · Santo Tomás (Diseño Gráfico).

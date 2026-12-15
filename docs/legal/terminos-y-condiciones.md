@@ -20,7 +20,7 @@ Personas **mayores de 18 años** que ya se casaron o que están organizando su m
 Autorizas su uso **solo** para el análisis del proyecto de título descrito, según la [Política de privacidad](politica-de-privacidad.md). Podrán citarse fragmentos de forma que no te identifiquen `[confirmar]`. Los audios no se publican ni se comparten. Conservas la titularidad de lo que dices.
 
 ## 5. Retiro y borrado
-Puedes pedir en cualquier momento que se borre tu envío, indicando tu código de envío, escribiendo a `[CORREO DE CONTACTO]`. Todo se elimina a la aprobación del título más 6 meses.
+Puedes pedir en cualquier momento que se borre tu envío, indicando tu código de envío, escribiendo a `kata.proyecto.t@gmail.com`. Todo se elimina a la aprobación del título más 6 meses.
 
 ## 6. Disponibilidad y responsabilidad
 Es un proyecto académico, ofrecido "tal cual". Puede tener interrupciones. Pondremos cuidado razonable para proteger tus datos, pero no podemos garantizar que el servicio esté libre de errores. Esto no limita derechos que la ley te reconozca.
@@ -32,4 +32,4 @@ El nombre SEMPI, el logo, los diseños, textos e ilustraciones de esta página p
 Podemos actualizar estos términos; publicaremos la versión nueva con su fecha.
 
 ## 9. Ley aplicable y contacto
-Se rigen por las leyes de la República de Chile. Contacto: `[CORREO DE CONTACTO]`.
+Se rigen por las leyes de la República de Chile. Contacto: `kata.proyecto.t@gmail.com`.
