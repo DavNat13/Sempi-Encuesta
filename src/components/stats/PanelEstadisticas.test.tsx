@@ -54,7 +54,11 @@ describe("PanelEstadisticas: grupos ocultos", () => {
   });
 
   it("no presenta el conteo de piezas como envíos ni como personas", () => {
-    render(<PanelEstadisticas filtros={filtros} datos={estadisticasDePrueba()} />);
+    const datos = estadisticasDePrueba({
+      resumen: resumenCompleto,
+      edad: { grupos: [{ seccion: "casados", rango: "25-34", count: 7 }], totalVisible: 7 },
+    });
+    render(<PanelEstadisticas filtros={filtros} datos={datos} />);
     expect(screen.getByText(/menciones de piezas/i)).toBeInTheDocument();
     expect(screen.queryByText(/piezas.*envíos/i)).not.toBeInTheDocument();
   });
@@ -65,6 +69,15 @@ describe("PanelEstadisticas: grupos ocultos", () => {
     });
     render(<PanelEstadisticas filtros={filtros} datos={datos} />);
     expect(screen.queryByText(/menciones de piezas/i)).not.toBeInTheDocument();
+  });
+
+  it("oculta el total de piezas si OTRO bloque (edad) tiene grupos ocultos", () => {
+    const datos = estadisticasDePrueba({
+      edad: { grupos: [{ seccion: "casados", rango: "25-34", count: 1 }], totalVisible: null },
+    });
+    render(<PanelEstadisticas filtros={filtros} datos={datos} />);
+    expect(screen.queryByText(/menciones de piezas/i)).not.toBeInTheDocument();
+    expect(screen.getByText(/Mayor: .* con 5 menciones\./)).toBeInTheDocument();
   });
 
   it("dice menciones en la cifra mayor de piezas", () => {

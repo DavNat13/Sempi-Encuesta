@@ -6,7 +6,13 @@ import { GraficoBarras } from "./GraficoBarras";
 import { NotaUmbral } from "./NotaUmbral";
 import { Hoja } from "./Hoja";
 
-export function BloquePiezas({ piezas }: { piezas: Estadisticas["piezas"] }) {
+export function BloquePiezas({
+  piezas,
+  hayOcultos,
+}: {
+  piezas: Estadisticas["piezas"];
+  hayOcultos: boolean;
+}) {
   const filas = filasPiezas(piezas);
   return (
     <Hoja titulo="Piezas de papelería">
@@ -16,7 +22,7 @@ export function BloquePiezas({ piezas }: { piezas: Estadisticas["piezas"] }) {
         cifra={cifraMayor(filas, "menciones")}
         filas={filas}
       />
-      {piezas.totalVisible !== null && (
+      {!hayOcultos && piezas.totalVisible !== null && (
         <p className="text-sm font-bold text-marino">
           {formatearNumero(piezas.totalVisible)} menciones de piezas (cada pieza marcada cuenta una vez por envío).
         </p>

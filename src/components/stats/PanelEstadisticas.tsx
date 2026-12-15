@@ -15,7 +15,7 @@ export function PanelEstadisticas({ filtros, datos }: { filtros: ValoresFiltro; 
       <FiltrosEstadisticas filtros={filtros} />
       <BloqueResumen resumen={datos.resumen} hayOcultos={hayOcultos} />
       <BloqueEdad edad={datos.edad} />
-      <BloquePiezas piezas={datos.piezas} />
+      <BloquePiezas piezas={datos.piezas} hayOcultos={hayOcultos} />
       <BloqueSatisfaccion satisfaccion={datos.satisfaccion} hayOcultos={hayOcultos} />
       <BloqueDiario diario={datos.diario} />
     </div>
