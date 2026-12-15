@@ -11,10 +11,11 @@
 <link rel="stylesheet" href="paginas.css">
 </head>
 <body>
-<main class="pagina pila">
+<a class="saltar-contenido" href="#main">Saltar al contenido</a>
+<main id="main" tabindex="-1" class="pagina pila">
   <p><a class="volver-proto" href="index.html"><span class="i i-izq" aria-hidden="true"></span>Prototipos</a></p>
 
-  <h1 class="script" style="font-size:54px">Errores</h1>
+  <h1 class="script titulo-pagina" >Errores</h1>
   <p>Tres avisos distintos. En todos queda abierta la salida de escribir la respuesta.</p>
 
   <section class="hoja hoja--gira aviso" aria-labelledby="e1">
@@ -27,8 +28,8 @@
         <li>En "Micrófono" elige "Permitir".</li>
         <li>Vuelve aquí y toca "Intentar de nuevo".</li>
       </ol>
-      <button class="btn btn--lima" type="button"><span class="i i-rehacer" aria-hidden="true"></span>Intentar de nuevo</button>
-      <p class="campo__ayuda" style="margin-top:var(--e3)">¿Prefieres no usarlo? Escribe tu respuesta en el cuadro de texto, es igual de valiosa.</p>
+      <button class="btn btn--peri" type="button"><span class="i i-rehacer" aria-hidden="true"></span>Intentar de nuevo</button>
+      <p class="campo__ayuda mt-e3">¿Prefieres no usarlo? Escribe tu respuesta en el cuadro de texto, es igual de valiosa.</p>
     </div>
   </section>
 
@@ -41,7 +42,7 @@
     </div>
   </section>
 
-  <section class="hoja hoja--gira aviso" aria-labelledby="e3" style="background:color-mix(in srgb,var(--lima) 40%,#fff)">
+  <section class="hoja hoja--gira aviso aviso--peri" aria-labelledby="e3">
     <span class="aviso__icono" aria-hidden="true"><span class="i i-ojo"></span></span>
     <div>
       <h2 id="e3">Estás dentro de otra aplicación</h2>

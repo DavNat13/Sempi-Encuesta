@@ -10,19 +10,20 @@
 <link rel="stylesheet" href="paginas.css">
 </head>
 <body>
-<main class="pagina pagina--ancha">
+<a class="saltar-contenido" href="#main">Saltar al contenido</a>
+<main id="main" tabindex="-1" class="pagina pagina--ancha">
   <header class="cab relativo">
     <a class="marca" href="index.html" aria-label="Sempi, estudio creativo. Volver al índice de prototipos">
       <span class="marca__circulo script" aria-hidden="true">Sempi</span>
       <span class="marca__sub">Estudio creativo.</span>
     </a>
-    <img class="sticker" style="--w:70px;--g:8deg;position:static" src="assets/stickers/matasellos.svg" alt="" aria-hidden="true">
+    <img class="sticker" style="--w:70px;--g:8deg" src="assets/stickers/matasellos.svg" alt="" aria-hidden="true">
   </header>
 
   <div class="portada">
     <section class="portada__intro">
-      <img class="sticker" style="--w:58px;--g:-12deg;right:6%;top:-6px" src="assets/stickers/destellos.svg" alt="" aria-hidden="true">
-      <p><span class="cinta">Encuesta · 10 a 15 minutos</span></p>
+      <img class="sticker hola-sticker" style="--w:58px;--g:-12deg" src="assets/stickers/destellos.svg" alt="" aria-hidden="true">
+      <p><span class="cinta">~10–15 min · puedes hablar o escribir</span></p>
       <h1>
         <span class="script titulo-sempi">Sempi</span>
         <span class="titulo-hola">¡Hola! Gracias por estar aquí.</span>
@@ -30,13 +31,13 @@
       <p>Me llamo Katalina Sandoval Garrido y estudio Diseño Gráfico en Santo Tomás. Estoy desarrollando mi proyecto de título, SEMPI: un estudio creativo que diseña papelería e identidad visual personalizada para matrimonios y eventos, desde la invitación hasta la decoración.</p>
       <p>Con esta encuesta quiero conocer cómo viven las parejas la organización de su matrimonio: dónde buscan ideas, qué les gusta, qué les ha costado y qué esperan de un servicio así. Responder toma alrededor de 10 a 15 minutos.</p>
       <div class="polaroid">
-        <span class="cinta cinta--rosa" aria-hidden="true">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+        <span class="cinta cinta--rosa cinta--vacia" aria-hidden="true"></span>
         <div class="polaroid__foto" role="img" aria-label="Una pareja de la mano frente al cielo"></div>
       </div>
     </section>
 
     <form class="hoja hoja--espiral portada__form pila" data-consent aria-labelledby="t-resp">
-      <h2 id="t-resp" class="campo__etiqueta" style="font-size:24px">Sobre tus respuestas</h2>
+      <h2 id="t-resp" class="campo__etiqueta h2-seccion">Sobre tus respuestas</h2>
       <ul class="lista-confianza">
         <li><span class="i i-candado" aria-hidden="true"></span><span>Esta encuesta tiene <strong>fines exclusivamente educativos</strong>.</span></li>
         <li><span class="i i-ojo" aria-hidden="true"></span><span>Tus respuestas son <strong>confidenciales</strong>: solo yo las leeré y no se publicarán con tu nombre.</span></li>
@@ -53,12 +54,12 @@
           <li>Por favor, <strong>no menciones datos de otras personas</strong> (nombres completos, teléfonos, etc.) ni de menores.</li>
         </ul>
       </details>
-      <fieldset style="border:0;padding:0;margin:0" class="pila">
+      <fieldset class="sin-borde pila">
         <legend class="sr-only">Consentimiento</legend>
         <label class="check"><input type="checkbox" data-acepta class="i-ok"><span><strong>Acepto participar</strong> en esta encuesta y que mis respuestas, incluidos los audios de mi voz, sean usadas para el proyecto de título descrito, según la <a href="#">Política de privacidad</a> y los <a href="#">Términos y condiciones</a>.</span></label>
         <label class="check"><input type="checkbox" data-acepta class="i-ok"><span><strong>Soy mayor de 18 años.</strong></span></label>
       </fieldset>
-      <h2 class="campo__etiqueta" style="font-size:24px;margin-top:var(--e5)">Elige tu sección</h2>
+      <h2 class="campo__etiqueta h2-seccion mt-e5">Elige tu sección</h2>
       <p class="ayuda-estado" data-ayuda aria-live="polite"><span class="i i-candado" aria-hidden="true"></span><span>Marca las dos casillas para continuar.</span></p>
       <div class="secciones">
         <div class="seccion-op">

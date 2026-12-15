@@ -11,15 +11,16 @@
 <link rel="stylesheet" href="admin.css">
 </head>
 <body class="admin">
-<main class="admin-login">
+<a class="saltar-contenido" href="#main">Saltar al contenido</a>
+<main id="main" tabindex="-1" class="admin-login">
   <p><a class="volver-proto" href="index.html"><span class="i i-izq" aria-hidden="true"></span>Prototipos</a></p>
   <h1 class="script">Sempi</h1>
   <p><strong>Área privada.</strong> Solo para Katalina.</p>
   <form class="pila" action="admin.html">
-    <label class="campo"><span class="campo__etiqueta" style="font-size:17px">Correo</span><input class="entrada" type="email" autocomplete="username" required></label>
-    <label class="campo"><span class="campo__etiqueta" style="font-size:17px">Contraseña</span><input class="entrada" type="password" autocomplete="current-password" required></label>
+    <label class="campo"><span class="campo__etiqueta campo__etiqueta--chica">Contraseña</span><input class="entrada" type="password" autocomplete="current-password" required></label>
+    <div class="turnstile" aria-label="Verificación de Cloudflare Turnstile (marcador de posición)"><span class="i i-ok" aria-hidden="true"></span>Verificación Cloudflare Turnstile</div>
     <button class="btn btn--azul btn--grande" type="submit">Entrar</button>
-    <p class="campo__ayuda" role="status">Después de varios intentos fallidos, el ingreso se bloquea unos minutos.</p>
+    <p class="campo__ayuda">Después de varios intentos fallidos, el ingreso se bloquea unos minutos.</p>
   </form>
 </main>
 </body>
