@@ -1,6 +1,7 @@
 // Adaptador de Supabase Storage para los audios pendientes (docs/08, S-01 y S-06).
 // Solo el servidor lo usa, con la service role; el cliente nunca ve la clave.
 // El cliente se crea de forma perezosa, como en rate-limit-supabase.ts.
+import "server-only";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
 export const BUCKET_AUDIOS = "audios";
