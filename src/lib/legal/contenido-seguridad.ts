@@ -8,14 +8,14 @@ export const CONTENIDO_SEGURIDAD = `# Seguridad · RESUMEN PÚBLICO v0.1
 ## Cómo protegemos tus respuestas
 - **Acceso restringido.** Las respuestas y los audios solo los puede revisar la responsable del proyecto, con autenticación.
 - **Audios privados.** Los audios se guardan en un almacenamiento privado, sin enlaces públicos.
-- **Conexión cifrada.** La encuesta se entrega solo por HTTPS.
+- **Conexión cifrada.** El sitio envía la cabecera HSTS, que obliga a usar HTTPS.
 - **Datos mínimos.** Solo se piden los datos necesarios para el análisis; detalle en la [Política de privacidad](politica-de-privacidad.md).
 
 ## Protección frente a abusos
-La encuesta incluye medidas contra envíos automatizados, spam y uso excesivo del servicio.
+Contra envíos automatizados y spam, la encuesta usa un campo trampa (honeypot), un tiempo mínimo de llenado y un límite de envíos por IP.
 
 ## Cuentas y dependencias
-Las cuentas de los proveedores usan autenticación de dos factores. Las dependencias del sitio se revisan con herramientas de seguridad antes de cada despliegue.
+Las cuentas de los proveedores usan autenticación de dos factores (2FA). Las dependencias se revisan con npm audit y Dependabot.
 
 ## Reportar una vulnerabilidad
 Si encuentras una posible vulnerabilidad, escribe a kata.proyecto.t@gmail.com con una descripción y los pasos para reproducirla. Te pedimos divulgación responsable: no accedas a datos de otras personas, no alteres el servicio y espera un plazo razonable para corregirla antes de divulgarla. Las instrucciones completas están en el archivo SECURITY.md del repositorio.
