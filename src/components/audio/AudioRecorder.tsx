@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { CronometroGrabadora, EstadoGrabadoraTexto } from "./EstadoGrabadoraTexto";
 import { IconoBorrar, IconoDetener, IconoMicrofono, IconoReintentar } from "./AudioRecorderIcons";
 import { MENSAJES } from "./mensajesGrabadora";
+import { ReproductorGrabacion } from "./ReproductorGrabacion";
 import { soportaGrabacion } from "./recorderMedia";
 import { useRecorder, type Grabacion } from "./useRecorder";
 
@@ -58,7 +59,7 @@ export function AudioRecorder({ subiendo = false, falloSubida = false, onCambio,
       </div>
 
       {conAudio && grabacion ? (
-        <audio controls preload="metadata" src={grabacion.url} aria-label="Escuchar tu grabación" className="w-full" />
+        <ReproductorGrabacion url={grabacion.url} segundos={grabacion.segundos} />
       ) : null}
 
       {st.estado === "idle" ? (
