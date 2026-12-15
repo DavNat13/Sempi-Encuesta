@@ -25,7 +25,7 @@ export function CasillasConsentimiento({ aceptoParticipar, mayorDeEdad, onCambio
           name={acepto.id}
           checked={aceptoParticipar}
           onChange={(e) => onCambio("aceptoParticipar", e.target.checked)}
-          className="mt-1 size-5 shrink-0 accent-[var(--marino)]"
+          className="casilla-sempi"
         />
         <Texto partes={acepto.partes} />
       </label>
@@ -35,7 +35,7 @@ export function CasillasConsentimiento({ aceptoParticipar, mayorDeEdad, onCambio
           name={edad.id}
           checked={mayorDeEdad}
           onChange={(e) => onCambio("mayorDeEdad", e.target.checked)}
-          className="mt-1 size-5 shrink-0 accent-[var(--marino)]"
+          className="casilla-sempi"
         />
         <Texto partes={edad.partes} />
       </label>

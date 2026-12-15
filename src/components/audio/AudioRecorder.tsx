@@ -16,7 +16,7 @@ export interface AudioRecorderProps {
 }
 
 const BOTON =
-  "inline-flex min-h-11 items-center gap-2 rounded-full px-5 py-2 text-base font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--azul)]";
+  "inline-flex min-h-11 items-center gap-2 px-5 py-2 text-base font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--azul)]";
 
 export function AudioRecorder({ subiendo = false, falloSubida = false, onCambio, onReintentarSubida }: AudioRecorderProps) {
   const { st, grabacion, iniciar, detener, descartar, subir, terminarSubida } = useRecorder();
@@ -61,39 +61,45 @@ export function AudioRecorder({ subiendo = false, falloSubida = false, onCambio,
         <audio controls preload="metadata" src={grabacion.url} aria-label="Escuchar tu grabación" className="w-full" />
       ) : null}
 
-      <div className="flex flex-wrap gap-3">
+      {st.estado === "idle" ? (
+        <span aria-hidden="true" className="mic-grande">
+          <IconoMicrofono />
+        </span>
+      ) : null}
+
+      <div className="flex flex-wrap justify-center gap-3">
         {st.estado === "idle" ? (
-          <button type="button" onClick={() => void iniciar()} className={`${BOTON} bg-[var(--fucsia)] text-white`}>
+          <button type="button" onClick={() => void iniciar()} className={`${BOTON} boton-grabar`}>
             <IconoMicrofono />
             Grabar
           </button>
         ) : null}
         {st.estado === "error" && !fallaSubida ? (
-          <button type="button" onClick={() => void iniciar()} className={`${BOTON} bg-[var(--marino)] text-white`}>
+          <button type="button" onClick={() => void iniciar()} className={`${BOTON} boton-grabadora-oscuro`}>
             <IconoReintentar />
             Reintentar
           </button>
         ) : null}
         {fallaSubida ? (
-          <button type="button" onClick={() => onReintentarSubida?.()} className={`${BOTON} bg-[var(--marino)] text-white`}>
+          <button type="button" onClick={() => onReintentarSubida?.()} className={`${BOTON} boton-grabadora-oscuro`}>
             <IconoReintentar />
             Reintentar subida
           </button>
         ) : null}
         {st.estado === "recording" ? (
-          <button type="button" onClick={detener} className={`${BOTON} bg-[var(--marino)] text-white`}>
+          <button type="button" onClick={detener} className={`${BOTON} boton-grabadora-oscuro`}>
             <IconoDetener />
             Detener
           </button>
         ) : null}
         {st.estado === "recorded" ? (
-          <button type="button" onClick={() => void iniciar()} className={`${BOTON} border-2 border-[var(--marino)] text-[var(--marino)]`}>
+          <button type="button" onClick={() => void iniciar()} className={`${BOTON} boton-grabadora-sec`}>
             <IconoMicrofono />
             Regrabar
           </button>
         ) : null}
         {conAudio ? (
-          <button type="button" onClick={descartar} className={`${BOTON} border-2 border-[var(--marino)] text-[var(--marino)]`}>
+          <button type="button" onClick={descartar} className={`${BOTON} boton-grabadora-sec`}>
             <IconoBorrar />
             Borrar
           </button>

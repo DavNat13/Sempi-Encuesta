@@ -24,7 +24,7 @@ export function AgeRange({ legend, opciones = EDAD_RANGOS, valor, onCambio }: Ag
         {opciones.map((opcion, indice) => (
           <label
             key={opcion}
-            className="flex min-h-11 cursor-pointer items-center gap-3 rounded-md border-2 border-marino bg-papel px-4 py-2 text-base text-marino has-[:checked]:bg-lima has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--azul)]"
+            className="boleto flex min-h-11 cursor-pointer items-center gap-3 px-4 py-2 text-base text-marino has-[:checked]:bg-lima has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--azul)]"
           >
             <input
               ref={(el) => {
@@ -42,7 +42,7 @@ export function AgeRange({ legend, opciones = EDAD_RANGOS, valor, onCambio }: Ag
                 onCambio(opciones[siguiente]);
                 refs.current[siguiente]?.focus();
               }}
-              className="size-5 shrink-0 accent-[var(--marino)]"
+              className="casilla-sempi"
             />
             <span className="font-bold">{opcion}</span>
           </label>

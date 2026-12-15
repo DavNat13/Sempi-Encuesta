@@ -24,7 +24,7 @@ export function CheckboxGroup({ legend, opciones = PIEZAS, valores, onCambio }: 
         return (
           <label
             key={opcion}
-            className="flex min-h-11 cursor-pointer items-center gap-3 rounded-md border-2 border-marino bg-papel px-3 py-2 text-base leading-snug text-marino"
+            className="ficha flex min-h-11 cursor-pointer items-center gap-3 border-2 border-marino bg-papel px-3 py-2 text-base leading-snug text-marino"
           >
             <input
               type="checkbox"

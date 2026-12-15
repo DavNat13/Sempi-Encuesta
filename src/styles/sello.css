@@ -1,0 +1,105 @@
+/* Sellos postales: borde perforado con máscara, progreso, casillas y escala 1 a 5. */
+
+/* Perforado: el propio sello se recorta con círculos en sus bordes (máscara). */
+.sello-perfo {
+  --r: 4px;
+  --p: 14px;
+  --k: calc(var(--r) * 1.4);
+  -webkit-mask:
+    linear-gradient(#000 0 0) center / calc(100% - var(--k)) calc(100% - var(--k)) no-repeat,
+    radial-gradient(circle at 50% 0, #0000 var(--r), #000 calc(var(--r) + 0.5px)) top / var(--p) var(--k) space no-repeat,
+    radial-gradient(circle at 50% 100%, #0000 var(--r), #000 calc(var(--r) + 0.5px)) bottom / var(--p) var(--k) space no-repeat,
+    radial-gradient(circle at 0 50%, #0000 var(--r), #000 calc(var(--r) + 0.5px)) left / var(--k) var(--p) no-repeat space,
+    radial-gradient(circle at 100% 50%, #0000 var(--r), #000 calc(var(--r) + 0.5px)) right / var(--k) var(--p) no-repeat space;
+  mask:
+    linear-gradient(#000 0 0) center / calc(100% - var(--k)) calc(100% - var(--k)) no-repeat,
+    radial-gradient(circle at 50% 0, #0000 var(--r), #000 calc(var(--r) + 0.5px)) top / var(--p) var(--k) space no-repeat,
+    radial-gradient(circle at 50% 100%, #0000 var(--r), #000 calc(var(--r) + 0.5px)) bottom / var(--p) var(--k) space no-repeat,
+    radial-gradient(circle at 0 50%, #0000 var(--r), #000 calc(var(--r) + 0.5px)) left / var(--k) var(--p) no-repeat space,
+    radial-gradient(circle at 100% 50%, #0000 var(--r), #000 calc(var(--r) + 0.5px)) right / var(--k) var(--p) no-repeat space;
+}
+
+/* Progreso: tira de sello perforado; el relleno es fucsia con borde marino */
+.sello-progreso {
+  --r: 3px;
+  --p: 10px;
+  height: 22px;
+  background: var(--papel);
+  overflow: hidden;
+}
+
+.sello-progreso > div {
+  height: 100%;
+  background: var(--fucsia);
+  border-right: var(--borde);
+}
+
+/* Escala 1 a 5: estampillas; la marcada se levanta, gira y cambia de marco */
+.sello-op {
+  position: relative;
+  border-radius: 2px;
+}
+
+.sello-op:has(input:focus-visible) {
+  outline: 3px solid var(--azul);
+  outline-offset: 4px;
+}
+
+.sello-escala {
+  --r: 3.5px;
+  --p: 11px;
+  --k: calc(var(--r) * 1.4);
+  box-shadow: inset 0 0 0 3px var(--papel), inset 0 0 0 5px var(--marino);
+  transition: transform 0.2s var(--rebote);
+}
+
+.sello-op:hover .sello-escala {
+  transform: translateY(-3px) rotate(-2deg);
+}
+
+.sello-op:has(input:checked) .sello-escala {
+  background: var(--lima);
+  transform: rotate(-4deg) scale(1.08);
+  box-shadow: inset 0 0 0 3px var(--fucsia), inset 0 0 0 5px var(--marino);
+}
+
+/* Casillas (consentimiento y piezas): cuadrito con marca de verificación dibujada en CSS */
+.casilla-sempi {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  margin: 2px 0 0;
+  background: var(--papel);
+  border: var(--borde);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.casilla-sempi:checked {
+  background: var(--lima);
+}
+
+.casilla-sempi:checked::after {
+  content: "";
+  width: 8px;
+  height: 14px;
+  border: solid var(--marino);
+  border-width: 0 3px 3px 0;
+  transform: translate(-1px, -2px) rotate(45deg);
+}
+
+.casilla-sempi:focus-visible {
+  outline: 3px solid var(--azul);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sello-escala,
+  .sello-op:hover .sello-escala {
+    transition: none;
+    transform: none;
+  }
+}

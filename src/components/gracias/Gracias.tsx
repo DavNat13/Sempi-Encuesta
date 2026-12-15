@@ -13,16 +13,21 @@ export function Gracias() {
   }, []);
 
   return (
-    <main id="main" className="mx-auto grid max-w-2xl gap-8 px-5 py-12">
-      <h1 className="m-0 font-script text-5xl text-marino">Gracias</h1>
+    <main id="main" className="gracias-pagina relative mx-auto grid max-w-2xl gap-8 px-5 py-12">
+      {/* Dos stickers como máximo por pantalla: decorativos, fuera de campos y botones */}
+      {/* eslint-disable-next-line @next/next/no-img-element -- sticker decorativo SVG, aria-hidden */}
+      <img src="/stickers/anillo.svg" alt="" aria-hidden="true" className="sticker sticker-gracias-anillo" />
+      {/* eslint-disable-next-line @next/next/no-img-element -- sticker decorativo SVG, aria-hidden */}
+      <img src="/stickers/destellos.svg" alt="" aria-hidden="true" className="sticker sticker-gracias-destellos" />
+      <h1 className="gracias-titulo m-0">Gracias</h1>
       <p className="m-0 text-xl leading-relaxed text-marino">
         ¡Gracias por tu tiempo! Tus respuestas me ayudan muchísimo a construir SEMPI. Si conoces a otra pareja que quiera
         participar, compártele esta encuesta.
       </p>
-      <section aria-label="Código de envío" className="grid gap-3 rounded-lg border-2 border-marino bg-papel p-5 shadow-[6px_6px_0_var(--marino)]">
+      <section aria-label="Código de envío" className="hoja hoja--espiral hoja--gira grid gap-3">
         {codigo ? (
           <p className="m-0 text-lg leading-relaxed text-marino">
-            Tu código de envío es <strong className="font-mono tracking-widest">{codigo}</strong>. Guárdalo: con él puedo
+            Tu código de envío es <strong className="codigo-envio">{codigo}</strong>. Guárdalo: con él puedo
             encontrar y borrar tus respuestas si me lo pides.
           </p>
         ) : (
@@ -31,7 +36,7 @@ export function Gracias() {
           </p>
         )}
       </section>
-      <Link href="/" className="justify-self-start rounded-full border-2 border-marino px-6 py-3 text-base font-bold text-marino">
+      <Link href="/" className="btn-sempi btn-sempi--suave enlace-volver">
         Volver al inicio
       </Link>
     </main>

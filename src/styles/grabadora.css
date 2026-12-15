@@ -1,0 +1,90 @@
+/* Grabadora: el micrófono es el protagonista, con anillo de matasellos sobre el botón. */
+
+/* Micrófono de 96 px con anillo de matasellos (decorativo: el texto del estado comunica) */
+.mic-grande {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  margin: 1.25rem auto 1rem;
+  background: var(--fucsia);
+  color: var(--marino);
+  border: var(--borde);
+  border-radius: 50%;
+  box-shadow: var(--sombra);
+}
+
+.mic-grande svg {
+  width: 40px;
+  height: 40px;
+}
+
+/* Anillo punteado, girado: como un matasellos sobre el sobre */
+.mic-grande::before {
+  content: "";
+  position: absolute;
+  inset: -14px;
+  border: 3px dashed var(--marino);
+  border-radius: 50%;
+  rotate: -8deg;
+}
+
+/* Arco exterior: se abre arriba y abajo */
+.mic-grande::after {
+  content: "";
+  position: absolute;
+  inset: -26px;
+  border: 2px solid var(--marino);
+  border-radius: 50%;
+  border-top-color: transparent;
+  border-bottom-color: transparent;
+}
+
+/* Botón Grabar: fucsia con texto marino en negrita (texto grande, docs/07) */
+.boton-grabar {
+  background: var(--fucsia);
+  color: var(--marino);
+  font-size: 19px;
+  font-weight: 700;
+  border: var(--borde);
+  box-shadow: var(--sombra);
+}
+
+/* Acciones secundarias de la grabadora: marino con texto blanco, o contorno marino */
+.boton-grabadora-sec {
+  background: var(--papel);
+  color: var(--marino);
+  border: var(--borde);
+  box-shadow: var(--sombra);
+}
+
+.boton-grabadora-oscuro {
+  background: var(--marino);
+  color: var(--papel);
+  border: var(--borde);
+  box-shadow: var(--sombra);
+}
+
+/* Barra de tiempo con riel de cuaderno */
+.riel-tiempo {
+  height: 18px;
+  border: var(--borde);
+  border-radius: 9px;
+  background: repeating-linear-gradient(90deg, var(--papel) 0 10px, var(--linea) 10px 12px);
+  overflow: hidden;
+}
+
+.riel-tiempo > span {
+  display: block;
+  height: 100%;
+  background: var(--periwinkle);
+  border-right: var(--borde);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mic-grande,
+  .boton-grabar {
+    transition: none;
+  }
+}
