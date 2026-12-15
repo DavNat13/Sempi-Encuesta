@@ -1,3 +1,4 @@
+import "server-only";
 // Adaptador real del límite de peticiones sobre la tabla rate_limits, mediante la
 // función incrementar_limite (migración 004). Un solo cliente por proceso, creado
 // de forma perezosa la primera vez que se necesita.
