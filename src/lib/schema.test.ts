@@ -1,9 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { buildSubmissionSchema, LIMITES } from "./schema";
+import { buildSubmissionSchema } from "./schema";
 import { getQuestions, PIEZAS } from "./questions";
 import type { Question } from "./questions";
-
-const MB = 1024 * 1024;
 
 function envio(extra: Record<string, unknown> = {}) {
   return {
@@ -61,19 +59,21 @@ describe("buildSubmissionSchema: respuestas", () => {
     expect(r.success).toBe(false);
   });
 
-  it("rechaza claves de la otra sección", () => {
-    const clave = getQuestions("por_casarse").find(
-      (q) => !getQuestions("casados").some((c) => c.key === q.key),
-    );
-    if (!clave) return;
-    const r = porCasarse.safeParse(envio({ answers: { p99: "x" } }));
+  it("rechaza una clave exclusiva de por_casarse (p33) en la sección casados", () => {
+    expect(getQuestions("casados").some((c) => c.key === "p33")).toBe(false);
+    const r = casados.safeParse(envio({ answers: { p33: "x" } }));
     expect(r.success).toBe(false);
+  });
+
+  it("acepta una clave exclusiva de por_casarse (p33) en su sección", () => {
+    const r = porCasarse.safeParse(envio({ answers: { p33: "x" } }));
+    expect(r.success).toBe(true);
   });
 
   it("rechaza un texto de 5.001 caracteres y acepta 5.000", () => {
     const key = primera("casados", "abierta");
-    const ok = { [key]: "a".repeat(LIMITES.respuestaMax) };
-    const mal = { [key]: "a".repeat(LIMITES.respuestaMax + 1) };
+    const ok = { [key]: "a".repeat(5000) };
+    const mal = { [key]: "a".repeat(5001) };
     expect(casados.safeParse(envio({ answers: ok })).success).toBe(true);
     expect(casados.safeParse(envio({ answers: mal })).success).toBe(false);
   });
@@ -92,6 +92,19 @@ describe("buildSubmissionSchema: respuestas", () => {
     const key = primera("casados", "corto");
     const r = casados.safeParse(envio({ answers: { [key]: "a".repeat(61) } }));
     expect(r.success).toBe(false);
+  });
+
+  it("acepta un apodo con emoji (Ana 🌸)", () => {
+    const key = primera("casados", "corto");
+    expect(casados.safeParse(envio({ answers: { [key]: "Ana 🌸" } })).success).toBe(true);
+  });
+
+  it("cuenta emojis por code point: 60 emojis se aceptan y 61 se rechazan", () => {
+    const key = primera("casados", "corto");
+    const sesenta = "🌸".repeat(60);
+    expect([...sesenta].length).toBe(60);
+    expect(casados.safeParse(envio({ answers: { [key]: sesenta } })).success).toBe(true);
+    expect(casados.safeParse(envio({ answers: { [key]: "🌸".repeat(61) } })).success).toBe(false);
   });
 });
 

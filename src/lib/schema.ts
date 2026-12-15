@@ -14,6 +14,18 @@ export const LIMITES = {
 } as const;
 
 export const MIMES_AUDIO = ["audio/webm", "audio/mp4", "audio/ogg"] as const;
+type MimeAudio = (typeof MIMES_AUDIO)[number];
+
+// Extensiones permitidas para cada MIME de audio.
+const EXTENSIONES: Record<MimeAudio, readonly string[]> = {
+  "audio/webm": ["webm"],
+  "audio/mp4": ["m4a", "mp4"],
+  "audio/ogg": ["ogg"],
+};
+
+const UUID = "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}";
+// Ruta fijada por el servidor (S-01): pending/{submission_id}/{question_key}-{uuid}.{ext}
+const RUTA_AUDIO = new RegExp(`^pending/(${UUID})/(p\\d{2})-(${UUID})\\.([a-z0-9]+)$`);
 
 export type SubmissionInput = {
   sessionToken: string;
@@ -31,11 +43,13 @@ export type SubmissionInput = {
 };
 
 // Longitud máxima de una respuesta según su tipo: los textos cortos (nombre o apodo) van a 60.
+// PROVISIONAL: el límite de 60 para textos cortos está pendiente de aprobación de Katalina.
 function maxRespuesta(tipo: string): number {
   return tipo === "corto" ? LIMITES.apodoMax : LIMITES.respuestaMax;
 }
 
 // Valida que las respuestas usen solo claves de la sección y no superen su longitud.
+// La longitud se cuenta en code points, para que un emoji cuente como 1.
 function esquemaRespuestas(section: Section) {
   const tipos = new Map(getQuestions(section).map((q) => [q.key, q.type]));
   return z.record(z.string(), z.string()).superRefine((obj, ctx) => {
@@ -49,7 +63,7 @@ function esquemaRespuestas(section: Section) {
         });
         continue;
       }
-      if (valor.length > maxRespuesta(tipo)) {
+      if ([...valor].length > maxRespuesta(tipo)) {
         ctx.addIssue({
           code: "custom",
           path: [clave],
@@ -60,10 +74,10 @@ function esquemaRespuestas(section: Section) {
   });
 }
 
-// Valida cada audio: clave de pregunta de la sección, MIME, duración y tamaño.
+// Valida cada audio: clave de pregunta de la sección, ruta, MIME, duración y tamaño.
 function esquemaAudio(claves: Set<string>) {
   return z
-    .strictObject({
+    .object({
       questionKey: z
         .string()
         .refine((k) => claves.has(k), { error: "Pregunta de audio desconocida" }),
@@ -82,7 +96,19 @@ function esquemaAudio(claves: Set<string>) {
         .positive({ error: "Tamaño no válido" })
         .max(LIMITES.audioBytesMax, { error: "El audio supera 10 MB" }),
     })
-    .strict();
+    .strict()
+    .superRefine((audio, ctx) => {
+      const m = RUTA_AUDIO.exec(audio.path);
+      if (!m || m[2] !== audio.questionKey) {
+        ctx.addIssue({ code: "custom", path: ["path"], message: "Ruta de audio no válida" });
+      } else if (!EXTENSIONES[audio.mime].includes(m[4])) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["path"],
+          message: "La extensión no coincide con el formato de audio",
+        });
+      }
+    });
 }
 
 // Esquema del envío completo. Todo objeto es estricto: no se aceptan claves extra.

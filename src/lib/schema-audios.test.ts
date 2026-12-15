@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import { buildSubmissionSchema } from "./schema";
 
 const MB = 1024 * 1024;
+const SUB = "3f2b1c4e-8a9d-4b6e-9c1f-2a7d5e8b0c34";
+const UUID = "9d8c7b6a-5f4e-4d3c-8b2a-1e0f9a8b7c6d";
 
 function envio(extra: Record<string, unknown> = {}) {
   return {
@@ -18,7 +20,7 @@ function envio(extra: Record<string, unknown> = {}) {
 function audio(extra: Record<string, unknown> = {}) {
   return {
     questionKey: "p02",
-    path: "pending/sub-1/p02-abc.webm",
+    path: `pending/${SUB}/p02-${UUID}.webm`,
     mime: "audio/webm",
     durationS: 120,
     sizeBytes: 1 * MB,
@@ -27,6 +29,8 @@ function audio(extra: Record<string, unknown> = {}) {
 }
 
 const casados = buildSubmissionSchema("casados");
+const aceptado = (a: Record<string, unknown>) =>
+  casados.safeParse(envio({ audios: [audio(a)] })).success;
 
 describe("buildSubmissionSchema: audios", () => {
   it("acepta un audio válido", () => {
@@ -62,5 +66,38 @@ describe("buildSubmissionSchema: audios", () => {
 
   it("rechaza claves extra dentro de un audio (estricto)", () => {
     expect(casados.safeParse(envio({ audios: [audio({ url: "https://x" })] })).success).toBe(false);
+  });
+});
+
+describe("buildSubmissionSchema: ruta de audio", () => {
+  it("acepta la ruta pending/{submission_id}/{question_key}-{uuid}.{ext} válida", () => {
+    expect(aceptado({})).toBe(true);
+    expect(aceptado({ mime: "audio/mp4", path: `pending/${SUB}/p02-${UUID}.m4a` })).toBe(true);
+    expect(aceptado({ mime: "audio/mp4", path: `pending/${SUB}/p02-${UUID}.mp4` })).toBe(true);
+    expect(aceptado({ mime: "audio/ogg", path: `pending/${SUB}/p02-${UUID}.ogg` })).toBe(true);
+  });
+
+  it("rechaza una ruta con ../ (salida del prefijo)", () => {
+    expect(aceptado({ path: `pending/../p02-${UUID}.webm` })).toBe(false);
+    expect(aceptado({ path: `pending/${SUB}/../p02-${UUID}.webm` })).toBe(false);
+  });
+
+  it("rechaza una ruta de otra sección (clave de la otra sección en la ruta)", () => {
+    expect(aceptado({ path: `pending/${SUB}/p33-${UUID}.webm` })).toBe(false);
+  });
+
+  it("rechaza una ruta cuya clave no coincide con questionKey", () => {
+    expect(aceptado({ path: `pending/${SUB}/p03-${UUID}.webm` })).toBe(false);
+  });
+
+  it("rechaza una ruta sin uuid o con prefijo distinto de pending/", () => {
+    expect(aceptado({ path: `pending/${SUB}/p02-abc.webm` })).toBe(false);
+    expect(aceptado({ path: `public/${SUB}/p02-${UUID}.webm` })).toBe(false);
+  });
+
+  it("rechaza una extensión que no coincide con el MIME", () => {
+    expect(aceptado({ mime: "audio/webm", path: `pending/${SUB}/p02-${UUID}.ogg` })).toBe(false);
+    expect(aceptado({ mime: "audio/ogg", path: `pending/${SUB}/p02-${UUID}.webm` })).toBe(false);
+    expect(aceptado({ mime: "audio/mp4", path: `pending/${SUB}/p02-${UUID}.webm` })).toBe(false);
   });
 });
