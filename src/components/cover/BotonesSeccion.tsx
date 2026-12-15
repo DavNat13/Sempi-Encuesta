@@ -29,6 +29,7 @@ export function BotonesSeccion({ habilitados, onElegir }: BotonesSeccionProps) {
           <button
             type="button"
             disabled={!habilitados}
+            aria-disabled={!habilitados}
             aria-describedby={habilitados ? undefined : idAyuda}
             onClick={() => onElegir(s.seccion)}
             className={`${CLASE_BASE} ${COLORES[s.seccion]}`}
