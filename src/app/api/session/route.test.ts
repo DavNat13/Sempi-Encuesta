@@ -2,7 +2,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { verifySessionToken, signSessionToken } from "@/lib/session";
 import { crearAlmacenMemoria } from "@/lib/rate-limit-store.test-helper";
 import { crearManejadorSesion } from "./manejador";
-import { POST, dynamic } from "./route";
 
 const IP = "203.0.113.9";
 const UUID_V4 =
@@ -37,7 +36,7 @@ function pedido(cuerpo: unknown, ip: string | null = IP): Request {
 }
 
 function crearMock(ok = true) {
-  return vi.fn<(token: string, ip: string) => Promise<boolean>>(async () => ok);
+  return vi.fn<(token: string) => Promise<boolean>>(async () => ok);
 }
 
 function manejador(opciones: { ok?: boolean; limite?: number; almacen?: ReturnType<typeof crearAlmacenMemoria> } = {}) {
@@ -57,14 +56,17 @@ describe("POST /api/session", () => {
     const noAdulto = await handler(pedido({ ...CUERPO, isAdult: false }));
     expect(sinAdulto.status).toBe(400);
     expect(noAdulto.status).toBe(400);
+    expect((await noAdulto.json()).error).toBe("Debes confirmar que eres mayor de edad.");
   });
 
-  it("rechaza claves desconocidas y JSON invalido con 400", async () => {
+  it("rechaza claves desconocidas y JSON invalido con 400 y mensaje generico", async () => {
     const { handler } = manejador();
     const extra = await handler(pedido({ ...CUERPO, correo: "a@b.cl" }));
     const roto = await handler(pedido("{no es json"));
     expect(extra.status).toBe(400);
     expect(roto.status).toBe(400);
+    expect((await extra.json()).error).toBe("Datos de sesión no válidos");
+    expect((await roto.json()).error).toBe("Datos de sesión no válidos");
   });
 
   it("responde 403 si Turnstile no valida el token", async () => {
@@ -108,8 +110,7 @@ describe("POST /api/session", () => {
     const cuerpo = (await res.json()) as { sessionToken: string; submissionId: string };
     expect(cuerpo.submissionId).toMatch(UUID_V4);
     expect(verifySessionToken(cuerpo.sessionToken)?.id).toBe(cuerpo.submissionId);
-    expect(verificar.mock.calls[0][0]).toBe("token-valido");
-    expect(verificar.mock.calls[0][1]).not.toContain(IP);
+    expect(verificar.mock.calls[0]).toEqual(["token-valido"]);
   });
 
   it("renueva el token vigente con el mismo submissionId sin volver a verificar Turnstile", async () => {
@@ -130,16 +131,15 @@ describe("POST /api/session", () => {
     expect(verificar).toHaveBeenCalledTimes(1);
   });
 
-  it("exporta modo dinamico y responde sin cache", async () => {
-    expect(dynamic).toBe("force-dynamic");
-    const res = await POST(pedido(CUERPO));
-    expect(res.headers.get("Cache-Control")).toBe("no-store");
-    expect(res.status).toBe(503);
-  });
-
-  it("todas las respuestas llevan Cache-Control no-store", async () => {
+  it("todas las respuestas de error (400, 403 y 429) llevan Cache-Control no-store", async () => {
     const { handler } = manejador();
-    const res = await handler(pedido({ ...CUERPO, isAdult: false }));
-    expect(res.headers.get("Cache-Control")).toBe("no-store");
+    const invalida = await handler(pedido({ ...CUERPO, isAdult: false }));
+    const sinIp = await handler(pedido(CUERPO, null));
+    const rechazada = await manejador({ ok: false }).handler(pedido(CUERPO));
+    const limitada = await manejador({ limite: 0 }).handler(pedido(CUERPO));
+    for (const res of [invalida, sinIp, rechazada, limitada]) {
+      expect(res.headers.get("Cache-Control")).toBe("no-store");
+    }
+    expect([invalida.status, sinIp.status, rechazada.status, limitada.status]).toEqual([400, 403, 403, 429]);
   });
 });

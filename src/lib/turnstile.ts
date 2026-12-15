@@ -18,11 +18,11 @@ function obtenerSecreto(): string {
 // Devuelve true solo si Cloudflare responde HTTP OK con success === true.
 // Ante un fallo de red, un estado HTTP distinto de OK o un cuerpo mal formado
 // se cierra (false).
+// Solo se envían secret y response: la IP no sale hacia Cloudflare.
 // Orden: primero se comprueba el token vacío (sin tocar la red ni el secreto);
 // después se lee TURNSTILE_SECRET_KEY, que lanza si falta.
 export async function verifyTurnstile(
   token: string,
-  ip: string,
   recuperar: Recuperador = fetch,
 ): Promise<boolean> {
   if (!token) return false;
@@ -31,7 +31,6 @@ export async function verifyTurnstile(
   const datos = new FormData();
   datos.append("secret", secreto);
   datos.append("response", token);
-  datos.append("remoteip", ip);
 
   try {
     const respuesta = await recuperar(URL_VERIFICACION, {

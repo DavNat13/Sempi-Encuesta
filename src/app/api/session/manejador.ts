@@ -14,16 +14,26 @@ export const VENTANA_LIMITE_SEGUNDOS = 600;
 
 export type DependenciasSesion = {
   almacen: AlmacenLimite;
-  verificarTurnstile: (token: string, ip: string) => Promise<boolean>;
+  verificarTurnstile: (token: string) => Promise<boolean>;
   limite: number;
 };
 
 const CABECERAS = { "Cache-Control": "no-store" };
 const MENSAJE_503 =
   "Servicio no disponible en este momento. Intenta de nuevo más tarde.";
+const MENSAJE_400 = "Datos de sesión no válidos";
+const MENSAJE_MAYORIA = "Debes confirmar que eres mayor de edad.";
 
 function error(estado: number, mensaje: string): Response {
   return Response.json({ error: mensaje }, { status: estado, headers: CABECERAS });
+}
+
+// Mensaje propio solo para la mayoría de edad; el resto de fallos de cuerpo es genérico.
+function mensaje400(entrada: unknown): string {
+  const adulto = (entrada as { isAdult?: unknown } | null)?.isAdult;
+  return typeof entrada === "object" && entrada !== null && adulto !== true
+    ? MENSAJE_MAYORIA
+    : MENSAJE_400;
 }
 
 function emitir(id: string): Response {
@@ -37,10 +47,9 @@ function emitir(id: string): Response {
 async function turnstileValido(
   deps: DependenciasSesion,
   token: string,
-  ipHash: string,
 ): Promise<boolean> {
   try {
-    return await deps.verificarTurnstile(token, ipHash);
+    return await deps.verificarTurnstile(token);
   } catch {
     return false;
   }
@@ -52,12 +61,10 @@ export function crearManejadorSesion(deps: DependenciasSesion) {
     try {
       entrada = await request.json();
     } catch {
-      return error(400, "La solicitud no es un JSON válido.");
+      return error(400, MENSAJE_400);
     }
     const resultado = esquemaSesion.safeParse(entrada);
-    if (!resultado.success) {
-      return error(400, "La solicitud no es válida. Confirma que eres mayor de edad.");
-    }
+    if (!resultado.success) return error(400, mensaje400(entrada));
     const cuerpo = resultado.data;
 
     const ip = ipDelCliente(request.headers);
@@ -80,7 +87,7 @@ export function crearManejadorSesion(deps: DependenciasSesion) {
         if (vigente) return emitir(vigente.id);
       }
 
-      const valido = await turnstileValido(deps, cuerpo.turnstileToken, ipHash);
+      const valido = await turnstileValido(deps, cuerpo.turnstileToken);
       if (!valido) {
         return error(403, "No pudimos verificar que eres una persona. Recarga e intenta de nuevo.");
       }

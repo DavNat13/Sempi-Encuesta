@@ -3,7 +3,6 @@ import { verifyTurnstile } from "./turnstile";
 
 const SECRETO_PRUEBA = "secreto-turnstile-de-prueba";
 const TOKEN = "token-de-prueba-turnstile";
-const IP = "203.0.113.7";
 const URL_VERIFICACION =
   "https://challenges.cloudflare.com/turnstile/v0/siteverify";
 
@@ -30,7 +29,7 @@ describe("verifyTurnstile", () => {
   it("devuelve false cuando Cloudflare responde success:false", async () => {
     const fetchSimulado = vi.fn(async () => respuesta({ success: false }));
 
-    const valido = await verifyTurnstile(TOKEN, IP, fetchSimulado);
+    const valido = await verifyTurnstile(TOKEN, fetchSimulado);
 
     expect(valido).toBe(false);
     expect(fetchSimulado).toHaveBeenCalledTimes(1);
@@ -39,19 +38,19 @@ describe("verifyTurnstile", () => {
   it("devuelve true solo cuando success es exactamente true", async () => {
     const fetchSimulado = vi.fn(async () => respuesta({ success: true }));
 
-    expect(await verifyTurnstile(TOKEN, IP, fetchSimulado)).toBe(true);
+    expect(await verifyTurnstile(TOKEN, fetchSimulado)).toBe(true);
   });
 
   it("trata como inválido cualquier success que no sea true estricto", async () => {
     const fetchSimulado = vi.fn(async () => respuesta({ success: "true" }));
 
-    expect(await verifyTurnstile(TOKEN, IP, fetchSimulado)).toBe(false);
+    expect(await verifyTurnstile(TOKEN, fetchSimulado)).toBe(false);
   });
 
-  it("envía POST a la URL oficial con secret, response y remoteip", async () => {
+  it("envía POST a la URL oficial solo con secret y response, sin IP", async () => {
     const fetchSimulado = vi.fn(async () => respuesta({ success: true }));
 
-    await verifyTurnstile(TOKEN, IP, fetchSimulado);
+    await verifyTurnstile(TOKEN, fetchSimulado);
 
     const [url, init] = fetchSimulado.mock.calls[0] as unknown as [
       string,
@@ -63,13 +62,13 @@ describe("verifyTurnstile", () => {
     expect(datos).toBeInstanceOf(FormData);
     expect(datos.get("secret")).toBe(SECRETO_PRUEBA);
     expect(datos.get("response")).toBe(TOKEN);
-    expect(datos.get("remoteip")).toBe(IP);
+    expect(datos.has("remoteip")).toBe(false);
   });
 
   it("devuelve false sin llamar a la red si el token está vacío", async () => {
     const fetchSimulado = vi.fn(async () => respuesta({ success: true }));
 
-    expect(await verifyTurnstile("", IP, fetchSimulado)).toBe(false);
+    expect(await verifyTurnstile("", fetchSimulado)).toBe(false);
     expect(fetchSimulado).not.toHaveBeenCalled();
   });
 
@@ -82,14 +81,14 @@ describe("verifyTurnstile", () => {
         }),
     );
 
-    expect(await verifyTurnstile(TOKEN, IP, fetchSimulado)).toBe(false);
+    expect(await verifyTurnstile(TOKEN, fetchSimulado)).toBe(false);
   });
 
   it("no lee el secreto si el token está vacío (rechaza sin lanzar)", async () => {
     delete process.env.TURNSTILE_SECRET_KEY;
     const fetchSimulado = vi.fn(async () => respuesta({ success: true }));
 
-    await expect(verifyTurnstile("", IP, fetchSimulado)).resolves.toBe(false);
+    await expect(verifyTurnstile("", fetchSimulado)).resolves.toBe(false);
     expect(fetchSimulado).not.toHaveBeenCalled();
   });
 
@@ -98,14 +97,14 @@ describe("verifyTurnstile", () => {
       throw new Error("red caída");
     });
 
-    expect(await verifyTurnstile(TOKEN, IP, fetchSimulado)).toBe(false);
+    expect(await verifyTurnstile(TOKEN, fetchSimulado)).toBe(false);
   });
 
   it("lanza un error en español si falta TURNSTILE_SECRET_KEY", async () => {
     delete process.env.TURNSTILE_SECRET_KEY;
     const fetchSimulado = vi.fn(async () => respuesta({ success: true }));
 
-    await expect(verifyTurnstile(TOKEN, IP, fetchSimulado)).rejects.toThrow(
+    await expect(verifyTurnstile(TOKEN, fetchSimulado)).rejects.toThrow(
       /TURNSTILE_SECRET_KEY/,
     );
   });
