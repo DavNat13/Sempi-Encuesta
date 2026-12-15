@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Condicional · Encuesta SEMPI (prototipo)</title>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="iconos.css">
+<link rel="stylesheet" href="componentes.css">
+<link rel="stylesheet" href="escala.css">
+<link rel="stylesheet" href="grabadora.css">
+<link rel="stylesheet" href="paginas.css">
+</head>
+<body>
+<main class="pagina pila">
+  <p><a class="volver-proto" href="index.html"><span class="i i-izq" aria-hidden="true"></span>Prototipos</a></p>
+
+
+  <h1 class="script" style="font-size:54px">Condicional</h1>
+  <p>Pregunta 23 de la sección <strong>¡Nos vamos a casar!</strong>. Si respondes "Sí", se abre el paso 5.</p>
+
+  <form class="pila" data-condicional>
+    <section class="hoja hoja--gira">
+      <fieldset class="grupo">
+        <legend>23. ¿Ya contrataron o consiguieron su papelería?</legend>
+        <div class="boletos">
+          <label class="boleto"><input class="oculto-foco" type="radio" name="p23" value="si" checked><span class="i i-ok" aria-hidden="true"></span>Sí</label>
+          <label class="boleto"><input class="oculto-foco" type="radio" name="p23" value="no"><span class="i i-ok" aria-hidden="true"></span>No</label>
+        </div>
+      </fieldset>
+    </section>
+
+    <section class="bloque-si pila" data-bloque-si aria-labelledby="t5">
+      <img class="sticker" style="--w:64px;--g:9deg;right:-8px;top:-30px" src="assets/stickers/nota-cinta.svg" alt="" aria-hidden="true">
+      <span class="cinta">Paso 5 · Si ya tienen su papelería</span>
+      <h2 id="t5" class="campo__etiqueta">Respondan esta parte solo si ya contrataron o consiguieron su papelería.</h2>
+      <div class="pregunta">
+        <label class="campo__etiqueta" for="p24">24. ¿Con quién la contrataron? (diseñador independiente, imprenta, tienda, emprendimiento de Instagram, la hicieron ustedes, etc.)</label>
+        <div class="entrada-voz"><textarea id="p24" class="texto" rows="3"></textarea>
+          <div class="mic-caja"><button class="mic" type="button" aria-label="Responder con voz la pregunta 24"><span class="i i-mic" aria-hidden="true"></span></button>Voz</div></div>
+      </div>
+      <div class="pregunta">
+        <label class="campo__etiqueta" for="p25">25. ¿Cómo encontraron ese servicio? (recomendación, redes sociales, Google, feria de novios, etc.)</label>
+        <div class="entrada-voz"><textarea id="p25" class="texto" rows="3"></textarea>
+          <div class="mic-caja"><button class="mic" type="button" aria-label="Responder con voz la pregunta 25"><span class="i i-mic" aria-hidden="true"></span></button>Voz</div></div>
+      </div>
+      <div class="pregunta">
+        <label class="campo__etiqueta" for="p26">26. ¿Por qué eligieron ese servicio y no otro?</label>
+        <div class="entrada-voz"><textarea id="p26" class="texto" rows="3"></textarea>
+          <div class="mic-caja"><button class="mic" type="button" aria-label="Responder con voz la pregunta 26"><span class="i i-mic" aria-hidden="true"></span></button>Voz</div></div>
+      </div>
+      <p class="aviso-borra"><span class="i i-alerta" aria-hidden="true"></span><span>Si cambias tu respuesta a "No", este paso se oculta y se descartan sus respuestas y audios.</span></p>
+    </section>
+  </form>
+</main>
+<script src="proto.js"></script>
+</body>
+</html>

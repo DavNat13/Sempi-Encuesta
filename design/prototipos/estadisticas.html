@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estadísticas · SEMPI privado (prototipo)</title>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="iconos.css">
+<link rel="stylesheet" href="componentes.css">
+<link rel="stylesheet" href="admin.css">
+<link rel="stylesheet" href="estadisticas.css">
+</head>
+<body>
+<header class="admin-barra">
+  <a class="script" href="admin.html" aria-label="Sempi, área privada">Sempi</a>
+  <nav aria-label="Área privada"><a href="admin.html">Envíos</a><a href="estadisticas.html" aria-current="page">Estadísticas</a><a href="admin-login.html">Salir</a></nav>
+</header>
+<main class="cuaderno">
+  <div class="cabecera-est">
+    <h1 class="script">Resultados</h1>
+    <p class="ejemplo">Datos de ejemplo: no son respuestas reales</p>
+  </div>
+
+  <form class="filtros-est" aria-label="Filtros">
+    <div class="campo"><span class="campo__etiqueta" id="f-sec">Sección</span>
+      <div class="fichas-fil" role="group" aria-labelledby="f-sec">
+        <button type="button" aria-pressed="true">Todas</button><button type="button" aria-pressed="false">¡Ya nos casamos!</button><button type="button" aria-pressed="false">¡Nos vamos a casar!</button>
+      </div></div>
+    <label class="campo"><span class="campo__etiqueta">Rango de edad</span><select class="entrada"><option>Todos</option><option>18–24</option><option>25–34</option><option>35–44</option><option>45 o más</option></select></label>
+    <label class="campo"><span class="campo__etiqueta">Fechas</span><select class="entrada"><option>Todo el período</option><option>Últimos 7 días</option><option>Últimos 30 días</option></select></label>
+    <p class="regla" style="flex-basis:100%"><span class="i i-candado" aria-hidden="true"></span>Los grupos con menos de 3 envíos no se muestran.</p>
+  </form>
+
+  <ul class="cifras" aria-label="Cifras generales">
+    <li class="cifra"><b>48</b><span>Envíos recibidos</span></li>
+    <li class="cifra cifra--lima"><b>27</b><span>Ya nos casamos</span></li>
+    <li class="cifra cifra--rosa"><b>21</b><span>Nos vamos a casar</span></li>
+    <li class="cifra"><b>31</b><span>Envíos con al menos un audio</span></li>
+  </ul>
+
+  <div class="graficos">
+    <section class="grafico hoja hoja--espiral" aria-labelledby="g1">
+      <h2 id="g1">Piezas de papelería que las parejas marcaron</h2>
+      <ol class="filas">
+        <li class="fila"><span>Invitaciones</span><b>41 · 85 %</b><div class="fila__bar" aria-hidden="true"><i style="--v:85"></i></div></li>
+        <li class="fila"><span>Save the date</span><b>29 · 60 %</b><div class="fila__bar" aria-hidden="true"><i style="--v:60"></i></div></li>
+        <li class="fila"><span>Menú</span><b>27 · 56 %</b><div class="fila__bar" aria-hidden="true"><i style="--v:56"></i></div></li>
+        <li class="fila"><span>Tarjetas de mesa o con nombre</span><b>24 · 50 %</b><div class="fila__bar" aria-hidden="true"><i style="--v:50"></i></div></li>
+        <li class="fila"><span>Programa de la ceremonia</span><b>22 · 46 %</b><div class="fila__bar" aria-hidden="true"><i style="--v:46"></i></div></li>
+        <li class="fila"><span>Señalética</span><b>19 · 40 %</b><div class="fila__bar" aria-hidden="true"><i style="--v:40"></i></div></li>
+        <li class="fila"><span>Libro de firmas</span><b>16 · 33 %</b><div class="fila__bar" aria-hidden="true"><i style="--v:33"></i></div></li>
+        <li class="fila"><span>Recuerdos o tarjetas de agradecimiento</span><b>12 · 25 %</b><div class="fila__bar" aria-hidden="true"><i style="--v:25"></i></div></li>
+      </ol>
+      <p class="lectura"><strong>Invitaciones, 41 de 48.</strong> La pieza que casi todas las parejas tienen o quieren. El libro de firmas y los recuerdos quedan al final.</p>
+    </section>
+
+    <div class="pila">
+      <section class="grafico hoja hoja--gira-der" aria-labelledby="g2">
+        <h2 id="g2">Qué tan conformes quedan, del 1 al 5</h2>
+        <ol class="columnas" aria-label="Cantidad de envíos por nota">
+        <li class="col"><span>3</span><i style="--v:30"></i></li>
+        <li class="col"><span>4</span><i style="--v:40"></i></li>
+        <li class="col"><span>6</span><i style="--v:60"></i></li>
+        <li class="col col--moda"><span class="col__moda">Más frecuente</span><span>10</span><i style="--v:100"></i></li>
+        <li class="col"><span>7</span><i style="--v:70"></i></li>
+        </ol>
+        <ol class="numeros" aria-hidden="true"><li>1</li><li>2</li><li>3</li><li>4</li><li>5</li></ol>
+        <p class="lectura"><strong>Promedio 3,5 de 5</strong> en 30 respuestas. La nota que más se repite es 4.</p>
+      </section>
+      <section class="grafico hoja hoja--gira" aria-labelledby="g3">
+        <h2 id="g3">Rango de edad</h2>
+        <ol class="filas">
+        <li class="fila"><span>18–24</span><b>9</b><div class="fila__bar" aria-hidden="true"><i style="--v:38"></i></div></li>
+        <li class="fila"><span>25–34</span><b>24</b><div class="fila__bar" aria-hidden="true"><i style="--v:100"></i></div></li>
+        <li class="fila"><span>35–44</span><b>13</b><div class="fila__bar" aria-hidden="true"><i style="--v:54"></i></div></li>
+          <li class="fila fila--oculta"><span class="i i-candado" aria-hidden="true"></span><span>45 o más: grupo con menos de 3 envíos, no se muestra</span></li>
+        </ol>
+      </section>
+    </div>
+
+    <section class="grafico hoja ancho" aria-labelledby="g4">
+      <div class="linea pila"><h2 id="g4">Envíos por semana</h2>
+<svg viewBox="0 0 320 170" role="img" aria-label="Envíos por semana: de 2 en la semana 1 sube a 12 en la semana 4 y baja a 2 en la semana 8">
+  <path d='M24 140H304' stroke='#879AFF' stroke-opacity='.45' stroke-width='1'/><text x='0' y='144' font-size='11' fill='#222752'>0</text><path d='M24 104H304' stroke='#879AFF' stroke-opacity='.45' stroke-width='1'/><text x='0' y='108' font-size='11' fill='#222752'>4</text><path d='M24 68H304' stroke='#879AFF' stroke-opacity='.45' stroke-width='1'/><text x='0' y='72' font-size='11' fill='#222752'>8</text><path d='M24 32H304' stroke='#879AFF' stroke-opacity='.45' stroke-width='1'/><text x='0' y='36' font-size='11' fill='#222752'>12</text>
+  <polyline points="24,122 63,104 102,77 141,32 179,50 218,77 257,104 296,122" fill="none" stroke="#022BC1" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx='24' cy='122' r='5' fill='#022BC1' stroke='#fff' stroke-width='2'/><circle cx='63' cy='104' r='5' fill='#022BC1' stroke='#fff' stroke-width='2'/><circle cx='102' cy='77' r='5' fill='#022BC1' stroke='#fff' stroke-width='2'/><circle cx='141' cy='32' r='5' fill='#022BC1' stroke='#fff' stroke-width='2'/><circle cx='179' cy='50' r='5' fill='#022BC1' stroke='#fff' stroke-width='2'/><circle cx='218' cy='77' r='5' fill='#022BC1' stroke='#fff' stroke-width='2'/><circle cx='257' cy='104' r='5' fill='#022BC1' stroke='#fff' stroke-width='2'/><circle cx='296' cy='122' r='5' fill='#022BC1' stroke='#fff' stroke-width='2'/><text x='24' y='162' font-size='11' text-anchor='middle' fill='#222752'>S1</text><text x='63' y='162' font-size='11' text-anchor='middle' fill='#222752'>S2</text><text x='102' y='162' font-size='11' text-anchor='middle' fill='#222752'>S3</text><text x='141' y='162' font-size='11' text-anchor='middle' fill='#222752'>S4</text><text x='179' y='162' font-size='11' text-anchor='middle' fill='#222752'>S5</text><text x='218' y='162' font-size='11' text-anchor='middle' fill='#222752'>S6</text><text x='257' y='162' font-size='11' text-anchor='middle' fill='#222752'>S7</text><text x='296' y='162' font-size='11' text-anchor='middle' fill='#222752'>S8</text>
+  <text x="141" y="20" font-size="14" font-weight="700" text-anchor="middle" fill="#222752">12</text>
+</svg></div>
+      <p class="lectura"><strong>Mejor semana: la 4, con 12 envíos.</strong> Desde ahí bajan hasta 2 en la semana 8. Suma total: 48.</p>
+    </section>
+  </div>
+</main>
+</body>
+</html>

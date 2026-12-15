@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Envíos · SEMPI privado (prototipo)</title>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="iconos.css">
+<link rel="stylesheet" href="componentes.css">
+<link rel="stylesheet" href="grabadora.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin">
+<header class="admin-barra">
+  <a class="script" href="admin.html" aria-label="Sempi, área privada">Sempi</a>
+  <nav aria-label="Área privada"><a href="admin.html" aria-current="page">Envíos</a><a href="estadisticas.html">Estadísticas</a><a href="admin-login.html">Salir</a></nav>
+</header>
+<main class="admin-cuerpo">
+  <h1>Envíos</h1>
+  <p class="nota-datos">Datos de ejemplo. Prototipo sin información real.</p>
+  <form class="filtros" role="search" aria-label="Filtrar envíos">
+    <label class="campo"><span class="campo__etiqueta">Buscar por código</span><input class="entrada" type="search" placeholder="SEM-"></label>
+    <label class="campo"><span class="campo__etiqueta">Sección</span><select class="entrada"><option>Todas</option><option>¡Ya nos casamos!</option><option>¡Nos vamos a casar!</option></select></label>
+    <button class="btn" type="submit">Filtrar</button>
+  </form>
+  <table class="tabla">
+    <caption>6 envíos, del más reciente al más antiguo</caption>
+    <thead><tr><th scope="col">Código</th><th scope="col">Sección</th><th scope="col">Fecha</th><th scope="col">Audios</th><th scope="col">Estado</th></tr></thead>
+    <tbody>
+      <tr><td data-t="Código"><a href="admin-detalle.html">SEM-4K7Q</a></td><td data-t="Sección">¡Ya nos casamos!</td><td data-t="Fecha">14 dic 2026</td><td data-t="Audios">3</td><td data-t="Estado"><span class="etiqueta etiqueta--nuevo"><span class="i i-ok" aria-hidden="true"></span>Nuevo</span></td></tr>
+      <tr><td data-t="Código"><a href="admin-detalle.html">SEM-9TW2</a></td><td data-t="Sección">¡Nos vamos a casar!</td><td data-t="Fecha">14 dic 2026</td><td data-t="Audios">0</td><td data-t="Estado"><span class="etiqueta etiqueta--nuevo"><span class="i i-ok" aria-hidden="true"></span>Nuevo</span></td></tr>
+      <tr><td data-t="Código"><a href="admin-detalle.html">SEM-2HN8</a></td><td data-t="Sección">¡Ya nos casamos!</td><td data-t="Fecha">13 dic 2026</td><td data-t="Audios">7</td><td data-t="Estado"><span class="etiqueta etiqueta--visto">Visto</span></td></tr>
+      <tr><td data-t="Código"><a href="admin-detalle.html">SEM-6PD5</a></td><td data-t="Sección">¡Nos vamos a casar!</td><td data-t="Fecha">12 dic 2026</td><td data-t="Audios">2</td><td data-t="Estado"><span class="etiqueta etiqueta--visto">Visto</span></td></tr>
+      <tr><td data-t="Código"><a href="admin-detalle.html">SEM-X3M1</a></td><td data-t="Sección">¡Ya nos casamos!</td><td data-t="Fecha">12 dic 2026</td><td data-t="Audios">11</td><td data-t="Estado"><span class="etiqueta etiqueta--visto">Visto</span></td></tr>
+      <tr><td data-t="Código"><a href="admin-detalle.html">SEM-7BR4</a></td><td data-t="Sección">¡Nos vamos a casar!</td><td data-t="Fecha">11 dic 2026</td><td data-t="Audios">5</td><td data-t="Estado"><span class="etiqueta etiqueta--visto">Visto</span></td></tr>
+    </tbody>
+  </table>
+</main>
+</body>
+</html>
