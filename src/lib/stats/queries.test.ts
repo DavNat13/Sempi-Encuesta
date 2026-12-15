@@ -86,4 +86,24 @@ describe("estadisticas", () => {
     const oculto = await estadisticas({}, conOculto.llamar);
     expect(oculto.satisfaccion.promedio).toBeNull();
   });
+
+  it("piezas: umbral y recorte de 8 se aplican antes del total visible", async () => {
+    const piezas = (n: number, cuenta: (i: number) => number) =>
+      Array.from({ length: n }, (_, i) => ({
+        seccion: "casados",
+        pieza: `pieza-${i}`,
+        total: cuenta(i),
+      }));
+    const conUnaOculta = fabricar({
+      stats_piezas: [...piezas(8, (i) => 3 + i), { seccion: "casados", pieza: "rara", total: 1 }],
+    });
+    expect((await estadisticas({}, conUnaOculta.llamar)).piezas.totalVisible).toBeNull();
+
+    const conRecorte = fabricar({ stats_piezas: piezas(9, (i) => 3 + i) });
+    expect((await estadisticas({}, conRecorte.llamar)).piezas.totalVisible).toBeNull();
+
+    const sinOcultas = fabricar({ stats_piezas: piezas(8, (i) => 3 + i) });
+    const r = await estadisticas({}, sinOcultas.llamar);
+    expect(r.piezas.totalVisible).toBe(52);
+  });
 });

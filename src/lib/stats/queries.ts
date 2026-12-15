@@ -54,6 +54,19 @@ function grupos<T extends { total: number }, R extends { count: number }>(
   return applyMinGroup(filas.map(mapa));
 }
 
+// Piezas: umbral de 3 y recorte a las 8 principales ANTES de sumar el total visible.
+// Si queda oculto algo (por umbral o por recorte), el total no se devuelve.
+function bloquePiezas(filas: PiezaBd[]): Bloque<{ seccion: string; pieza: string; count: number }> {
+  const ordenadas = filas
+    .map((p) => ({ seccion: p.seccion, pieza: p.pieza, count: p.total }))
+    .sort((a, b) => b.count - a.count);
+  const visibles = applyMinGroup(ordenadas).grupos;
+  const top = visibles.slice(0, TOP_PIEZAS);
+  const ocultos = ordenadas.length - top.length;
+  const totalVisible = ocultos === 0 ? top.reduce((suma, g) => suma + g.count, 0) : null;
+  return { grupos: top, totalVisible };
+}
+
 // Promedio de la escala 1 a 5, solo si no se ocultó ningún grupo (si no, sería una cifra parcial).
 function promedioVisible(b: Bloque<{ calificacion: number; count: number }>): number | null {
   if (b.totalVisible === null || b.totalVisible === 0) return null;
@@ -85,11 +98,6 @@ export async function estadisticas(
     calificacion: s.calificacion,
     count: s.total,
   }));
-  const piezasBloque = grupos(piezas as PiezaBd[], (p) => ({
-    seccion: p.seccion,
-    pieza: p.pieza,
-    count: p.total,
-  }));
 
   return {
     resumen: grupos(resumen as ResumenBd[], (r) => ({
@@ -100,10 +108,7 @@ export async function estadisticas(
       ultimos7Dias: r.ultimos_7_dias,
     })),
     edad: grupos(edad as EdadBd[], (e) => ({ seccion: e.seccion, rango: e.rango, count: e.total })),
-    piezas: {
-      ...piezasBloque,
-      grupos: [...piezasBloque.grupos].sort((a, b) => b.count - a.count).slice(0, TOP_PIEZAS),
-    },
+    piezas: bloquePiezas(piezas as PiezaBd[]),
     satisfaccion: { ...satis, promedio: promedioVisible(satis) },
     diario: grupos(diario as DiarioBd[], (d) => ({ dia: d.dia, count: d.total })),
   };
