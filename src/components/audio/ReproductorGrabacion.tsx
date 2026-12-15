@@ -2,6 +2,9 @@
 
 import { useRef, useState } from "react";
 import { IconoPausa } from "./AudioRecorderIcons";
+import { ControlesSeek } from "./ControlesSeek";
+import { buscarAudio } from "./buscarAudio";
+import { calcularPosicion } from "./seek";
 import { duracionAudio, formatearDuracion } from "./duracion";
 
 export interface ReproductorGrabacionProps {
@@ -18,7 +21,6 @@ export function ReproductorGrabacion({ url, segundos }: ReproductorGrabacionProp
   const [actual, setActual] = useState(0);
   const [delNavegador, setDelNavegador] = useState(0);
   const total = duracionAudio(segundos, delNavegador);
-  const porcentaje = total > 0 ? Math.min(100, (actual / total) * 100) : 0;
 
   function alternar() {
     const el = audio.current;
@@ -30,30 +32,42 @@ export function ReproductorGrabacion({ url, segundos }: ReproductorGrabacionProp
     el.play().catch(() => setSonando(false));
   }
 
+  function posicionar(objetivo: number) {
+    const nueva = Math.max(0, Math.min(total, objetivo));
+    if (audio.current) buscarAudio(audio.current, nueva);
+    setActual(nueva);
+  }
+
   return (
-    <div className="flex items-center gap-4 rounded-md border-2 border-[var(--marino)] bg-[var(--papel)] px-4 py-3">
-      <button
-        type="button"
-        onClick={alternar}
-        aria-label={sonando ? "Pausar grabación" : "Reproducir grabación"}
-        className="grid size-12 shrink-0 place-items-center rounded-full bg-[var(--fucsia)] text-[var(--marino)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--azul)]"
-      >
-        {sonando ? <IconoPausa /> : <TrianguloPlay />}
-      </button>
-      <div className="grid min-w-0 flex-1 gap-2">
-        <div aria-hidden="true" className="h-2 w-full overflow-hidden rounded-full bg-[var(--marino)]/15">
-          <div className="h-full bg-[var(--azul)]" style={{ width: `${porcentaje}%` }} />
-        </div>
-        <p className="m-0 text-base font-semibold tabular-nums text-[var(--marino)]">
-          {formatearDuracion(actual)} / {formatearDuracion(total)}
-        </p>
+    <div className="grid gap-2 rounded-md border-2 border-[var(--marino)] bg-[var(--papel)] px-4 py-3">
+      <div className="flex items-center gap-2">
+        <button
+          type="button"
+          onClick={alternar}
+          aria-label={sonando ? "Pausar grabación" : "Reproducir grabación"}
+          className="grid size-12 shrink-0 place-items-center rounded-full bg-[var(--fucsia)] text-[var(--marino)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--azul)]"
+        >
+          {sonando ? <IconoPausa /> : <TrianguloPlay />}
+        </button>
+        <ControlesSeek
+          actual={actual}
+          total={total}
+          onSaltar={(delta) => posicionar(calcularPosicion(actual, delta, total))}
+          onBuscar={posicionar}
+        />
       </div>
+      <p className="m-0 text-base font-semibold tabular-nums text-[var(--marino)]">
+        {formatearDuracion(actual)} / {formatearDuracion(total)}
+      </p>
       <audio
         ref={audio}
         src={url}
         preload="metadata"
         onLoadedMetadata={(e) => setDelNavegador(e.currentTarget.duration)}
-        onTimeUpdate={(e) => setActual(e.currentTarget.currentTime)}
+        onTimeUpdate={(e) => {
+          const t = e.currentTarget.currentTime;
+          if (Number.isFinite(t)) setActual(Math.min(t, total || t));
+        }}
         onPlay={() => setSonando(true)}
         onPause={() => setSonando(false)}
         onEnded={() => {
