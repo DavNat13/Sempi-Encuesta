@@ -117,6 +117,7 @@
 ### Task 13: Limpieza de audios huérfanos
 **Archivos:** crear `src/app/api/cron/limpieza/route.ts`, `vercel.json`, prueba.
 - [ ] Pruebas: sin `Authorization: Bearer CRON_SECRET` → 401; borra de `pending/` lo de más de 24 h y no toca lo reciente ni lo confirmado.
+- [ ] **Obligatorio (ronda 3 de Task 12):** reconciliar huérfanos. Hay dos casos: (a) audios en `final/{id}/` sin fila en `submissions` (quedaron por un fallo de la RPC con compensación incompleta; el registro `console.error` de `submit-guardar.ts` lista sus `question_key`), y (b) filas de `audio_answers` cuyas rutas siguen en `pending/`. Decidir con Katalina qué hacer con cada caso antes de borrar nada.
 - [ ] Implementar y programar el cron diario. Commit: `feat: limpieza programada de audios huérfanos`.
 
 ### Task 14: Borrador local
