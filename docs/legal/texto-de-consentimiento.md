@@ -25,9 +25,9 @@ Con esta encuesta quiero conocer cómo viven las parejas la organización de su 
 - Por favor, **no menciones datos de otras personas** (nombres completos, teléfonos, etc.) ni de menores en tus respuestas o audios.
 
 ## Casillas (sin premarcar; ambas obligatorias para continuar)
-☐ **Acepto participar** en esta encuesta y que mis respuestas, incluidos los audios de mi voz, sean usadas para el proyecto de título descrito, según la [Política de privacidad](politica-de-privacidad.md) y los [Términos y condiciones](terminos-y-condiciones.md).
+[ ] **Acepto participar** en esta encuesta y que mis respuestas, incluidos los audios de mi voz, sean usadas para el proyecto de título descrito, según la [Política de privacidad](politica-de-privacidad.md) y los [Términos y condiciones](terminos-y-condiciones.md).
 
-☐ **Soy mayor de 18 años.**
+[ ] **Soy mayor de 18 años.**
 
 *Puedes retirar tu consentimiento cuando quieras escribiendo a `[CORREO DE CONTACTO]` con tu código de envío.*
 

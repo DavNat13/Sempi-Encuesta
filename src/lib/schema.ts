@@ -101,7 +101,7 @@ function esquemaAudio(claves: Set<string>) {
       const m = RUTA_AUDIO.exec(audio.path);
       if (!m || m[2] !== audio.questionKey) {
         ctx.addIssue({ code: "custom", path: ["path"], message: "Ruta de audio no válida" });
-      } else if (!EXTENSIONES[audio.mime].includes(m[4])) {
+      } else if (!EXTENSIONES[audio.mime]?.includes(m[4])) {
         ctx.addIssue({
           code: "custom",
           path: ["path"],

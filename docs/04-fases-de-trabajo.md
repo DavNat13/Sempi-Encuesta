@@ -4,7 +4,7 @@ Cada fase termina en una **puerta (G)**: no se pasa a la siguiente sin aprobaci�
 
 | Fase | Nombre | Puerta |
 |------|--------|--------|
-| 0 | Descubrimiento y diseño | G0 ✔ (hecho) |
+| 0 | Descubrimiento y diseño | G0 (hecho) (hecho) |
 | 1 | Documentación | **G1** |
 | 2 | Plan de implementación | G2 |
 | 3 | Diseño visual (sistema SEMPI) | G3 |
@@ -18,7 +18,7 @@ Cada fase termina en una **puerta (G)**: no se pasa a la siguiente sin aprobaci�
 
 ---
 
-## Fase 0 · Descubrimiento y diseño ✔
+## Fase 0 · Descubrimiento y diseño (hecho)
 - Entregables: brief leído, línea gráfica revisada, enfoques comparados, diseño aprobado en lo esencial, revisión de constructor, seguridad y UX.
 - Resultado: stack y decisiones en [README](README.md) y [03-arquitectura](03-arquitectura.md).
 

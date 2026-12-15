@@ -94,17 +94,17 @@ describe("buildSubmissionSchema: respuestas", () => {
     expect(r.success).toBe(false);
   });
 
-  it("acepta un apodo con emoji (Ana 🌸)", () => {
+  it("acepta un apodo con emoji (Ana \u{1F338})", () => {
     const key = primera("casados", "corto");
-    expect(casados.safeParse(envio({ answers: { [key]: "Ana 🌸" } })).success).toBe(true);
+    expect(casados.safeParse(envio({ answers: { [key]: "Ana \u{1F338}" } })).success).toBe(true);
   });
 
   it("cuenta emojis por code point: 60 emojis se aceptan y 61 se rechazan", () => {
     const key = primera("casados", "corto");
-    const sesenta = "🌸".repeat(60);
+    const sesenta = "\u{1F338}".repeat(60);
     expect([...sesenta].length).toBe(60);
     expect(casados.safeParse(envio({ answers: { [key]: sesenta } })).success).toBe(true);
-    expect(casados.safeParse(envio({ answers: { [key]: "🌸".repeat(61) } })).success).toBe(false);
+    expect(casados.safeParse(envio({ answers: { [key]: "\u{1F338}".repeat(61) } })).success).toBe(false);
   });
 });
 
