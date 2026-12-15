@@ -1,0 +1,35 @@
+import type { Question } from "./types";
+import { EDAD_RANGOS, ESCALA_1_5, FORMA_INVITACIONES, LUGAR_AIRE_LIBRE, PIEZAS, pregunta } from "./shared";
+
+// Sección 1 · ¡Ya nos casamos! (texto según docs/10).
+export const CASADOS: Question[] = [
+  pregunta(1, 1, "corto", "¿Cómo les gustaría que los llamemos? (nombre de pila o apodo, opcional)"),
+  pregunta(2, 1, "edad", "¿En qué rango de edad están? (18–24 · 25–34 · 35–44 · 45 o más)", EDAD_RANGOS),
+  pregunta(3, 1, "numero", "¿En qué año se casaron?"),
+  pregunta(4, 1, "abierta", "¿Qué tipo de celebración tuvieron? (civil, religiosa, ambas, íntima, grande, etc.)"),
+  pregunta(5, 1, "numero", "¿Cuántos invitados tuvieron, aproximadamente?"),
+  pregunta(6, 1, "abierta", "¿Su matrimonio tuvo un estilo o temática? ¿Cuál?"),
+  pregunta(7, 2, "abierta", "¿Dónde buscaron ideas o inspiración? (Instagram, Pinterest, TikTok, matrimonios de amigos, etc.)"),
+  pregunta(8, 2, "abierta", "¿Vieron alguna invitación o papelería que les encantara? ¿Qué fue lo que más les gustó?"),
+  pregunta(9, 2, "abierta", "¿Qué colores, estilos o elementos tuvo su papelería?"),
+  pregunta(10, 2, "opcion", "¿Usaron invitaciones impresas, digitales o ambas?", FORMA_INVITACIONES),
+  pregunta(11, 2, "abierta", "¿Toda su papelería tenía un mismo estilo, como una \"marca\" propia de la pareja? Si no fue así, ¿les habría gustado?"),
+  pregunta(12, 3, "abierta", "¿Les costó encontrar a alguien que hiciera papelería para matrimonios? ¿Por qué?"),
+  pregunta(13, 3, "abierta", "¿Qué les frustró o qué echaron de menos en los servicios que vieron o contrataron?"),
+  pregunta(14, 3, "abierta", "¿Qué fue lo más complicado de organizar el matrimonio en general?"),
+  pregunta(15, 3, "abierta", "¿Qué fue lo más importante para ustedes al elegir el servicio? (precio, diseño, personalización, rapidez, atención)"),
+  pregunta(16, 4, "abierta", "¿Dónde se casaron y qué tipo de lugar era? (centro de eventos, casa, campo, playa, restaurante, etc.)"),
+  pregunta(17, 4, "opcion", "¿La celebración fue al aire libre, bajo techo o ambas?", LUGAR_AIRE_LIBRE),
+  pregunta(18, 4, "abierta", "¿El lugar incluía decoración o tuvieron que conseguirla ustedes?"),
+  pregunta(19, 4, "casillas", "¿Qué piezas de papelería tuvieron? Marquen todas las que usaron:", PIEZAS),
+  pregunta(20, 4, "abierta", "¿Hubo alguna pieza que no tuvieron y que les habría gustado tener?"),
+  pregunta(21, 4, "abierta", "¿Cuánto invirtieron aproximadamente en papelería? (si prefieren no decirlo, no hay problema)"),
+  pregunta(22, 5, "abierta", "¿Quién hizo su papelería? (diseñador independiente, imprenta, tienda, emprendimiento de Instagram, la hicieron ustedes, etc.)"),
+  pregunta(23, 5, "abierta", "¿Cómo encontraron ese servicio? (recomendación, redes sociales, Google, feria de novios, etc.)"),
+  pregunta(24, 5, "abierta", "¿Por qué eligieron ese servicio y no otro?"),
+  pregunta(25, 5, "abierta", "¿El diseño se creó especialmente para ustedes o eligieron uno ya hecho?"),
+  pregunta(26, 5, "abierta", "¿Cómo fue la experiencia? (atención, tiempos de entrega, comunicación)"),
+  pregunta(27, 5, "abierta", "Si se casaran hoy, ¿qué cambiarían o harían distinto?"),
+  pregunta(28, 5, "escala", "Del 1 al 5, ¿qué tan conformes quedaron con su papelería?", ESCALA_1_5),
+  pregunta(29, 5, "abierta", "Si hubiera existido un servicio que se encargara de toda la línea gráfica del matrimonio, desde la invitación hasta la decoración, ¿lo habrían contratado? ¿Por qué?"),
+];
