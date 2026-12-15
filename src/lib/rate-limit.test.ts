@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { checkRateLimit, hashIp } from "./rate-limit";
-import { crearAlmacenMemoria } from "./rate-limit-store";
+import { crearAlmacenMemoria } from "./rate-limit-store.test-helper";
 
 const SAL_PRUEBA = "sal-de-prueba-largo-0123456789";
 const IP = "198.51.100.42";
@@ -25,9 +25,13 @@ describe("hashIp", () => {
     expect(hashIp(IP)).toBe(hashIp(IP));
   });
 
-  it("no contiene la IP en claro", () => {
+  it("no contiene la IP completa en claro, ni sin puntos", () => {
     expect(hashIp(IP)).not.toContain(IP);
-    expect(hashIp(IP)).not.toContain("198");
+    expect(hashIp(IP)).not.toContain(IP.replace(/\./g, ""));
+  });
+
+  it("devuelve un HMAC-SHA256 en hexadecimal de 64 caracteres", () => {
+    expect(hashIp(IP)).toMatch(/^[0-9a-f]{64}$/);
   });
 
   it("cambia si cambia la sal", () => {
