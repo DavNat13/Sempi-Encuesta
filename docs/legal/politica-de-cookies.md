@@ -26,5 +26,5 @@ Limpia los datos del sitio en la configuración de tu navegador, o usa "Empezar 
 Si algún día se agregara otro tipo de cookie, se actualizará esta política y se pedirá tu consentimiento antes.
 
 ## Notas para quien implemente
-- Mantener la promesa: sin analítica de terceros ni fuentes cargadas desde servidores externos (servir Poppins y Broadley Script desde el propio sitio).
-- **Turnstile (Cloudflare) está previsto desde el inicio** como protección anti bots: al implementarlo, declararlo aquí y en la política de privacidad (proveedor adicional, IP vista por Cloudflare) y ajustar la promesa "sin scripts de terceros" y la CSP.
+- Mantener la promesa: sin analítica de terceros. Las fuentes se sirven desde el propio sitio (Poppins por @fontsource; Broadley Script no se sirve desde servidores externos).
+- Turnstile (Cloudflare) está aprobado solo para el acceso de administración. Si se aprueba también para la encuesta pública, actualizar esta sección y la política de privacidad antes de publicar.
