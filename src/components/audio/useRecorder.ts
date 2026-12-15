@@ -4,11 +4,14 @@ import { useCallback, useEffect, useReducer, useRef, useState } from "react";
 import { baseMime, pickMimeType } from "./recorderMime";
 import { esPermisoDenegado, liberarStream, mimeSoportado } from "./recorderMedia";
 import { estadoInicial, recorderReducer, type EstadoGrabadora } from "./recorderState";
+import { useVisibilidadGrabacion } from "./useVisibilidadGrabacion";
 
 export interface Grabacion {
   blob: Blob;
   mime: string;
   url: string;
+  // Segundos medidos por el cronómetro de la grabación (el navegador no los guarda en webm).
+  segundos: number;
 }
 
 export interface Grabadora {
@@ -31,6 +34,7 @@ export function useRecorder(): Grabadora {
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const vivoRef = useRef(true);
   const urlRef = useRef<string | null>(null);
+  const segundosRef = useRef(0);
 
   const cerrarGrabacion = useCallback(() => {
     const tipo = baseMime(mimeRef.current || "audio/webm");
@@ -45,7 +49,7 @@ export function useRecorder(): Grabadora {
     }
     if (urlRef.current) URL.revokeObjectURL(urlRef.current);
     urlRef.current = URL.createObjectURL(blob);
-    setGrabacion({ blob, mime: tipo, url: urlRef.current });
+    setGrabacion({ blob, mime: tipo, url: urlRef.current, segundos: segundosRef.current });
   }, []);
 
   const iniciar = useCallback(async () => {
@@ -76,6 +80,10 @@ export function useRecorder(): Grabadora {
     }
   }, [cerrarGrabacion]);
 
+  useEffect(() => {
+    segundosRef.current = st.segundos;
+  }, [st.segundos]);
+
   // Único punto que detiene el grabador: cualquier salida de "grabando" lo cierra.
   useEffect(() => {
     if (st.estado === "recording") return;
@@ -93,23 +101,7 @@ export function useRecorder(): Grabadora {
     if (!st.pausada && grabador.state === "paused") grabador.resume();
   }, [st.estado, st.pausada]);
 
-  // Pestaña oculta o ventana sin foco: pausa. Al volver, reanuda si seguía grabando.
-  useEffect(() => {
-    const pausar = () => dispatch({ tipo: "PAUSAR" });
-    const reanudar = () => dispatch({ tipo: "REANUDAR" });
-    const alCambiarVisibilidad = () => {
-      if (document.visibilityState === "hidden") pausar();
-      else reanudar();
-    };
-    document.addEventListener("visibilitychange", alCambiarVisibilidad);
-    window.addEventListener("blur", pausar);
-    window.addEventListener("focus", reanudar);
-    return () => {
-      document.removeEventListener("visibilitychange", alCambiarVisibilidad);
-      window.removeEventListener("blur", pausar);
-      window.removeEventListener("focus", reanudar);
-    };
-  }, []);
+  useVisibilidadGrabacion(dispatch);
 
   // Al desmontar: detener, liberar micrófono y revocar la URL del audio.
   useEffect(() => {
