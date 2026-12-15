@@ -1,0 +1,149 @@
+/* Pie común: una hoja de papelería al final de la página, con cinta adhesiva, sellos legales y línea de proyecto. */
+
+.pie {
+  padding: 1.5rem 1rem 2.5rem;
+}
+
+.pie__hoja {
+  position: relative;
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 2.25rem 1.25rem 1.5rem;
+  background: var(--papel);
+  border: var(--borde);
+  border-radius: var(--r-hoja);
+  box-shadow: var(--sombra-hoja);
+}
+
+/* Cinta adhesiva en las esquinas superiores: tira con bordes dentados, sin contenido */
+.pie__cinta {
+  position: absolute;
+  top: -0.8rem;
+  width: 5.5rem;
+  height: 1.6rem;
+  background: color-mix(in srgb, var(--rosa) 90%, transparent);
+  clip-path: polygon(
+    0 0, 4% 12%, 0 25%, 4% 38%, 0 50%, 4% 62%, 0 75%, 4% 88%, 0 100%,
+    100% 100%, 96% 88%, 100% 75%, 96% 62%, 100% 50%, 96% 38%, 100% 25%, 96% 12%, 100% 0
+  );
+  pointer-events: none;
+}
+
+.pie__cinta--izq {
+  left: 1.25rem;
+  transform: rotate(-6deg);
+}
+
+.pie__cinta--der {
+  right: 1.25rem;
+  transform: rotate(5deg);
+}
+
+.pie__cabecera {
+  display: grid;
+  gap: 1.5rem;
+  justify-items: start;
+}
+
+/* Logotipo sobre papel: sin tarjeta propia, a tamaño de cabecera */
+.pie__logo {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: 5rem;
+}
+
+/* Enlaces legales como sellos: área táctil de 44 px, marco perforado interior y sombra plana */
+.pie__lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pie__lista li:nth-child(odd) {
+  --giro: -1.2deg;
+}
+
+.pie__lista li:nth-child(even) {
+  --giro: 1deg;
+}
+
+.pie__sello {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--marino);
+  background: var(--papel);
+  border: var(--borde);
+  border-radius: 6px 14px 6px 12px;
+  box-shadow: var(--sombra);
+  text-decoration: none;
+  transform: rotate(var(--giro, 0deg));
+  transition: transform 0.15s var(--rebote), box-shadow 0.15s, background-color 0.15s;
+}
+
+.pie__sello::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border: 1.5px dashed color-mix(in srgb, var(--marino) 45%, transparent);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.pie__sello:hover {
+  transform: translate(-2px, -2px) rotate(0deg);
+  box-shadow: 6px 6px 0 var(--marino);
+  background: var(--lima);
+}
+
+.pie__sello:active {
+  transform: translate(2px, 2px) rotate(0deg);
+  box-shadow: 0 0 0 var(--marino);
+}
+
+.pie__sello:focus-visible {
+  outline: 3px solid var(--azul);
+  outline-offset: 4px;
+}
+
+.pie__linea {
+  margin: 1.5rem 0 0;
+  border: 0;
+  border-top: 2px dashed var(--marino);
+}
+
+.pie__proyecto {
+  margin: 1rem 0 0;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--marino);
+}
+
+@media (min-width: 768px) {
+  .pie__hoja {
+    padding: 2.75rem 2.5rem 2rem;
+  }
+
+  .pie__cabecera {
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 2.5rem;
+  }
+
+  .pie__logo {
+    height: 7rem;
+  }
+
+  .pie__lista {
+    justify-content: flex-end;
+  }
+}
