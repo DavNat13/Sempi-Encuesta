@@ -12,7 +12,7 @@ export const PIEZAS = [
   "Recuerdos o tarjetas de agradecimiento",
 ];
 
-// Rangos de edad (docs/03 y docs/10).
+// Rangos de edad (docs/10).
 export const EDAD_RANGOS = ["18–24", "25–34", "35–44", "45 o más"];
 
 export const ESCALA_1_5 = ["1", "2", "3", "4", "5"];

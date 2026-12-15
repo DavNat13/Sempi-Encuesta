@@ -2,8 +2,11 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { EDAD_RANGOS, PIEZAS, getQuestions, visibleQuestions } from "./index";
+import { textosDelDocumento } from "./doc-parser";
 
-const DOC = readFileSync(resolve(process.cwd(), "docs/10-preguntas-de-la-encuesta.md"), "utf8");
+// Ruta relativa a este archivo (no a process.cwd()): desde src/lib/questions a la raíz.
+const DOC_PATH = resolve(__dirname, "../../../docs/10-preguntas-de-la-encuesta.md");
+const DOC = readFileSync(DOC_PATH, "utf8");
 
 describe("conteo de preguntas", () => {
   it("casados tiene 29 preguntas", () => {
@@ -52,23 +55,20 @@ describe("visibleQuestions", () => {
 });
 
 describe("textos frente a docs/10-preguntas-de-la-encuesta.md", () => {
-  const muestra: Array<["casados" | "por_casarse", string]> = [
-    ["casados", "p01"],
-    ["casados", "p03"],
-    ["casados", "p10"],
-    ["casados", "p17"],
-    ["casados", "p28"],
-    ["por_casarse", "p01"],
-    ["por_casarse", "p23"],
-    ["por_casarse", "p24"],
-    ["por_casarse", "p33"],
-  ];
+  const esperado = textosDelDocumento(DOC);
 
-  it.each(muestra)("%s %s coincide literalmente con el documento", (section, key) => {
-    const q = getQuestions(section).find((x) => x.key === key);
-    expect(q).toBeDefined();
-    expect(DOC).toContain(q!.text);
+  it("el documento trae 29 filas en sección 1 y 33 en sección 2", () => {
+    expect(esperado.casados).toHaveLength(29);
+    expect(esperado.por_casarse).toHaveLength(33);
   });
+
+  it.each(["casados", "por_casarse"] as const)(
+    "%s: cada texto es igual, carácter a carácter, a su fila del documento",
+    (section) => {
+      const textos = getQuestions(section).map((q) => q.text);
+      expect(textos).toEqual(esperado[section]);
+    },
+  );
 });
 
 describe("piezas y rangos de edad", () => {
