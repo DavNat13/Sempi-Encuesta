@@ -1,9 +1,10 @@
 // Almacén falso del panel admin: sin red. Registra el orden de los borrados para las pruebas.
 import type { AlmacenAdmin, FilaEnvio } from "./admin-tipos";
 
-export function crearAlmacenAdminFalso(envios: FilaEnvio[]) {
+// `huerfanos`: objetos del bucket sin fila en la tabla (p. ej. restos de un envío).
+export function crearAlmacenAdminFalso(envios: FilaEnvio[], huerfanos: string[] = []) {
   const registro: string[] = [];
-  const archivos = new Set(envios.flatMap((e) => e.audios.map((a) => a.storage_path)));
+  const archivos = new Set([...envios.flatMap((e) => e.audios.map((a) => a.storage_path)), ...huerfanos]);
   const almacen: AlmacenAdmin & { registro: string[]; archivos: Set<string> } = {
     registro,
     archivos,
@@ -30,6 +31,9 @@ export function crearAlmacenAdminFalso(envios: FilaEnvio[]) {
     },
     async rutasAudios(id) {
       return envios.find((e) => e.id === id)?.audios.map((a) => a.storage_path) ?? [];
+    },
+    async listarCarpeta(carpeta) {
+      return [...archivos].filter((r) => r.startsWith(`${carpeta}/`));
     },
     async borrarArchivos(rutas) {
       registro.push(`storage:${rutas.length}`);

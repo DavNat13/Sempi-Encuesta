@@ -37,6 +37,24 @@ describe("borrarEnvio", () => {
     expect(almacen.archivos.size).toBe(0);
   });
 
+  it("borra también los objetos sin fila de final/{id}/ y pending/{id}/", async () => {
+    const almacen = crearAlmacenAdminFalso(
+      [envio(ID, [`final/${ID}/p09-a.webm`])],
+      [`final/${ID}/huerfano.webm`, `pending/${ID}/p10-restos.m4a`],
+    );
+    expect(await borrarEnvio(almacen, ID)).toBe(true);
+    expect(almacen.archivos.size).toBe(0);
+    expect(almacen.registro).toEqual(["storage:3", "fila"]);
+  });
+
+  it("nunca borra objetos de otro id, aunque estén en el bucket", async () => {
+    const otro = `final/${OTRO}/p09-z.webm`;
+    const almacen = crearAlmacenAdminFalso([envio(ID, [`final/${ID}/p09-a.webm`])], [otro]);
+    await borrarEnvio(almacen, ID);
+    expect(almacen.archivos.has(otro)).toBe(true);
+    expect(almacen.registro).toEqual(["storage:1", "fila"]);
+  });
+
   it("devuelve false si el envío no existe", async () => {
     const almacen = crearAlmacenAdminFalso([]);
     expect(await borrarEnvio(almacen, ID)).toBe(false);

@@ -32,6 +32,8 @@ export interface AlmacenAdmin {
   obtenerEnvio(id: string): Promise<FilaEnvio | null>;
   obtenerAudio(id: string): Promise<{ storage_path: string } | null>;
   rutasAudios(submissionId: string): Promise<string[]>;
+  // Rutas completas de los objetos que hay en una carpeta del bucket (sin subcarpetas ni ocultos).
+  listarCarpeta(carpeta: string): Promise<string[]>;
   borrarArchivos(rutas: string[]): Promise<void>;
   // Borra la fila; audio_answers cae en cascada. Devuelve false si no existía.
   borrarEnvio(id: string): Promise<boolean>;

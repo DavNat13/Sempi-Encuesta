@@ -13,9 +13,19 @@ function rutasDelEnvio(id: string, rutas: string[]): string[] {
   return rutas;
 }
 
+// Todo lo que el bucket guarda del envío: filas de audio_answers y objetos sueltos por prefijo.
+async function rutasABorrar(almacen: AlmacenAdmin, id: string): Promise<string[]> {
+  const [enTabla, finales, pendientes] = await Promise.all([
+    almacen.rutasAudios(id),
+    almacen.listarCarpeta(`final/${id}`),
+    almacen.listarCarpeta(`pending/${id}`),
+  ]);
+  return rutasDelEnvio(id, [...new Set([...enTabla, ...finales, ...pendientes])]);
+}
+
 // Primero los archivos y luego la fila: si el primer paso falla, el envío sigue y se puede reintentar.
 export async function borrarEnvio(almacen: AlmacenAdmin, id: string): Promise<boolean> {
-  const rutas = rutasDelEnvio(id, await almacen.rutasAudios(id));
+  const rutas = await rutasABorrar(almacen, id);
   if (rutas.length > 0) await almacen.borrarArchivos(rutas);
   return almacen.borrarEnvio(id);
 }

@@ -1,10 +1,12 @@
 // Adaptador real del panel admin (solo servidor, service role). Listas paginadas en la base.
+import "server-only";
 import { BUCKET_AUDIOS, obtenerCliente } from "./audio-storage";
 import type { Section } from "./questions";
 import type { AlmacenAdmin, AudioFila, FilaEnvio } from "./admin-tipos";
 
 const COLUMNAS = "id, code, section, created_at, age_range, nickname, satisfaction, has_stationery, answers, stationery_pieces, audio_answers(id, question_key, storage_path, duration_s)";
 const LOTE = 500;
+const LOTE_CARPETA = 100;
 
 type FilaBd = Omit<FilaEnvio, "audios"> & { audio_answers: AudioFila[] };
 
@@ -80,6 +82,20 @@ export const almacenAdminSupabase: AlmacenAdmin = {
       .eq("submission_id", submissionId);
     if (error || !data) throw new Error("No se pudieron consultar los audios del envío.");
     return data.map((f) => f.storage_path);
+  },
+
+  async listarCarpeta(carpeta) {
+    const salida: string[] = [];
+    for (let desde = 0; ; desde += LOTE_CARPETA) {
+      const { data, error } = await obtenerCliente()
+        .storage.from(BUCKET_AUDIOS)
+        .list(carpeta, { limit: LOTE_CARPETA, offset: desde });
+      if (error || !data) throw new Error("No se pudo revisar los audios del envío.");
+      for (const f of data) {
+        if (f.id !== null && !f.name.startsWith(".")) salida.push(`${carpeta}/${f.name}`);
+      }
+      if (data.length < LOTE_CARPETA) return salida;
+    }
   },
 
   async borrarArchivos(rutas) {
