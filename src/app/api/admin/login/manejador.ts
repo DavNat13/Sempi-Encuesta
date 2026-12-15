@@ -11,7 +11,8 @@ import type { AlmacenLimite } from "@/lib/rate-limit-store";
 
 const esquemaLogin = z.strictObject({
   password: z.string().min(1).max(1024),
-  turnstileToken: z.string().min(1).max(2048),
+  // Opcional a propósito: un token ausente se rechaza como 403 (captcha no superado), no como 400.
+  turnstileToken: z.string().max(2048).optional(),
 });
 
 export type DependenciasLoginAdmin = {
@@ -55,7 +56,7 @@ export function crearManejadorLoginAdmin(deps: DependenciasLoginAdmin) {
         });
       }
 
-      const turnstileOk = await deps.verificarTurnstile(turnstileToken);
+      const turnstileOk = await deps.verificarTurnstile(turnstileToken ?? "");
       if (!turnstileOk) {
         return error(403, "No pudimos verificar que eres una persona. Recarga e intenta de nuevo.");
       }

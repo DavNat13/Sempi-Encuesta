@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { hashAdminPassword, verifyAdminPassword } from "@/lib/admin-password";
 import { crearAlmacenMemoria } from "@/lib/rate-limit-store.test-helper";
+import { verifyTurnstile } from "@/lib/turnstile";
 import { crearManejadorLoginAdmin } from "./manejador";
 
 const IP = "203.0.113.9";
@@ -40,6 +41,19 @@ describe("POST /api/admin/login", () => {
     const res = await handler(pedido(CUERPO));
     expect(res.status).toBe(403);
     expect(verificarTurnstile).toHaveBeenCalledWith("token-valido");
+  });
+
+  it("sin token de Turnstile responde 403, sin llamar a Cloudflare ni comprobar la clave", async () => {
+    const fetchSimulado = vi.fn(async () => Response.json({ success: true }));
+    const handler = crearManejadorLoginAdmin({
+      almacen: crearAlmacenMemoria(),
+      verificarTurnstile: (token) => verifyTurnstile(token, fetchSimulado),
+      verificarClave: verifyAdminPassword,
+    });
+    const res = await handler(pedido({ password: CLAVE }));
+    expect(res.status).toBe(403);
+    expect(res.headers.get("Set-Cookie")).toBeNull();
+    expect(fetchSimulado).not.toHaveBeenCalled();
   });
 
   it("responde 401 con contraseña incorrecta, sin cookie", async () => {
