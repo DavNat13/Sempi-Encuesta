@@ -4,7 +4,7 @@ import { FOCO } from "@/components/form/estilos";
 // Cabecera de cada sección: flecha visible para volver a la portada y logotipo SEMPI.
 export function CabeceraSeccion() {
   return (
-    <header className="flex items-center justify-between gap-4">
+    <header className="flex flex-wrap items-center justify-between gap-4">
       <Link
         href="/"
         aria-label="Volver a la portada"
@@ -27,7 +27,7 @@ export function CabeceraSeccion() {
         </svg>
       </Link>
       {/* eslint-disable-next-line @next/next/no-img-element -- GIF animado del logotipo; no pasa por el optimizador */}
-      <img src="/logo-sempi.gif" alt="Sempi, estudio creativo" className="h-[88px] w-auto md:h-[104px]" />
+      <img src="/logo-sempi.gif" alt="Sempi, estudio creativo" className="h-[140px] w-auto md:h-[170px]" />
     </header>
   );
 }
