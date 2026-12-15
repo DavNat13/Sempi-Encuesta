@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Bloc de notas con espiral">
+<g fill="#222752" stroke="#222752" stroke-width="15" stroke-linejoin="round"><rect x='24' y='20' width='72' height='90' rx='9'/></g>
+<g fill="#fff" stroke="#fff" stroke-width="10" stroke-linejoin="round"><rect x='24' y='20' width='72' height='90' rx='9'/></g>
+<rect x='24' y='20' width='72' height='90' rx='9' fill='#879AFF'/><circle cx='34' cy='30' r='4' fill='#222752'/><circle cx='47' cy='30' r='4' fill='#222752'/><circle cx='60' cy='30' r='4' fill='#222752'/><circle cx='73' cy='30' r='4' fill='#222752'/><circle cx='86' cy='30' r='4' fill='#222752'/><circle cx='99' cy='30' r='4' fill='#222752'/><path d='M34 52h52' stroke='#fff' stroke-width='3' stroke-linecap='round'/><path d='M34 66h52' stroke='#fff' stroke-width='3' stroke-linecap='round'/><path d='M34 80h52' stroke='#fff' stroke-width='3' stroke-linecap='round'/><path d='M34 94h52' stroke='#fff' stroke-width='3' stroke-linecap='round'/>
+</svg>

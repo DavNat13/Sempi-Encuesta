@@ -1,0 +1,42 @@
+/* Micrófono y grabadora: la voz es protagonista, no un botón escondido. */
+.entrada-voz { display: grid; grid-template-columns: 1fr 68px; gap: var(--e3); align-items: start; }
+.mic-caja { display: grid; justify-items: center; gap: 4px; font-size: 14px; font-weight: 700; }
+.mic { display: grid; place-items: center; width: 62px; height: 62px; border: var(--borde); border-radius: 50%; cursor: pointer;
+  background: var(--fucsia); color: var(--marino); font-size: 30px; box-shadow: var(--sombra);
+  transition: transform .15s var(--rebote), box-shadow .15s; }
+.mic:hover { transform: translate(-1px, -1px) rotate(-4deg); }
+.mic:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--marino); }
+
+/* Selector de estados de la maqueta */
+.estados { display: flex; flex-wrap: wrap; gap: var(--e2); padding: 0; margin-inline: 0; margin-bottom: 0; list-style: none; }
+.estados button { min-height: 44px; padding: 0 var(--e4); font: 700 15px var(--f-cuerpo); color: var(--marino); cursor: pointer;
+  background: #fff; border: 2px dashed var(--marino); border-radius: 999px; }
+.estados button[aria-pressed="true"] { background: var(--lima); border-style: solid; box-shadow: 3px 3px 0 var(--marino); }
+
+.grabadora { display: grid; gap: var(--e4); padding: var(--e5); background: #fff; border: var(--borde); border-radius: var(--r-hoja); box-shadow: var(--sombra-hoja); }
+.grabadora[hidden], [data-estado][hidden] { display: none; }
+.grabadora__estado { display: flex; align-items: center; gap: var(--e3); font: 700 18px/1.3 var(--f-cuerpo); }
+.grabadora__sub { font-size: 16px; }
+.reloj { font: 700 44px/1 var(--f-cuerpo); font-variant-numeric: tabular-nums; }
+.reloj small { display: block; margin-top: 6px; font-size: 16px; font-weight: 400; }
+.acciones { display: flex; flex-wrap: wrap; gap: var(--e3); }
+.acciones .btn { flex: 1 1 140px; }
+
+/* Punto que pulsa + texto "Grabando": nunca solo color */
+.punto { width: 16px; height: 16px; border-radius: 50%; background: var(--fucsia); border: 2px solid var(--marino); animation: pulso 1.1s ease-in-out infinite; }
+@keyframes pulso { 50% { scale: 1.45; box-shadow: 0 0 0 5px color-mix(in srgb, var(--fucsia) 35%, transparent); } }
+.onda { display: flex; align-items: center; gap: 4px; height: 44px; }
+.onda i { width: 6px; border-radius: 3px; background: var(--marino); height: calc(var(--h) * 1%); animation: onda .9s ease-in-out infinite alternate; animation-delay: calc(var(--d) * -.1s); }
+@keyframes onda { to { height: calc(var(--h) * .35%); } }
+
+/* Barras de tiempo y de subida: riel de cuaderno con tramos */
+.barra { height: 18px; border: var(--borde); border-radius: 9px; background: repeating-linear-gradient(90deg, #fff 0 10px, var(--linea) 10px 12px); overflow: hidden; }
+.barra > span { display: block; height: 100%; background: var(--lima); border-right: var(--borde); }
+.barra--limite > span { background: var(--rosa); }
+.tiempos { display: flex; justify-content: space-between; font-size: 15px; font-variant-numeric: tabular-nums; }
+.reproductor { display: grid; grid-template-columns: 56px 1fr; gap: var(--e4); align-items: center; }
+.play { display: grid; place-items: center; width: 56px; height: 56px; border: var(--borde); border-radius: 50%; background: var(--azul); color: #fff;
+  font-size: 26px; cursor: pointer; box-shadow: var(--sombra); }
+.play:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--marino); }
+.mensaje-error { display: grid; gap: var(--e3); padding: var(--e4); background: color-mix(in srgb, var(--rosa) 55%, #fff); border: var(--borde); border-radius: 8px; }
+.mensaje-error p { font-size: 16px; }
