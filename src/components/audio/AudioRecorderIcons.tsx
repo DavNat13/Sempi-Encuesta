@@ -22,6 +22,14 @@ export function IconoMicrofono() {
   );
 }
 
+export function IconoPausa() {
+  return (
+    <svg {...base}>
+      <path d="M8 5v14M16 5v14" />
+    </svg>
+  );
+}
+
 export function IconoDetener() {
   return (
     <svg {...base}>

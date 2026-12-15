@@ -7,6 +7,7 @@ afterEach(cleanup);
 
 const SIN_SOPORTE = "Este navegador no permite grabar audio. Puedes responder por escrito; no pierdes nada.";
 const DENEGADO = "No pudimos usar el micr\u00f3fono porque no diste permiso. Puedes seguir escribiendo tu respuesta.";
+const VACIA = "La grabaci\u00f3n sali\u00f3 vac\u00eda. Intenta grabar de nuevo o escribe tu respuesta.";
 
 describe("AudioRecorder: soporte", () => {
   afterEach(quitarMedios);
@@ -58,5 +59,23 @@ describe("AudioRecorder: estados y accesibilidad", () => {
     fireEvent.click(await screen.findByRole("button", { name: "Grabar" }));
     expect(await screen.findByText(DENEGADO)).toBeInTheDocument();
     expect(GrabadorFalso.instancias).toHaveLength(0);
+  });
+
+  it("el cronómetro queda fuera de la región aria-live", async () => {
+    render(<AudioRecorder />);
+    fireEvent.click(await screen.findByRole("button", { name: "Grabar" }));
+    const region = await screen.findByTestId("estado-grabadora");
+    expect(region).not.toHaveTextContent(/\d{2}:\d{2}/);
+    expect(screen.getByText("00:00 / 05:00")).toBeInTheDocument();
+  });
+
+  it("una grabación vacía pasa a error con texto propio", async () => {
+    GrabadorFalso.datosVacios = true;
+    render(<AudioRecorder />);
+    fireEvent.click(await screen.findByRole("button", { name: "Grabar" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Detener" }));
+    expect(await screen.findByText("No pudimos grabar")).toBeInTheDocument();
+    expect(screen.getByText(VACIA)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Reintentar" })).toBeInTheDocument();
   });
 });

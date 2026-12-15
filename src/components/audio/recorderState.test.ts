@@ -35,13 +35,58 @@ describe("recorderReducer: transiciones válidas", () => {
     expect(recorderReducer(subiendo, { tipo: "SUBIDA_OK" }).estado).toBe("idle");
     expect(recorderReducer(subiendo, { tipo: "SUBIDA_ERROR" })).toMatchObject({
       estado: "error",
-      motivoError: "fallo",
+      motivoError: "subida",
     });
   });
 
   it("error permite volver a intentarlo", () => {
     const error = { ...estadoInicial(), estado: "error" as const, motivoError: "denegado" as const };
     expect(recorderReducer(error, { tipo: "PEDIR" }).estado).toBe("permission");
+  });
+
+  it("un fallo de subida permite reintentar la subida sin regrabar", () => {
+    const fallida = { ...estadoInicial(), estado: "error" as const, motivoError: "subida" as const };
+    expect(recorderReducer(fallida, { tipo: "SUBIR" }).estado).toBe("uploading");
+    expect(recorderReducer(fallida, { tipo: "PEDIR" })).toBe(fallida);
+    expect(recorderReducer(fallida, { tipo: "DESCARTAR" }).estado).toBe("idle");
+  });
+});
+
+describe("recorderReducer: pausa", () => {
+  const grabando = { ...estadoInicial(), estado: "recording" as const, segundos: 7 };
+
+  it("PAUSAR marca la grabación en pausa sin detenerla", () => {
+    const s = recorderReducer(grabando, { tipo: "PAUSAR" });
+    expect(s).toMatchObject({ estado: "recording", pausada: true, segundos: 7 });
+  });
+
+  it("un TICK en pausa no suma segundos", () => {
+    const pausada = recorderReducer(grabando, { tipo: "PAUSAR" });
+    expect(recorderReducer(pausada, { tipo: "TICK" }).segundos).toBe(7);
+  });
+
+  it("REANUDAR quita la pausa y el cronómetro vuelve a contar", () => {
+    const pausada = recorderReducer(grabando, { tipo: "PAUSAR" });
+    const s = recorderReducer(pausada, { tipo: "REANUDAR" });
+    expect(s.pausada).toBe(false);
+    expect(recorderReducer(s, { tipo: "TICK" }).segundos).toBe(8);
+  });
+
+  it("PAUSAR y REANUDAR fuera de la grabación no cambian nada", () => {
+    const inicial = estadoInicial();
+    expect(recorderReducer(inicial, { tipo: "PAUSAR" })).toBe(inicial);
+    expect(recorderReducer(inicial, { tipo: "REANUDAR" })).toBe(inicial);
+  });
+});
+
+describe("recorderReducer: grabación vacía", () => {
+  it("una grabación sin datos pasa a error con motivo fallo y marca vacía", () => {
+    const grabado = { ...estadoInicial(), estado: "recorded" as const, segundos: 2 };
+    expect(recorderReducer(grabado, { tipo: "VACIA" })).toMatchObject({
+      estado: "error",
+      motivoError: "fallo",
+      grabacionVacia: true,
+    });
   });
 });
 

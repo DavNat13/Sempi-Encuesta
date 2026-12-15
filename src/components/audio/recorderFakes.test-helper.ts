@@ -1,6 +1,6 @@
 import { vi } from "vitest";
 
-// Doble de MediaRecorder y de getUserMedia para pruebas sin micr\u00f3fono real.
+// Doble de MediaRecorder y de getUserMedia para pruebas sin micrófono real.
 export interface PistaFalsa {
   stop: ReturnType<typeof vi.fn>;
 }
@@ -19,16 +19,28 @@ export class GrabadorFalso {
   static instancias: GrabadorFalso[] = [];
   static soportados: string[] = ["audio/webm;codecs=opus"];
   static isTypeSupported = vi.fn((tipo: string) => GrabadorFalso.soportados.includes(tipo));
+  // Interruptores para simular fallos y grabaciones vacías.
+  static fallaAlIniciar = false;
+  static datosVacios = false;
 
-  state: "inactive" | "recording" = "inactive";
+  state: "inactive" | "recording" | "paused" = "inactive";
   ondataavailable: ((e: { data: Blob }) => void) | null = null;
   onstop: (() => void) | null = null;
   start = vi.fn(() => {
+    if (GrabadorFalso.fallaAlIniciar) throw new Error("el grabador no arranca");
+    this.state = "recording";
+  });
+  pause = vi.fn(() => {
+    this.state = "paused";
+  });
+  resume = vi.fn(() => {
     this.state = "recording";
   });
   stop = vi.fn(() => {
     this.state = "inactive";
-    this.ondataavailable?.({ data: new Blob(["x"], { type: "audio/webm" }) });
+    if (!GrabadorFalso.datosVacios) {
+      this.ondataavailable?.({ data: new Blob(["x"], { type: "audio/webm" }) });
+    }
     this.onstop?.();
   });
 
@@ -61,4 +73,6 @@ export function instalarMedios(permiso: "ok" | "denegado" | "sin-mic" = "ok") {
 export function quitarMedios() {
   vi.unstubAllGlobals();
   GrabadorFalso.instancias = [];
+  GrabadorFalso.fallaAlIniciar = false;
+  GrabadorFalso.datosVacios = false;
 }

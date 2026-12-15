@@ -10,10 +10,14 @@ export const MENSAJES = {
   denegado:
     "No pudimos usar el micrófono porque no diste permiso. Puedes seguir escribiendo tu respuesta.",
   fallo: "No pudimos grabar. Puedes intentarlo de nuevo o seguir escribiendo tu respuesta.",
+  vacia: "La grabación salió vacía. Intenta grabar de nuevo o escribe tu respuesta.",
+  enPausa: "En pausa",
+  pausaDetalle: "Se pausó porque cambiaste de pestaña. Vuelve a esta pestaña para seguir grabando.",
+  falloSubida: "Tu grabación sigue guardada aquí. Puedes intentar subirla de nuevo o seguir escribiendo tu respuesta.",
   tituloInicio: "Responder con voz",
   tituloPermiso: "Pidiendo permiso",
   tituloDenegado: "Micrófono no disponible",
   tituloFallo: "No pudimos grabar",
-  pestana: "Detuvimos la grabación porque cambiaste de pestaña.",
+  tituloFalloSubida: "No pudimos subir tu audio",
   llegoAlLimite: "Llegaste al límite de 5 minutos, así que la grabación se detuvo.",
 } as const;

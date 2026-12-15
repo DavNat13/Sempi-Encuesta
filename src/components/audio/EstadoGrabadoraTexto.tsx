@@ -1,7 +1,7 @@
 import type { EstadoGrabadora } from "./recorderState";
 import { MAX_SEGUNDOS } from "./recorderState";
 import { MENSAJES } from "./mensajesGrabadora";
-import { IconoAlerta, IconoCheck, IconoMicrofono } from "./AudioRecorderIcons";
+import { IconoAlerta, IconoCheck, IconoMicrofono, IconoPausa } from "./AudioRecorderIcons";
 
 interface Props {
   st: EstadoGrabadora;
@@ -13,31 +13,30 @@ function formatear(segundos: number): string {
   return `${m}:${s}`;
 }
 
-function detalleParada(st: EstadoGrabadora): string | null {
-  if (st.motivoParada === "limite") return MENSAJES.llegoAlLimite;
-  if (st.motivoParada === "pestana") return MENSAJES.pestana;
-  return null;
-}
-
-// Cada estado se expresa con texto e icono; el color es solo refuerzo.
+// Solo texto de estado: este bloque es la región aria-live. El cronómetro va aparte.
 export function EstadoGrabadoraTexto({ st }: Props) {
   const { titulo, detalle, icono } = contenido(st);
   return (
     <div className="flex items-start gap-3">
       <span className="mt-0.5 shrink-0 text-[var(--azul)]">{icono}</span>
       <div className="grid gap-1">
-        <p className="m-0 text-lg font-semibold text-[var(--marino)]">
-          <span>{titulo}</span>
-          {st.estado === "recording" ? (
-            <span className="ml-2 tabular-nums">{`${formatear(st.segundos)} / ${formatear(MAX_SEGUNDOS)}`}</span>
-          ) : null}
-        </p>
+        <p className="m-0 text-lg font-semibold text-[var(--marino)]">{titulo}</p>
         {detalle ? <p className="m-0 text-base text-[var(--marino)]">{detalle}</p> : null}
       </div>
     </div>
   );
 }
 
+// Fuera de la región aria-live: no se anuncia cada segundo.
+export function CronometroGrabadora({ segundos }: { segundos: number }) {
+  return (
+    <p className="m-0 shrink-0 text-lg font-semibold tabular-nums text-[var(--marino)]">
+      {`${formatear(segundos)} / ${formatear(MAX_SEGUNDOS)}`}
+    </p>
+  );
+}
+
+// Cada estado se expresa con texto e icono; el color es solo refuerzo.
 function contenido(st: EstadoGrabadora) {
   switch (st.estado) {
     case "idle":
@@ -45,14 +44,29 @@ function contenido(st: EstadoGrabadora) {
     case "permission":
       return { titulo: MENSAJES.tituloPermiso, detalle: MENSAJES.permiso, icono: <IconoMicrofono /> };
     case "recording":
-      return { titulo: MENSAJES.grabando, detalle: MENSAJES.limite, icono: <IconoMicrofono /> };
+      return st.pausada
+        ? { titulo: MENSAJES.enPausa, detalle: MENSAJES.pausaDetalle, icono: <IconoPausa /> }
+        : { titulo: MENSAJES.grabando, detalle: MENSAJES.limite, icono: <IconoMicrofono /> };
     case "recorded":
-      return { titulo: MENSAJES.lista, detalle: detalleParada(st), icono: <IconoCheck /> };
+      return {
+        titulo: MENSAJES.lista,
+        detalle: st.motivoParada === "limite" ? MENSAJES.llegoAlLimite : null,
+        icono: <IconoCheck />,
+      };
     case "uploading":
       return { titulo: MENSAJES.subiendo, detalle: null, icono: <IconoCheck /> };
     case "error":
-      return st.motivoError === "denegado"
-        ? { titulo: MENSAJES.tituloDenegado, detalle: MENSAJES.denegado, icono: <IconoAlerta /> }
-        : { titulo: MENSAJES.tituloFallo, detalle: MENSAJES.fallo, icono: <IconoAlerta /> };
+      return contenidoError(st);
   }
+}
+
+function contenidoError(st: EstadoGrabadora) {
+  if (st.motivoError === "denegado") {
+    return { titulo: MENSAJES.tituloDenegado, detalle: MENSAJES.denegado, icono: <IconoAlerta /> };
+  }
+  if (st.motivoError === "subida") {
+    return { titulo: MENSAJES.tituloFalloSubida, detalle: MENSAJES.falloSubida, icono: <IconoAlerta /> };
+  }
+  const detalle = st.grabacionVacia ? MENSAJES.vacia : MENSAJES.fallo;
+  return { titulo: MENSAJES.tituloFallo, detalle, icono: <IconoAlerta /> };
 }

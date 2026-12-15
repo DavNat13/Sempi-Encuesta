@@ -38,7 +38,11 @@ export function useRecorder(): Grabadora {
     liberarStream(streamRef.current);
     streamRef.current = null;
     grabadorRef.current = null;
-    if (blob.size === 0 || !vivoRef.current) return;
+    if (!vivoRef.current) return;
+    if (blob.size === 0) {
+      dispatch({ tipo: "VACIA" });
+      return;
+    }
     if (urlRef.current) URL.revokeObjectURL(urlRef.current);
     urlRef.current = URL.createObjectURL(blob);
     setGrabacion({ blob, mime: tipo, url: urlRef.current });
@@ -46,8 +50,9 @@ export function useRecorder(): Grabadora {
 
   const iniciar = useCallback(async () => {
     dispatch({ tipo: "PEDIR" });
+    let stream: MediaStream | null = null;
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       if (!vivoRef.current) return liberarStream(stream);
       const mime = pickMimeType(mimeSoportado) ?? "";
       const grabador = new MediaRecorder(stream, mime ? { mimeType: mime } : undefined);
@@ -63,6 +68,10 @@ export function useRecorder(): Grabadora {
       dispatch({ tipo: "PERMISO_OK" });
       timerRef.current = setInterval(() => dispatch({ tipo: "TICK" }), 1000);
     } catch (error) {
+      // Si el grabador no arranca, el micrófono no debe quedar encendido.
+      liberarStream(stream);
+      streamRef.current = null;
+      grabadorRef.current = null;
       dispatch({ tipo: esPermisoDenegado(error) ? "PERMISO_DENEGADO" : "FALLO" });
     }
   }, [cerrarGrabacion]);
@@ -76,13 +85,30 @@ export function useRecorder(): Grabadora {
     if (grabador && grabador.state !== "inactive") grabador.stop();
   }, [st.estado]);
 
-  // Pestaña oculta: se detiene y queda lo grabado hasta ese momento.
+  // Refleja la pausa en el grabador sin detenerlo.
   useEffect(() => {
-    const alOcultar = () => {
-      if (document.visibilityState === "hidden") dispatch({ tipo: "DETENER", motivo: "pestana" });
+    const grabador = grabadorRef.current;
+    if (!grabador || st.estado !== "recording") return;
+    if (st.pausada && grabador.state === "recording") grabador.pause();
+    if (!st.pausada && grabador.state === "paused") grabador.resume();
+  }, [st.estado, st.pausada]);
+
+  // Pestaña oculta o ventana sin foco: pausa. Al volver, reanuda si seguía grabando.
+  useEffect(() => {
+    const pausar = () => dispatch({ tipo: "PAUSAR" });
+    const reanudar = () => dispatch({ tipo: "REANUDAR" });
+    const alCambiarVisibilidad = () => {
+      if (document.visibilityState === "hidden") pausar();
+      else reanudar();
     };
-    document.addEventListener("visibilitychange", alOcultar);
-    return () => document.removeEventListener("visibilitychange", alOcultar);
+    document.addEventListener("visibilitychange", alCambiarVisibilidad);
+    window.addEventListener("blur", pausar);
+    window.addEventListener("focus", reanudar);
+    return () => {
+      document.removeEventListener("visibilitychange", alCambiarVisibilidad);
+      window.removeEventListener("blur", pausar);
+      window.removeEventListener("focus", reanudar);
+    };
   }, []);
 
   // Al desmontar: detener, liberar micrófono y revocar la URL del audio.
