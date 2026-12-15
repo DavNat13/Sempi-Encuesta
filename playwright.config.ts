@@ -1,0 +1,13 @@
+import { defineConfig } from "@playwright/test";
+
+// Pruebas de extremo a extremo: se agregan en fases posteriores.
+// Los navegadores se instalan aparte con `npx playwright install`.
+export default defineConfig({
+  testDir: "./e2e",
+  use: { baseURL: "http://localhost:3000" },
+  webServer: {
+    command: "npm run start",
+    url: "http://localhost:3000",
+    reuseExistingServer: true,
+  },
+});

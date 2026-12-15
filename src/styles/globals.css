@@ -1,0 +1,48 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+/* Los tokens de tokens.css alimentan las utilidades de Tailwind (bg-marino, text-fucsia, etc.). */
+@theme inline {
+  --color-marino: var(--marino);
+  --color-azul: var(--azul);
+  --color-periwinkle: var(--periwinkle);
+  --color-rosa: var(--rosa);
+  --color-fucsia: var(--fucsia);
+  --color-lima: var(--lima);
+  --color-oliva: var(--oliva);
+  --color-papel: var(--papel);
+  --font-texto: var(--fuente-texto);
+  --font-script: var(--fuente-script);
+}
+
+:root {
+  --fuente-texto: "Poppins", system-ui, sans-serif;
+  /*
+   * Gancho para Broadley Script: la licencia web aún está pendiente y el
+   * repositorio es público, así que NO se versiona. Cuando el repositorio sea
+   * privado y exista licencia, declarar aquí un @font-face con el archivo y
+   * anteponer "Broadley Script" a esta pila.
+   */
+  --fuente-script: cursive;
+}
+
+html {
+  background: var(--papel);
+  color: var(--marino);
+  font-family: var(--fuente-texto);
+}
+
+.saltar-contenido {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 50;
+  padding: 0.5rem 1rem;
+  background: var(--marino);
+  color: var(--papel);
+  border-radius: 0.5rem;
+}
+
+.saltar-contenido:focus {
+  top: 1rem;
+}
