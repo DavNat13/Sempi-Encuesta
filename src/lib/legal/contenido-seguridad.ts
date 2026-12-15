@@ -12,7 +12,7 @@ export const CONTENIDO_SEGURIDAD = `# Seguridad · RESUMEN PÚBLICO v0.1
 - **Datos mínimos.** Solo se piden los datos necesarios para el análisis; detalle en la [Política de privacidad](politica-de-privacidad.md).
 
 ## Protección frente a abusos
-Contra envíos automatizados y spam, la encuesta usa un campo trampa (honeypot), un tiempo mínimo de llenado y un límite de envíos por IP.
+Contra envíos automatizados y spam, la portada de la encuesta usa una verificación de Cloudflare Turnstile para bloquear envíos automatizados. Además, la encuesta usa un campo trampa (honeypot), un tiempo mínimo de llenado y un límite de envíos por IP.
 
 ## Cuentas y dependencias
 Las cuentas de los proveedores usan autenticación de dos factores (2FA). Las dependencias se revisan con npm audit antes de cada despliegue.

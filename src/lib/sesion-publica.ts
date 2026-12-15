@@ -6,6 +6,7 @@ import type { Almacen } from "./draft";
 export const VERSION_CONSENTIMIENTO = "consent-v0.1";
 const CLAVE_CONSENTIMIENTO = "sempi-consentimiento";
 const CLAVE_CODIGO = "sempi-codigo-envio";
+const CLAVE_SESION = "sempi-sesion-envio";
 
 // Sin almacenamiento disponible (SSR o navegador que lo bloquea) no se guarda nada.
 function resolverAlmacen(almacen?: Almacen): Almacen | null {
@@ -48,6 +49,16 @@ export function guardarCodigoEnvio(codigo: string, almacen?: Almacen): void {
     destino?.setItem(CLAVE_CODIGO, codigo);
   } catch {
     // Sin acción: la página de gracias mostrará que no hay código disponible.
+  }
+}
+
+// Marca de sesión de envío (docs/legal/politica-de-cookies.md): solo en la pestaña.
+export function guardarSesionEnvio(sessionToken: string, almacen?: Almacen): void {
+  const destino = resolverAlmacen(almacen);
+  try {
+    destino?.setItem(CLAVE_SESION, sessionToken);
+  } catch {
+    // Sin acción: el envío pedirá una sesión nueva más adelante.
   }
 }
 

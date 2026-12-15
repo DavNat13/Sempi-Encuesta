@@ -1,15 +1,26 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { tieneConsentimiento } from "@/lib/sesion-publica";
 import { Portada } from "./Portada";
+import { desinstalarTurnstileFalso, instalarTurnstileFalso, type TurnstileFalso } from "./portada.test-helper";
 
 const empujar = vi.fn();
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: empujar }) }));
+vi.mock("next/script", () => ({ default: () => null }));
 
-afterEach(cleanup);
+let turnstile: TurnstileFalso;
+
+afterEach(() => {
+  cleanup();
+  desinstalarTurnstileFalso();
+  vi.unstubAllEnvs();
+  vi.restoreAllMocks();
+});
 beforeEach(() => {
   empujar.mockClear();
   sessionStorage.clear();
+  vi.stubEnv("NEXT_PUBLIC_TURNSTILE_SITE_KEY", "clave-publica-prueba");
+  turnstile = instalarTurnstileFalso();
 });
 
 const BOTON_CASADOS = () => screen.getByRole("button", { name: "¡Ya nos casamos!" });
@@ -43,8 +54,9 @@ describe("Portada", () => {
     expect(BOTON_CASARSE()).toBeDisabled();
   });
 
-  it("con ambas casillas, los botones se habilitan y la explicación desaparece", () => {
+  it("con ambas casillas y el token del widget, los botones se habilitan y la explicación desaparece", () => {
     render(<Portada />);
+    turnstile.verificar("token-1");
     fireEvent.click(CASILLA_ACEPTO());
     fireEvent.click(CASILLA_EDAD());
     expect(BOTON_CASADOS()).toBeEnabled();
@@ -52,13 +64,17 @@ describe("Portada", () => {
     expect(screen.queryByText(/marca las dos casillas de arriba/)).not.toBeInTheDocument();
   });
 
-  it("elegir una sección guarda el consentimiento y lleva a su encuesta", () => {
+  it("elegir una sección guarda el consentimiento y lleva a su encuesta", async () => {
+    vi.spyOn(globalThis, "fetch").mockResolvedValue(
+      new Response(JSON.stringify({ sessionToken: "sesion-1", submissionId: "id-1" }), { status: 200 }),
+    );
     render(<Portada />);
+    turnstile.verificar("token-1");
     fireEvent.click(CASILLA_ACEPTO());
     fireEvent.click(CASILLA_EDAD());
     fireEvent.click(BOTON_CASARSE());
+    await waitFor(() => expect(empujar).toHaveBeenCalledWith("/encuesta/por_casarse"));
     expect(tieneConsentimiento()).toBe(true);
-    expect(empujar).toHaveBeenCalledWith("/encuesta/por_casarse");
   });
 
   it("los botones tienen los colores de marca: fucsia con texto marino y azul con texto blanco", () => {

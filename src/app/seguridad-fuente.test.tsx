@@ -10,6 +10,7 @@ const FUENTE = readFileSync(join(process.cwd(), "docs/08-seguridad.md"), "utf8")
 const AFIRMACIONES = [
   { publica: "HTTPS", respaldo: "strict-transport-security" },
   { publica: "HSTS", respaldo: "strict-transport-security" },
+  { publica: "Cloudflare Turnstile", respaldo: "cloudflare turnstile" },
   { publica: "honeypot", respaldo: "honeypot" },
   { publica: "tiempo mínimo", respaldo: "tiempo mínimo" },
   { publica: "límite de envíos por IP", respaldo: "límite por ip" },

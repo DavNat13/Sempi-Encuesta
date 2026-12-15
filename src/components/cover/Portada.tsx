@@ -1,23 +1,44 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import type { Section } from "@/lib/questions";
+import { iniciarSesionPublica } from "@/lib/sesion-cliente";
 import { guardarConsentimiento } from "@/lib/sesion-publica";
 import { BotonesSeccion } from "./BotonesSeccion";
 import { CasillasConsentimiento } from "./CasillasConsentimiento";
 import { Texto } from "./Texto";
 import { PORTADA } from "./textos";
+import { WidgetTurnstile, type ReinicioTurnstile } from "./WidgetTurnstile";
 
-// Portada de la encuesta: presentación, resumen de privacidad, consentimiento y elección de sección.
+const AVISO_SIN_CLAVE =
+  "La verificación anti bots no está configurada. Avisa a la administración.";
+
+// Portada de la encuesta: presentación, resumen de privacidad, consentimiento, verificación y elección de sección.
 export function Portada() {
   const router = useRouter();
+  const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "";
+  const sinClave = siteKey.trim() === "";
   const [aceptoParticipar, setAcepto] = useState(false);
   const [mayorDeEdad, setMayor] = useState(false);
-  const habilitados = aceptoParticipar && mayorDeEdad;
+  const [token, setToken] = useState<string | null>(null);
+  const [iniciando, setIniciando] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const widget = useRef<ReinicioTurnstile>(null);
+  const habilitados = aceptoParticipar && mayorDeEdad && token !== null && !sinClave && !iniciando;
 
-  function elegir(seccion: Section) {
-    if (!habilitados) return;
+  async function elegir(seccion: Section) {
+    if (!habilitados || token === null) return;
+    setIniciando(true);
+    setError(null);
+    const resultado = await iniciarSesionPublica(token);
+    if (!resultado.ok) {
+      setError(resultado.mensaje);
+      setIniciando(false);
+      // El token de Turnstile es de un solo uso: se pide uno nuevo tras cada intento fallido.
+      widget.current?.reiniciar();
+      return;
+    }
     guardarConsentimiento();
     router.push(`/encuesta/${seccion}`);
   }
@@ -57,6 +78,20 @@ export function Portada() {
         />
         <p className="m-0 text-base italic text-marino">{PORTADA.retiro}</p>
       </div>
+
+      {sinClave ? (
+        <p role="alert" className="m-0 rounded-md bg-lima px-4 py-3 text-base font-bold text-marino">
+          {AVISO_SIN_CLAVE}
+        </p>
+      ) : (
+        <WidgetTurnstile siteKey={siteKey} onToken={setToken} reinicioRef={widget} />
+      )}
+
+      {error ? (
+        <p role="alert" className="m-0 text-base font-bold text-fucsia">
+          {error}
+        </p>
+      ) : null}
 
       <BotonesSeccion habilitados={habilitados} onElegir={elegir} />
     </main>

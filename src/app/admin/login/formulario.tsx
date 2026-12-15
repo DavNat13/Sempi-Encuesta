@@ -1,12 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-
-declare global {
-  interface Window {
-    turnstile?: { reset: () => void };
-  }
-}
+import type { VentanaTurnstile } from "@/lib/turnstile-cliente";
 
 type Props = { siteKey: string };
 
@@ -44,7 +39,7 @@ export function FormularioLoginAdmin({ siteKey }: Props) {
       setMensaje("No hay conexión. Revisa tu internet e intenta de nuevo.");
     } finally {
       // Los tokens de Turnstile son de un solo uso: se renueva el captcha tras cada intento.
-      window.turnstile?.reset();
+      (window as VentanaTurnstile).turnstile?.reset();
       setEnviando(false);
     }
   }

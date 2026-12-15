@@ -46,7 +46,8 @@ test.describe("portada", () => {
     await page.getByRole("checkbox", { name: /Acepto participar/ }).check();
     await expect(page.getByRole("button", { name: "¡Ya nos casamos!" })).toBeDisabled();
     await page.getByRole("checkbox", { name: "Soy mayor de 18 años." }).check();
-    await expect(page.getByRole("button", { name: "¡Ya nos casamos!" })).toBeEnabled();
+    // Con ambas casillas sigue bloqueado hasta que Turnstile entregue su token (sin widget real en e2e).
+    await expect(page.getByRole("button", { name: "¡Ya nos casamos!" })).toBeDisabled();
   });
 
   test("los textos en Broadley Script pasan el chequeo de caracteres", () => {
