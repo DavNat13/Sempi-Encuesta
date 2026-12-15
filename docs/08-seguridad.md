@@ -37,6 +37,8 @@ Basado en la revisión de seguridad del diseño. Cada control tiene un identific
 | S-21 | Fuga de datos por el panel de estadísticas | Misma sesión y verificación por handler que `/admin`; solo agregados al navegador; umbral mínimo de 3 con supresión complementaria (no mostrar totales que revelen por resta un grupo oculto); filtros validados con Zod; RPC con parámetros tipados; sin enviar textos a servicios externos |
 | S-20 | XSS/CSRF | CSP estricta, cookies `SameSite=Strict`, verificación de origen en POST, sin HTML de usuario |
 
+**Pendiente de aprobación de Katalina (provisional):** el límite de 60 caracteres para respuestas de tipo `corto` (nombre o apodo) se mantiene como decisión provisional. El largo se cuenta en code points (un emoji cuenta como 1). Ver `src/lib/schema.ts` y docs/10.
+
 ## Cabeceras (en `next.config` y middleware)
 `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy: microphone=(self), camera=(), geolocation=()`, `X-Frame-Options: DENY` se definen en `src/config/headers.ts` (`next.config.ts`). `/admin` y `/api` añaden `X-Robots-Tag: noindex, nofollow` y `Cache-Control: no-store`.
 

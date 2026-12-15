@@ -148,3 +148,4 @@ Opciones de las preguntas de opción y casillas que no están listadas en el bri
 - Confirmar los tipos marcados †.
 - ¿La pregunta 3 de la sección 1 (año) y 5 (invitados) deben ser número o texto libre?
 - ¿Se permiten saltar también las preguntas cerradas? (propuesta: sí).
+- **Límite de 60 caracteres en textos cortos** (nombre o apodo, `corto`): provisional, pendiente de aprobación de Katalina. Se cuenta en code points. Afecta P1 de ambas secciones y P3 de la sección 2 (fecha aproximada de matrimonio).
