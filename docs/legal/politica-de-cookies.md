@@ -4,7 +4,7 @@
 > Versión: `cookies-v0.1` · Vigente desde: `[fecha]`
 
 ## Resumen
-Esta encuesta **no usa cookies de analítica, publicidad ni seguimiento**, y solo carga un script de terceros: el de Cloudflare Turnstile en el acceso de administración. Solo usa almacenamiento técnico necesario para que funcione, por lo que no se muestra un banner de cookies.
+Esta encuesta **no usa cookies de analítica, publicidad ni seguimiento**, y solo carga un script de terceros: el de Cloudflare Turnstile, en la portada de la encuesta y en el acceso de administración. Solo usa almacenamiento técnico necesario para que funcione, por lo que no se muestra un banner de cookies.
 
 ## Qué se guarda en tu dispositivo
 | Nombre | Tipo | Para qué | Duración |
@@ -17,7 +17,7 @@ Esta encuesta **no usa cookies de analítica, publicidad ni seguimiento**, y sol
 El navegador te pide permiso para usar el micrófono solo cuando presionas el ícono de grabar. Puedes denegarlo y responder escribiendo. Los audios solo se envían cuando tú envías la encuesta.
 
 ## Cloudflare Turnstile
-Solo se usa en el acceso de administración (`/admin`), no en la encuesta. Carga un script desde `challenges.cloudflare.com` para verificar que hay una persona. Cloudflare puede guardar cookies técnicas para ese desafío. No se usa para analítica.
+Se usa en la portada de la encuesta y en el acceso de administración (`/admin`). Carga un script desde `challenges.cloudflare.com` para verificar que hay una persona. Cloudflare puede guardar cookies técnicas para ese desafío. No se usa para analítica.
 
 ## Cómo borrarlo
 Limpia los datos del sitio en la configuración de tu navegador, o usa "Empezar de nuevo" en la encuesta.
@@ -27,4 +27,4 @@ Si algún día se agregara otro tipo de cookie, se actualizará esta política y
 
 ## Notas para quien implemente
 - Mantener la promesa: sin analítica de terceros. Las fuentes se sirven desde el propio sitio (Poppins por @fontsource; Broadley Script no se sirve desde servidores externos).
-- Turnstile (Cloudflare) está aprobado solo para el acceso de administración. Si se aprueba también para la encuesta pública, actualizar esta sección y la política de privacidad antes de publicar.
+- Turnstile (Cloudflare) ya está en uso en la portada de la encuesta y en el acceso de administración. Mantener esta sección alineada con esa implementación.
