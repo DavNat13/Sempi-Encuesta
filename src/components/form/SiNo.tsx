@@ -26,7 +26,7 @@ export function SiNo({ legend, valor, onCambio }: SiNoProps) {
         {SI_NO.map((opcion, indice) => (
           <label
             key={opcion}
-            className="flex min-h-11 min-w-11 cursor-pointer items-center gap-3 rounded-md border-2 border-marino bg-papel px-5 py-2 text-base text-marino has-[:checked]:bg-marino has-[:checked]:text-papel has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--azul)]"
+            className="sino-op flex min-h-11 min-w-11 cursor-pointer items-center gap-3 border-2 border-marino bg-papel px-5 py-2 text-base text-marino has-[:checked]:bg-marino has-[:checked]:text-papel has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--azul)]"
           >
             <input
               ref={(el) => {
@@ -44,7 +44,7 @@ export function SiNo({ legend, valor, onCambio }: SiNoProps) {
                 onCambio(SI_NO[siguiente]);
                 refs.current[siguiente]?.focus();
               }}
-              className={`size-5 shrink-0 accent-[var(--marino)] ${FOCO}`}
+              className={`casilla-sempi ${FOCO}`}
             />
             <span className="font-bold">{ETIQUETAS[opcion]}</span>
           </label>

@@ -12,12 +12,11 @@ export interface BotonesSeccionProps {
 
 // Colores de marca: fucsia con texto marino (sección 1) y azul con texto blanco (sección 2).
 const COLORES: Record<Section, string> = {
-  casados: "bg-fucsia text-marino",
-  por_casarse: "bg-azul text-papel",
+  casados: "btn-sempi--fucsia bg-fucsia text-marino",
+  por_casarse: "btn-sempi--azul bg-azul text-papel",
 };
 
-const CLASE_BASE =
-  `flex min-h-14 w-full items-center justify-center rounded-full border-2 border-marino px-6 py-3 text-lg font-bold disabled:cursor-not-allowed disabled:opacity-50 ${FOCO}`;
+const CLASE_BASE = `btn-sempi btn-sempi--grande flex w-full disabled:cursor-not-allowed ${FOCO}`;
 
 // Dos botones apilados, a ancho completo. Quedan deshabilitados hasta marcar ambas casillas.
 export function BotonesSeccion({ habilitados, onElegir }: BotonesSeccionProps) {
@@ -26,7 +25,7 @@ export function BotonesSeccion({ habilitados, onElegir }: BotonesSeccionProps) {
     <div className="grid gap-4">
       <h2 className="m-0 text-xl font-bold text-marino">{PORTADA.eleccionTitulo}</h2>
       {PORTADA.secciones.map((s) => (
-        <div key={s.seccion} className="grid gap-2">
+        <div key={s.seccion} className="seccion-op">
           <button
             type="button"
             disabled={!habilitados}
@@ -40,7 +39,7 @@ export function BotonesSeccion({ habilitados, onElegir }: BotonesSeccionProps) {
         </div>
       ))}
       {habilitados ? null : (
-        <p id={idAyuda} className="m-0 rounded-md bg-lima px-4 py-3 text-base font-bold text-marino">
+        <p id={idAyuda} className="ayuda-estado m-0 text-base text-marino">
           {PORTADA.bloqueo}
         </p>
       )}

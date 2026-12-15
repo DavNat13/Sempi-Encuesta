@@ -14,9 +14,9 @@ export interface StepperProps {
   children: ReactNode;
 }
 
-const CLASE_ATRAS = `${BOTON_BASE} border-2 border-marino bg-papel text-marino`;
-const CLASE_SIGUIENTE = `${BOTON_BASE} border-2 border-marino bg-fucsia text-[1.1875rem] text-marino`;
-const CLASE_SALTAR = `${BOTON_BASE} px-3 text-azul underline underline-offset-4`;
+const CLASE_ATRAS = `${BOTON_BASE} btn-sempi`;
+const CLASE_SIGUIENTE = `${BOTON_BASE} btn-sempi btn-sempi--fucsia`;
+const CLASE_SALTAR = `${BOTON_BASE} btn-sempi btn-sempi--suave text-azul underline underline-offset-4`;
 
 export function Stepper({
   paso,
@@ -41,18 +41,18 @@ export function Stepper({
           aria-valuemax={total}
           aria-valuenow={paso}
           aria-valuetext={texto}
-          className="h-3 overflow-hidden rounded-full border-2 border-marino bg-papel"
+          className="sello-perfo sello-progreso"
         >
           <div
-            className="h-full rounded-full bg-fucsia motion-safe:transition-[width] motion-safe:duration-300"
+            className="motion-safe:transition-[width] motion-safe:duration-300"
             style={{ width: `${porcentaje}%` }}
           />
         </div>
       </div>
 
-      <div className="grid gap-6">{children}</div>
+      <div className="hoja paso-hoja grid gap-6">{children}</div>
 
-      <nav aria-label="Navegación del formulario" className="flex flex-wrap items-center justify-between gap-3">
+      <nav aria-label="Navegación del formulario" className="nav-sempi flex flex-wrap items-center justify-between gap-3">
         <button type="button" className={CLASE_ATRAS} onClick={onAtras} disabled={paso <= 1}>
           Atrás
         </button>

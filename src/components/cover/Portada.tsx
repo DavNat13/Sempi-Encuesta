@@ -11,6 +11,9 @@ import { Texto } from "./Texto";
 import { PORTADA } from "./textos";
 import { WidgetTurnstile, type ReinicioTurnstile } from "./WidgetTurnstile";
 
+// Etiqueta de cinta de la portada (copia aprobada en el prototipo, no está en textos.ts).
+const CINTA_TIEMPO = "~10–15 min · puedes hablar o escribir";
+
 const AVISO_SIN_CLAVE =
   "La verificación anti bots no está configurada. Avisa a la administración.";
 
@@ -44,18 +47,23 @@ export function Portada() {
   }
 
   return (
-    <main id="main" className="mx-auto grid max-w-2xl gap-10 px-5 py-10">
-      <header className="grid gap-3">
-        <p className="m-0 font-script text-4xl text-marino">{PORTADA.marca}</p>
-        <h1 className="m-0 text-3xl font-bold leading-tight text-marino">{PORTADA.titulo}</h1>
-        {PORTADA.intro.map((parrafo) => (
-          <p key={parrafo.slice(0, 20)} className="m-0 text-lg leading-relaxed text-marino">
-            {parrafo}
-          </p>
-        ))}
+    <main id="main" className="relative mx-auto grid max-w-2xl gap-8 px-5 py-8">
+      <header className="grid gap-5">
+        {/* eslint-disable-next-line @next/next/no-img-element -- GIF animado del logotipo; no pasa por el optimizador */}
+        <img src="/logo-sempi.gif" alt="Sempi, estudio creativo" className="h-14 w-auto justify-self-start" />
+        <div className="portada-intro">
+          <span className="cinta">{CINTA_TIEMPO}</span>
+          <p aria-hidden="true" className="portada-titulo-script">{PORTADA.marca}</p>
+          <h1 className="portada-titulo">{PORTADA.titulo}</h1>
+          {PORTADA.intro.map((parrafo) => (
+            <p key={parrafo.slice(0, 20)}>{parrafo}</p>
+          ))}
+          {/* eslint-disable-next-line @next/next/no-img-element -- sticker decorativo SVG, aria-hidden */}
+          <img src="/stickers/destellos.svg" alt="" aria-hidden="true" className="sticker sticker-portada" />
+        </div>
       </header>
 
-      <section aria-labelledby="sobre-respuestas" className="grid gap-4 rounded-lg border-2 border-marino bg-papel p-5 shadow-[6px_6px_0_var(--marino)]">
+      <section aria-labelledby="sobre-respuestas" className="hoja hoja--espiral hoja-consentimiento">
         <h2 id="sobre-respuestas" className="m-0 text-xl font-bold text-marino">{PORTADA.sobreRespuestas.titulo}</h2>
         <ul className="m-0 grid list-disc gap-2 pl-5 text-base text-marino">
           {PORTADA.sobreRespuestas.items.map((item) => <li key={item}>{item}</li>)}
@@ -70,7 +78,7 @@ export function Portada() {
         </ul>
       </section>
 
-      <div className="grid gap-4">
+      <div className="hoja hoja-consentimiento">
         <CasillasConsentimiento
           aceptoParticipar={aceptoParticipar}
           mayorDeEdad={mayorDeEdad}
