@@ -1,5 +1,6 @@
 // Textos de la portada y del consentimiento (docs/legal/texto-de-consentimiento.md, versión consent-v0.1).
-// Los marcadores [CORREO DE CONTACTO] y [CÓDIGO] no se muestran: el correo aún no está definido.
+// Copia literal del borrador: los marcadores [CORREO DE CONTACTO] y [CÓDIGO] se muestran tal cual hasta
+// que Katalina defina el correo. Lo verifica textos.test.ts leyendo el documento real.
 export const TEXTOS_BROADLEY = ["Sempi", "Gracias"] as const;
 
 export type Parte = string | { texto: string; href: string };
@@ -23,11 +24,18 @@ export const PORTADA = {
   cuidadoDatos: {
     titulo: "Cómo cuidamos tus datos (resumen)",
     items: [
-      "Guardo tus respuestas y audios hasta la aprobación de mi título más 6 meses; después los borro.",
-      "Mis proveedores técnicos (Vercel y Supabase) almacenan los datos por mí y sus servidores pueden estar fuera de Chile.",
-      "Puedes pedirme ver o borrar tu envío en cualquier momento, con el código que verás al terminar.",
-      "Por favor, no menciones datos de otras personas (nombres completos, teléfonos, etc.) ni de menores en tus respuestas o audios.",
-    ],
+      ["Guardo tus respuestas y audios hasta la aprobación de mi título más 6 meses; después los borro."],
+      ["Mis proveedores técnicos (Vercel y Supabase) almacenan los datos por mí y sus servidores pueden estar fuera de Chile."],
+      ["Puedes pedirme ver o borrar tu envío en cualquier momento: [CORREO DE CONTACTO], indicando el código que verás al terminar."],
+      [
+        "Detalles completos en la ",
+        { texto: "Política de privacidad", href: "/privacidad" },
+        " y los ",
+        { texto: "Términos y condiciones", href: "/terminos" },
+        ".",
+      ],
+      ["Por favor, no menciones datos de otras personas (nombres completos, teléfonos, etc.) ni de menores en tus respuestas o audios."],
+    ] as Parte[][],
   },
   casillas: [
     {
@@ -42,6 +50,7 @@ export const PORTADA = {
     },
     { id: "mayor-de-18", partes: ["Soy mayor de 18 años."] as Parte[] },
   ],
+  retiro: "Puedes retirar tu consentimiento cuando quieras escribiendo a [CORREO DE CONTACTO] con tu código de envío.",
   bloqueo: "Para elegir tu sección, marca las dos casillas de arriba: aceptar participar y confirmar que eres mayor de 18 años.",
   eleccionTitulo: "Elige tu sección",
   secciones: [

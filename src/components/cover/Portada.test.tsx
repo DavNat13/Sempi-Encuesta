@@ -69,9 +69,17 @@ describe("Portada", () => {
     expect(BOTON_CASARSE().className).toContain("text-papel");
   });
 
+  it("muestra la nota de retiro con el correo de contacto visible", () => {
+    render(<Portada />);
+    expect(screen.getByText(/Puedes retirar tu consentimiento cuando quieras escribiendo a \[CORREO DE CONTACTO\]/)).toBeInTheDocument();
+  });
+
   it("enlaza la política de privacidad y los términos", () => {
     render(<Portada />);
-    expect(screen.getByRole("link", { name: "Política de privacidad" })).toHaveAttribute("href", "/privacidad");
-    expect(screen.getByRole("link", { name: "Términos y condiciones" })).toHaveAttribute("href", "/terminos");
+    const privacidad = screen.getAllByRole("link", { name: "Política de privacidad" });
+    const terminos = screen.getAllByRole("link", { name: "Términos y condiciones" });
+    expect(privacidad.length).toBeGreaterThan(0);
+    for (const enlace of privacidad) expect(enlace).toHaveAttribute("href", "/privacidad");
+    for (const enlace of terminos) expect(enlace).toHaveAttribute("href", "/terminos");
   });
 });

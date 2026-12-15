@@ -6,6 +6,7 @@ import type { Section } from "@/lib/questions";
 import { guardarConsentimiento } from "@/lib/sesion-publica";
 import { BotonesSeccion } from "./BotonesSeccion";
 import { CasillasConsentimiento } from "./CasillasConsentimiento";
+import { Texto } from "./Texto";
 import { PORTADA } from "./textos";
 
 // Portada de la encuesta: presentación, resumen de privacidad, consentimiento y elección de sección.
@@ -40,15 +41,22 @@ export function Portada() {
         </ul>
         <h2 className="m-0 text-xl font-bold text-marino">{PORTADA.cuidadoDatos.titulo}</h2>
         <ul className="m-0 grid list-disc gap-2 pl-5 text-base text-marino">
-          {PORTADA.cuidadoDatos.items.map((item) => <li key={item}>{item}</li>)}
+          {PORTADA.cuidadoDatos.items.map((item, indice) => (
+            <li key={indice}>
+              <Texto partes={item} />
+            </li>
+          ))}
         </ul>
       </section>
 
-      <CasillasConsentimiento
-        aceptoParticipar={aceptoParticipar}
-        mayorDeEdad={mayorDeEdad}
-        onCambio={(campo, valor) => (campo === "aceptoParticipar" ? setAcepto(valor) : setMayor(valor))}
-      />
+      <div className="grid gap-4">
+        <CasillasConsentimiento
+          aceptoParticipar={aceptoParticipar}
+          mayorDeEdad={mayorDeEdad}
+          onCambio={(campo, valor) => (campo === "aceptoParticipar" ? setAcepto(valor) : setMayor(valor))}
+        />
+        <p className="m-0 text-base italic text-marino">{PORTADA.retiro}</p>
+      </div>
 
       <BotonesSeccion habilitados={habilitados} onElegir={elegir} />
     </main>

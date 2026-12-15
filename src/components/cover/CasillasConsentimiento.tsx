@@ -1,8 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { FOCO } from "@/components/form/estilos";
-import { PORTADA, type Parte } from "./textos";
+import { Texto } from "./Texto";
+import { PORTADA } from "./textos";
 
 export interface CasillasConsentimientoProps {
   aceptoParticipar: boolean;
@@ -12,22 +12,6 @@ export interface CasillasConsentimientoProps {
 
 const CLASE_CASILLA =
   `flex min-h-11 cursor-pointer items-start gap-3 rounded-md border-2 border-marino bg-papel px-4 py-3 text-base leading-snug text-marino ${FOCO}`;
-
-function Texto({ partes }: { partes: Parte[] }) {
-  return (
-    <span>
-      {partes.map((parte, indice) =>
-        typeof parte === "string" ? (
-          <span key={indice}>{parte}</span>
-        ) : (
-          <Link key={indice} href={parte.href} className="font-bold text-azul underline underline-offset-4">
-            {parte.texto}
-          </Link>
-        ),
-      )}
-    </span>
-  );
-}
 
 // Dos casillas sin premarcar; ambas son obligatorias para elegir sección.
 export function CasillasConsentimiento({ aceptoParticipar, mayorDeEdad, onCambio }: CasillasConsentimientoProps) {
