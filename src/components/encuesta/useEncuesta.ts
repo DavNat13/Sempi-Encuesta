@@ -6,13 +6,14 @@ import { clearDraft, loadDraft } from "@/lib/draft";
 import { crearAutoguardado, type Autoguardado } from "@/lib/draft-autoguardado";
 import { aplicarRespuesta } from "@/lib/draft-p23";
 import type { Question, Section } from "@/lib/questions";
+import { construirEnvio, type EnvioEncuesta } from "./construirEnvio";
 
 export type FaseEncuesta = "cargando" | "borrador" | "activa";
 
 export interface OpcionesEncuesta {
   section: Section;
-  // Envío final. Devuelve el código de envío. Se conecta a la API en la tarea de envío.
-  onEnviar: (envio: { answers: Record<string, string> }) => Promise<{ code: string }>;
+  // Envío final (answers sin P19 y pieces). Devuelve el código de envío. Se conecta a la API en la tarea de envío.
+  onEnviar: (envio: EnvioEncuesta) => Promise<{ code: string }>;
   onEnviado: (codigo: string) => void;
 }
 
@@ -67,7 +68,7 @@ export function useEncuesta({ section, onEnviar, onEnviado }: OpcionesEncuesta) 
     setEnviando(true);
     setFallo(false);
     try {
-      const { code } = await onEnviar({ answers });
+      const { code } = await onEnviar(construirEnvio(section, answers));
       autoRef.current?.cancelar();
       clearDraft(section);
       onEnviado(code);
