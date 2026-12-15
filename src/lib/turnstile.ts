@@ -15,15 +15,18 @@ function obtenerSecreto(): string {
   return secreto;
 }
 
-// Devuelve true solo si Cloudflare responde success === true.
-// Ante un fallo de red o una respuesta mal formada se cierra (false).
+// Devuelve true solo si Cloudflare responde HTTP OK con success === true.
+// Ante un fallo de red, un estado HTTP distinto de OK o un cuerpo mal formado
+// se cierra (false).
+// Orden: primero se comprueba el token vacío (sin tocar la red ni el secreto);
+// después se lee TURNSTILE_SECRET_KEY, que lanza si falta.
 export async function verifyTurnstile(
   token: string,
   ip: string,
   recuperar: Recuperador = fetch,
 ): Promise<boolean> {
-  const secreto = obtenerSecreto();
   if (!token) return false;
+  const secreto = obtenerSecreto();
 
   const datos = new FormData();
   datos.append("secret", secreto);
@@ -35,6 +38,7 @@ export async function verifyTurnstile(
       method: "POST",
       body: datos,
     });
+    if (!respuesta.ok) return false;
     const cuerpo = (await respuesta.json()) as { success?: unknown };
     return cuerpo.success === true;
   } catch {

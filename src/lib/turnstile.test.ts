@@ -73,6 +73,26 @@ describe("verifyTurnstile", () => {
     expect(fetchSimulado).not.toHaveBeenCalled();
   });
 
+  it("devuelve false si la respuesta HTTP no es OK, aunque el cuerpo diga success:true", async () => {
+    const fetchSimulado = vi.fn(
+      async () =>
+        new Response(JSON.stringify({ success: true }), {
+          status: 500,
+          headers: { "Content-Type": "application/json" },
+        }),
+    );
+
+    expect(await verifyTurnstile(TOKEN, IP, fetchSimulado)).toBe(false);
+  });
+
+  it("no lee el secreto si el token está vacío (rechaza sin lanzar)", async () => {
+    delete process.env.TURNSTILE_SECRET_KEY;
+    const fetchSimulado = vi.fn(async () => respuesta({ success: true }));
+
+    await expect(verifyTurnstile("", IP, fetchSimulado)).resolves.toBe(false);
+    expect(fetchSimulado).not.toHaveBeenCalled();
+  });
+
   it("devuelve false si falla la red (cierra en lugar de dejar pasar)", async () => {
     const fetchSimulado = vi.fn(async () => {
       throw new Error("red caída");
