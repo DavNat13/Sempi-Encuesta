@@ -18,7 +18,7 @@ Encuesta para el proyecto de título SEMPI de Katalina Sandoval Garrido (Diseño
 5. Seguridad excelente: anti inyección SQL, spam, bots, DDoS (`docs/08-seguridad.md`).
 6. Diseño 100 % personalizado, no de IA ni predeterminado; usar las skills de diseño.
 8. **Cero emojis** en interfaz, código, documentación, commits, PR y respuestas.
-7. Trabajar con **Sonnet 5.5**; **Opus 5.5 solo** si Sonnet no resuelve un problema.
+7. Trabajar con **Haiku 5.5** (decisión de Katalina, para ahorrar tokens); escalar a **Sonnet 5.5** solo si la calidad no alcanza, avisando.
 
 ## Resumen operativo
 - Idioma: español de Chile en la interfaz, textos y documentación.
