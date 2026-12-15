@@ -1,0 +1,77 @@
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { tieneConsentimiento } from "@/lib/sesion-publica";
+import { Portada } from "./Portada";
+
+const empujar = vi.fn();
+vi.mock("next/navigation", () => ({ useRouter: () => ({ push: empujar }) }));
+
+afterEach(cleanup);
+beforeEach(() => {
+  empujar.mockClear();
+  sessionStorage.clear();
+});
+
+const BOTON_CASADOS = () => screen.getByRole("button", { name: "¡Ya nos casamos!" });
+const BOTON_CASARSE = () => screen.getByRole("button", { name: "¡Nos vamos a casar!" });
+const CASILLA_ACEPTO = () => screen.getByRole("checkbox", { name: /Acepto participar/ });
+const CASILLA_EDAD = () => screen.getByRole("checkbox", { name: "Soy mayor de 18 años." });
+
+describe("Portada", () => {
+  it("muestra el título y el texto de presentación", () => {
+    render(<Portada />);
+    expect(screen.getByRole("heading", { level: 1, name: "¡Hola! Gracias por estar aquí." })).toBeInTheDocument();
+    expect(screen.getByText(/Santo Tomás/)).toBeInTheDocument();
+  });
+
+  it("empieza con las dos casillas sin marcar", () => {
+    render(<Portada />);
+    expect(CASILLA_ACEPTO()).not.toBeChecked();
+    expect(CASILLA_EDAD()).not.toBeChecked();
+  });
+
+  it("los dos botones de sección están deshabilitados sin ambas casillas, con una explicación", () => {
+    render(<Portada />);
+    expect(BOTON_CASADOS()).toBeDisabled();
+    expect(BOTON_CASARSE()).toBeDisabled();
+    expect(screen.getByText(/marca las dos casillas de arriba/)).toBeInTheDocument();
+  });
+
+  it("marcar solo una casilla no habilita los botones", () => {
+    render(<Portada />);
+    fireEvent.click(CASILLA_ACEPTO());
+    expect(BOTON_CASARSE()).toBeDisabled();
+  });
+
+  it("con ambas casillas, los botones se habilitan y la explicación desaparece", () => {
+    render(<Portada />);
+    fireEvent.click(CASILLA_ACEPTO());
+    fireEvent.click(CASILLA_EDAD());
+    expect(BOTON_CASADOS()).toBeEnabled();
+    expect(BOTON_CASARSE()).toBeEnabled();
+    expect(screen.queryByText(/marca las dos casillas de arriba/)).not.toBeInTheDocument();
+  });
+
+  it("elegir una sección guarda el consentimiento y lleva a su encuesta", () => {
+    render(<Portada />);
+    fireEvent.click(CASILLA_ACEPTO());
+    fireEvent.click(CASILLA_EDAD());
+    fireEvent.click(BOTON_CASARSE());
+    expect(tieneConsentimiento()).toBe(true);
+    expect(empujar).toHaveBeenCalledWith("/encuesta/por_casarse");
+  });
+
+  it("los botones tienen los colores de marca: fucsia con texto marino y azul con texto blanco", () => {
+    render(<Portada />);
+    expect(BOTON_CASADOS().className).toContain("bg-fucsia");
+    expect(BOTON_CASADOS().className).toContain("text-marino");
+    expect(BOTON_CASARSE().className).toContain("bg-azul");
+    expect(BOTON_CASARSE().className).toContain("text-papel");
+  });
+
+  it("enlaza la política de privacidad y los términos", () => {
+    render(<Portada />);
+    expect(screen.getByRole("link", { name: "Política de privacidad" })).toHaveAttribute("href", "/privacidad");
+    expect(screen.getByRole("link", { name: "Términos y condiciones" })).toHaveAttribute("href", "/terminos");
+  });
+});
