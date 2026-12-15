@@ -13,7 +13,7 @@
 ## Restricciones globales
 - Mensajes de commit, push, PR y merge **en español**; respuestas y textos de interfaz en español de Chile.
 - **Máximo 150 líneas por archivo de código** (también estilos, pruebas y SQL). Solo `docs/` y README pueden pasarse.
-- Trabajar con Sonnet 5.5; Opus 5.5 solo si Sonnet no resuelve un problema, avisando a Katalina.
+- Trabajar con Haiku 5.5 (decisión de Katalina); escalar a Sonnet 5.5 solo si Haiku no resuelve un problema, avisando a Katalina.
 - Sin secretos en el repositorio; `service role` solo en módulos con `import 'server-only'`; nunca `NEXT_PUBLIC_*` para secretos.
 - Sin SQL armado con texto: solo cliente de Supabase o RPC con parámetros tipados.
 - Todo se valida con Zod en el servidor. Todas las preguntas son opcionales.
