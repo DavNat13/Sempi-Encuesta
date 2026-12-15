@@ -70,3 +70,19 @@ export function IconoBorrar() {
     </svg>
   );
 }
+
+export function IconoRetroceder() {
+  return (
+    <svg {...base} width={18} height={18}>
+      <path d="M11 6 5 12l6 6M19 6l-6 6 6 6" />
+    </svg>
+  );
+}
+
+export function IconoAdelantar() {
+  return (
+    <svg {...base} width={18} height={18}>
+      <path d="M13 6l6 6-6 6M5 6l6 6-6 6" />
+    </svg>
+  );
+}
