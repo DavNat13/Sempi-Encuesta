@@ -27,7 +27,7 @@ export function CabeceraSeccion() {
         </svg>
       </Link>
       {/* eslint-disable-next-line @next/next/no-img-element -- GIF animado del logotipo; no pasa por el optimizador */}
-      <img src="/logo-sempi.gif" alt="Sempi, estudio creativo" className="h-12 w-auto md:h-14" />
+      <img src="/logo-sempi.gif" alt="Sempi, estudio creativo" className="h-[88px] w-auto md:h-[104px]" />
     </header>
   );
 }
