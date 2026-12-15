@@ -1,3 +1,4 @@
+import { createHmac } from "node:crypto";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import {
   SESSION_TTL_MS,
@@ -21,6 +22,17 @@ afterEach(() => {
   else process.env.SESSION_SECRET = secretoOriginal;
 });
 
+// Firma un payload arbitrario con el secreto de prueba (token "válido" a la vista del HMAC).
+function firmarCrudo(datos: Record<string, unknown>): string {
+  const payload = Buffer.from(JSON.stringify(datos), "utf8").toString(
+    "base64url",
+  );
+  const firma = createHmac("sha256", SECRET_PRUEBA)
+    .update(payload)
+    .digest("base64url");
+  return `${payload}.${firma}`;
+}
+
 describe("token de sesión firmado", () => {
   it("el TTL es de 4 horas", () => {
     expect(SESSION_TTL_MS).toBe(4 * 60 * 60 * 1000);
@@ -40,11 +52,11 @@ describe("token de sesión firmado", () => {
     expect(verifySessionToken(`${payloadOtro}.${firma}`, EMITIDO)).toBeNull();
   });
 
-  it("un token con la firma alterada devuelve null", () => {
-    const token = signSessionToken(ID, EMITIDO);
-    const ultimo = token.slice(-1);
-    const cambiado = ultimo === "A" ? "B" : "A";
-    const alterado = token.slice(0, -1) + cambiado;
+  it("una firma alterada en un byte central devuelve null", () => {
+    const [payload, firma] = signSessionToken(ID, EMITIDO).split(".");
+    const bytes = Buffer.from(firma, "base64url");
+    bytes[Math.floor(bytes.length / 2)] ^= 0x01;
+    const alterado = `${payload}.${bytes.toString("base64url")}`;
     expect(verifySessionToken(alterado, EMITIDO)).toBeNull();
   });
 
@@ -80,5 +92,42 @@ describe("token de sesión firmado", () => {
     delete process.env.SESSION_SECRET;
     expect(() => signSessionToken(ID, EMITIDO)).toThrow(/SESSION_SECRET/);
     expect(() => verifySessionToken(token, EMITIDO)).toThrow(/SESSION_SECRET/);
+  });
+
+  it("firmar rechaza un id que no es UUID v4", () => {
+    expect(() => signSessionToken("no-es-uuid", EMITIDO)).toThrow(/UUID/);
+    expect(() =>
+      signSessionToken("9b2f6c1e-3a4d-1e5f-8a6b-7c8d9e0f1a2b", EMITIDO),
+    ).toThrow(/UUID/);
+  });
+
+  it("verificar devuelve null si el id firmado no es UUID v4", () => {
+    const token = firmarCrudo({
+      id: "no-es-uuid",
+      iat: EMITIDO,
+      proposito: "envio",
+    });
+    expect(verifySessionToken(token, EMITIDO)).toBeNull();
+  });
+
+  it("un token con otro propósito se rechaza", () => {
+    const token = firmarCrudo({ id: ID, iat: EMITIDO, proposito: "otro" });
+    expect(verifySessionToken(token, EMITIDO)).toBeNull();
+  });
+
+  it("un token sin propósito se rechaza", () => {
+    const token = firmarCrudo({ id: ID, iat: EMITIDO });
+    expect(verifySessionToken(token, EMITIDO)).toBeNull();
+  });
+
+  it("un token de más de 512 caracteres se rechaza antes de firmar", () => {
+    const token = firmarCrudo({
+      id: ID,
+      iat: EMITIDO,
+      proposito: "envio",
+      relleno: "x".repeat(600),
+    });
+    expect(token.length).toBeGreaterThan(512);
+    expect(verifySessionToken(token, EMITIDO)).toBeNull();
   });
 });

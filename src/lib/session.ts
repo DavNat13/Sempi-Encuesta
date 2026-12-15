@@ -2,7 +2,12 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 
 export const SESSION_TTL_MS = 4 * 60 * 60 * 1000;
 
-type SesionPayload = { id: string; iat: number };
+const PROPOSITO = "envio";
+const LONGITUD_MAXIMA_TOKEN = 512;
+const UUID_V4 =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+
+type SesionPayload = { id: string; iat: number; proposito: string };
 
 export type SesionVerificada = { id: string; issuedAt: number };
 
@@ -21,8 +26,11 @@ function firmar(payload: string, secreto: string): Buffer {
 }
 
 export function signSessionToken(id: string, issuedAt: number): string {
+  if (!UUID_V4.test(id)) {
+    throw new Error("El id de la sesión de envío debe ser un UUID v4.");
+  }
   const secreto = obtenerSecreto();
-  const datos: SesionPayload = { id, iat: issuedAt };
+  const datos: SesionPayload = { id, iat: issuedAt, proposito: PROPOSITO };
   const payload = Buffer.from(JSON.stringify(datos), "utf8").toString(
     "base64url",
   );
@@ -35,10 +43,11 @@ function leerPayload(payload: string): SesionPayload | null {
     const texto = Buffer.from(payload, "base64url").toString("utf8");
     const datos: unknown = JSON.parse(texto);
     if (typeof datos !== "object" || datos === null) return null;
-    const { id, iat } = datos as Record<string, unknown>;
-    if (typeof id !== "string" || typeof iat !== "number") return null;
-    if (!Number.isFinite(iat)) return null;
-    return { id, iat };
+    const { id, iat, proposito } = datos as Record<string, unknown>;
+    if (typeof id !== "string" || !UUID_V4.test(id)) return null;
+    if (typeof iat !== "number" || !Number.isFinite(iat)) return null;
+    if (proposito !== PROPOSITO) return null;
+    return { id, iat, proposito };
   } catch {
     return null;
   }
@@ -56,6 +65,7 @@ export function verifySessionToken(
   now: number = Date.now(),
 ): SesionVerificada | null {
   const secreto = obtenerSecreto();
+  if (token.length > LONGITUD_MAXIMA_TOKEN) return null;
   const partes = token.split(".");
   if (partes.length !== 2) return null;
   const [payload, firma] = partes;
