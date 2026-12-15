@@ -38,18 +38,19 @@ async function recuperarTrasFallo(
     guardado = null;
   }
   if (guardado !== null) return guardado;
-  try {
-    await conAlmacen(() => devolverAPending(almacen, id, audios));
-  } catch {
-    registrarCompensacionFallida(id, audios.length);
+  const sinDevolver = await devolverAPending(almacen, id, audios);
+  if (sinDevolver.length > 0) {
+    registrarCompensacionFallida(id, sinDevolver.map((a) => a.questionKey));
     throw new ErrorEnvio(503, MSG_REINTENTO(id));
   }
   throw causa;
 }
 
-// Registro sin IP, sin respuestas y sin nombres de archivo: solo id de envío y cuenta.
-function registrarCompensacionFallida(id: string, rutas: number): void {
+// Registro sin IP, sin respuestas y sin nombres de archivo: solo el id del envío y las
+// claves de pregunta (question_key) cuyos audios quedaron en final/ sin fila.
+// Es la base de la reconciliación de la Tarea 13.
+function registrarCompensacionFallida(id: string, claves: string[]): void {
   console.error(
-    `Envío ${id}: no se pudieron devolver ${rutas} audio(s) a pending/. Revisar a mano.`,
+    `Envío ${id}: audios en final/ sin fila tras un fallo de la RPC. Reconciliar (question_key): ${claves.join(", ")}.`,
   );
 }

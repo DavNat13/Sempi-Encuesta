@@ -32,29 +32,44 @@ export function presentes(pendientes: ArchivoPendiente[], rutas: string[]): stri
   return rutas.filter((ruta) => conjunto.has(ruta));
 }
 
-// Comprueba que cada audio exista en pending/ con el tamaño y el MIME declarados,
-// y recuenta los pendientes del envío en el servidor (tope de 40).
+export type Verificacion = { pendientes: ArchivoPendiente[]; aMover: AudioEntrada[] };
+
+// Tamaño y MIME del archivo real coinciden con los declarados.
+function cumple(real: ArchivoPendiente | undefined, audio: AudioEntrada): boolean {
+  return (
+    real !== undefined &&
+    real.sizeBytes === audio.sizeBytes &&
+    normalizeMime(real.mime) === audio.mime
+  );
+}
+
+// Cada audio debe estar en pending/ (hay que moverlo) o ya en final/ (reintento tras un
+// movimiento parcial). Si no está en ninguno con tamaño y MIME correctos, pide volver a grabar esa pregunta.
+// También recuenta los pendientes del envío en el servidor (tope de 40).
 export async function verificarAudios(
   almacen: AlmacenEnvios,
   id: string,
   audios: AudioEntrada[],
-): Promise<ArchivoPendiente[]> {
+): Promise<Verificacion> {
   const pendientes = await almacen.listarPendientes(id);
   if (pendientes.length > LIMITES.audiosMax) {
     throw new ErrorEnvio(400, "Hay demasiados audios para este envío.");
   }
-  const porRuta = new Map(pendientes.map((p) => [p.path, p]));
+  const finales = await almacen.listarFinales(id);
+  const enPending = new Map(pendientes.map((p) => [p.path, p]));
+  const enFinal = new Map(finales.map((f) => [f.path, f]));
+  const aMover: AudioEntrada[] = [];
   for (const audio of audios) {
-    const real = porRuta.get(audio.path);
-    const ok =
-      real !== undefined &&
-      real.sizeBytes === audio.sizeBytes &&
-      normalizeMime(real.mime) === audio.mime;
-    if (!ok) {
-      throw new ErrorEnvio(400, "Un audio no se subió completo. Vuelve a grabarlo.");
+    if (cumple(enPending.get(audio.path), audio)) {
+      aMover.push(audio);
+    } else if (!cumple(enFinal.get(rutaFinal(audio.path, id)), audio)) {
+      throw new ErrorEnvio(
+        400,
+        `Un audio no se subió completo: vuelve a grabar la pregunta ${audio.questionKey}.`,
+      );
     }
   }
-  return pendientes;
+  return { pendientes, aMover };
 }
 
 // Filas de audio con su ruta final (la misma que usa moverAudios).
@@ -97,13 +112,19 @@ export async function moverOCompensar(
   }
 }
 
-// Deshace el movimiento: final/ -> pending/ (la ruta pendiente original).
+// Deshace el movimiento: final/ -> pending/. Se detiene en el primer fallo y devuelve los
+// audios que no pudo devolver (se asume que siguen en final/, sin fila que los apunte).
 export async function devolverAPending(
   almacen: AlmacenEnvios,
   id: string,
   audios: AudioEntrada[],
-): Promise<void> {
-  for (const audio of audios) {
-    await almacen.moverAudio(rutaFinal(audio.path, id), audio.path);
+): Promise<AudioEntrada[]> {
+  for (let i = 0; i < audios.length; i++) {
+    try {
+      await almacen.moverAudio(rutaFinal(audios[i].path, id), audios[i].path);
+    } catch {
+      return audios.slice(i);
+    }
   }
+  return [];
 }

@@ -12,6 +12,7 @@ import {
   presentes,
   validarRutas,
   verificarAudios,
+  type Verificacion,
 } from "./submit-audios";
 import { guardarOCompensar } from "./submit-guardar";
 import { ErrorEnvio, conAlmacen } from "./submit-error";
@@ -58,9 +59,9 @@ export async function submitSurvey(
     return { code: existente };
   }
 
-  let pendientes: ArchivoPendiente[];
+  let verificacion: Verificacion;
   try {
-    pendientes = await conAlmacen(() => verificarAudios(almacen, id, reglas.audios));
+    verificacion = await conAlmacen(() => verificarAudios(almacen, id, reglas.audios));
   } catch (e) {
     // Idempotencia (I-2): otro envío con el mismo id pudo guardarse mientras se verificaba.
     const guardado = await conAlmacen(() => almacen.buscarCodigo(id));
@@ -68,7 +69,8 @@ export async function submitSurvey(
     throw e;
   }
 
-  await conAlmacen(() => moverOCompensar(almacen, id, reglas.audios));
+  const { pendientes, aMover } = verificacion;
+  await conAlmacen(() => moverOCompensar(almacen, id, aMover));
   const fila: FilaEnvio = {
     id,
     code: generarCodigoEnvio(),

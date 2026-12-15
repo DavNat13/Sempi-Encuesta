@@ -35,6 +35,14 @@ export function crearAlmacenEnviosFalso(
       }
       return salida;
     },
+    async listarFinales(id) {
+      if (fallos.listar) throw new Error("fallo simulado");
+      const salida: ArchivoPendiente[] = [];
+      for (const [path, meta] of finales) {
+        if (path.startsWith(`final/${id}/`)) salida.push({ path, ...meta });
+      }
+      return salida;
+    },
     async borrarArchivos(rutas) {
       for (const ruta of rutas) {
         pendientes.delete(ruta);

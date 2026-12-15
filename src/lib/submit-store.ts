@@ -30,6 +30,8 @@ export interface AlmacenEnvios {
   buscarCodigo(id: string): Promise<string | null>;
   // Audios que hay en pending/{id}/ con su tamaño y MIME reales.
   listarPendientes(id: string): Promise<ArchivoPendiente[]>;
+  // Audios que ya están en final/{id}/ con su tamaño y MIME (reintentos).
+  listarFinales(id: string): Promise<ArchivoPendiente[]>;
   // Borra archivos pendientes (p. ej. de condicionales descartadas).
   borrarArchivos(rutas: string[]): Promise<void>;
   // Mueve un audio de origen a destino. Idempotente: si ya está en destino, no hace nada.
