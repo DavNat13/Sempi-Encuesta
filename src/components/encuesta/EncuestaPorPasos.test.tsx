@@ -74,6 +74,6 @@ describe("EncuestaPorPasos", () => {
     siguiente();
     siguiente();
     fireEvent.click(screen.getByRole("button", { name: "Enviar" }));
-    expect(await screen.findByRole("alert")).toHaveTextContent("No pudimos enviar tus respuestas");
+    expect(await screen.findByRole("alert")).toHaveTextContent("No pudimos enviar tu encuesta todavía");
   });
 });

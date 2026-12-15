@@ -21,6 +21,14 @@ describe("Gracias", () => {
     expect(await screen.findByText("ABCD2345")).toBeInTheDocument();
   });
 
+  it("muestra la oración con el código en una sola frase", async () => {
+    sessionStorage.setItem("sempi-codigo-envio", "ABCD2345");
+    render(<Gracias />);
+    expect(await screen.findByText(/Tu código de envío es/)).toHaveTextContent(
+      "Tu código de envío es ABCD2345. Guárdalo: con él puedo encontrar y borrar tus respuestas si me lo pides.",
+    );
+  });
+
   it("sin código avisa que no está disponible, sin inventar uno", async () => {
     render(<Gracias />);
     expect(await screen.findByText(/No encontramos tu código de envío/)).toBeInTheDocument();

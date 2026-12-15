@@ -32,7 +32,7 @@ export function EncuestaPorPasos(opciones: OpcionesEncuesta) {
       </Stepper>
       {e.fallo ? (
         <p role="alert" className="m-0 rounded-md bg-rosa px-4 py-3 text-base font-bold text-marino">
-          No pudimos enviar tus respuestas. Revisa tu conexión e intenta de nuevo.
+          No pudimos enviar tu encuesta todavía.
         </p>
       ) : null}
     </div>
