@@ -12,11 +12,10 @@
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.7",
-    "@fontsource/poppins": "^5.3.1",
     "@playwright/test": "^1.66.0",
     "@tailwindcss/postcss": "^4.3.5",
     "@testing-library/dom": "^10.4.2",
-    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.3",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
@@ -31,8 +30,12 @@
     "vitest": "^3.2.7"
   },
   "dependencies": {
+    "@fontsource/poppins": "^5.3.1",
     "next": "^15.5.29",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
+  },
+  "engines": {
+    "node": ">=22"
   }
 }

@@ -5,13 +5,16 @@ import { extname, join, resolve } from "node:path";
 
 export const MAX = 150;
 const EXT = new Set([".ts", ".tsx", ".js", ".mjs", ".css", ".sql", ".py"]);
-const SKIP = new Set(["node_modules", ".next", ".git", ".worktrees", ".superpowers", "public", "docs", "assets-privados", "design"]);
+// Se omiten en cualquier nivel.
+const SKIP = new Set(["node_modules", ".next", ".git", ".worktrees"]);
+// Se omiten solo en la raíz del repositorio.
+const SKIP_RAIZ = new Set([".superpowers", "public", "docs", "assets-privados", "design"]);
 
-export function* archivos(dir) {
+export function* archivos(dir, raiz = dir) {
   for (const nombre of readdirSync(dir)) {
-    if (SKIP.has(nombre)) continue;
+    if (SKIP.has(nombre) || (dir === raiz && SKIP_RAIZ.has(nombre))) continue;
     const ruta = join(dir, nombre);
-    if (statSync(ruta).isDirectory()) yield* archivos(ruta);
+    if (statSync(ruta).isDirectory()) yield* archivos(ruta, raiz);
     else if (EXT.has(extname(nombre))) yield ruta;
   }
 }
