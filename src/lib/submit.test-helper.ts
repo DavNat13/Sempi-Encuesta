@@ -3,6 +3,7 @@ import { afterEach, beforeEach } from "vitest";
 import { getQuestions } from "./questions";
 import { signSessionToken } from "./session";
 import { ErrorEnvio, type EntradaEnvio } from "./submit";
+import type { FilaEnvio } from "./submit-store";
 import { crearAlmacenEnviosFalso, type AlmacenEnviosFalso } from "./submit-store.test-helper";
 
 export const ID = "3f2b1c4e-8a9d-4b6e-9c1f-2a7d5e8b0c34";
@@ -66,4 +67,24 @@ export async function error(promesa: Promise<unknown>): Promise<ErrorEnvio> {
     throw e;
   }
   throw new Error("Se esperaba un ErrorEnvio");
+}
+
+export const CODIGO_PREVIO = "AB23CD45";
+export const RUTA_FINAL_BASE = `final/${ID}/${BASE}-${UUID_A}.webm`;
+export const RESPUESTAS_CONDICIONALES = { p23: "si", [CONDICIONAL]: "texto", [BASE]: "hola" };
+
+// Fila de un envío ya guardado con ese id (otro intento que ganó la carrera).
+export function filaPrevia(): FilaEnvio {
+  return {
+    id: ID,
+    code: CODIGO_PREVIO,
+    section: "por_casarse",
+    consentVersion: "v1",
+    consentAt: new Date(EMITIDO),
+    answers: { [BASE]: "hola" },
+    pieces: [],
+    satisfaction: 4,
+    hasStationery: null,
+    audios: [],
+  };
 }

@@ -43,13 +43,16 @@ export function crearAlmacenEnviosFalso(
     },
     async moverAudio(origen, destino) {
       if (fallos.mover) throw new Error("fallo simulado");
-      const meta = pendientes.get(origen);
+      // Admite ida (pending/ -> final/) y vuelta (final/ -> pending/) para la compensación.
+      const desde = pendientes.has(origen) ? pendientes : finales;
+      const hacia = destino.startsWith("final/") ? finales : pendientes;
+      const meta = desde.get(origen);
       if (!meta) {
-        if (finales.has(destino)) return;
+        if (hacia.has(destino)) return;
         throw new Error("Archivo de origen inexistente");
       }
-      pendientes.delete(origen);
-      finales.set(destino, meta);
+      desde.delete(origen);
+      hacia.set(destino, meta);
     },
     async guardarEnvio(fila) {
       if (fallos.guardar) throw new Error("fallo simulado");

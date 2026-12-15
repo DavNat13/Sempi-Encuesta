@@ -3,17 +3,33 @@ import { normalizeMime } from "./audio-path";
 import { LIMITES } from "./schema";
 import { rutaFinal, type AudioEntrada } from "./submit-rules";
 import { ErrorEnvio } from "./submit-error";
-import type { AlmacenEnvios, AudioFila } from "./submit-store";
+import type { AlmacenEnvios, ArchivoPendiente, AudioFila } from "./submit-store";
 
-// Solo se aceptan rutas dentro de pending/{id}/ y sin repetir.
+const UUID = "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}";
+// Nombre exacto de un audio pendiente: pNN-{uuid}.{ext}, con extensión de audio-path.
+const NOMBRE_AUDIO = new RegExp(`^p\\d{2}-${UUID}\\.(webm|m4a|ogg)$`, "i");
+
+// Ruta exacta pending/{id}/{nombre}. Rechaza "..", barras extra y otros envíos.
+export function esRutaPendiente(id: string, ruta: string): boolean {
+  const prefijo = `pending/${id}/`;
+  return ruta.startsWith(prefijo) && NOMBRE_AUDIO.test(ruta.slice(prefijo.length));
+}
+
+// Solo se aceptan rutas con el patrón exacto y sin repetir.
 export function validarRutas(id: string, audios: AudioEntrada[]): void {
   const vistas = new Set<string>();
   for (const audio of audios) {
-    if (!audio.path.startsWith(`pending/${id}/`) || vistas.has(audio.path)) {
+    if (!esRutaPendiente(id, audio.path) || vistas.has(audio.path)) {
       throw new ErrorEnvio(400, "Ruta de audio no válida");
     }
     vistas.add(audio.path);
   }
+}
+
+// Rutas de la lista que de verdad están en pending/ según listarPendientes.
+export function presentes(pendientes: ArchivoPendiente[], rutas: string[]): string[] {
+  const conjunto = new Set(pendientes.map((p) => p.path));
+  return rutas.filter((ruta) => conjunto.has(ruta));
 }
 
 // Comprueba que cada audio exista en pending/ con el tamaño y el MIME declarados,
@@ -22,7 +38,7 @@ export async function verificarAudios(
   almacen: AlmacenEnvios,
   id: string,
   audios: AudioEntrada[],
-): Promise<void> {
+): Promise<ArchivoPendiente[]> {
   const pendientes = await almacen.listarPendientes(id);
   if (pendientes.length > LIMITES.audiosMax) {
     throw new ErrorEnvio(400, "Hay demasiados audios para este envío.");
@@ -38,6 +54,7 @@ export async function verificarAudios(
       throw new ErrorEnvio(400, "Un audio no se subió completo. Vuelve a grabarlo.");
     }
   }
+  return pendientes;
 }
 
 // Filas de audio con su ruta final (la misma que usa moverAudios).
@@ -51,7 +68,7 @@ export function filasAudio(id: string, audios: AudioEntrada[]): AudioFila[] {
   }));
 }
 
-// Mueve cada audio a su ruta final. Idempotente: se puede repetir tras un fallo parcial.
+// Mueve cada audio a su ruta final. Idempotente: sirve para reintentos.
 export async function moverAudios(
   almacen: AlmacenEnvios,
   id: string,
@@ -59,5 +76,34 @@ export async function moverAudios(
 ): Promise<void> {
   for (const audio of audios) {
     await almacen.moverAudio(audio.path, rutaFinal(audio.path, id));
+  }
+}
+
+// Como moverAudios, pero si un movimiento falla devuelve a pending/ los ya movidos y relanza.
+export async function moverOCompensar(
+  almacen: AlmacenEnvios,
+  id: string,
+  audios: AudioEntrada[],
+): Promise<void> {
+  const movidos: AudioEntrada[] = [];
+  try {
+    for (const audio of audios) {
+      await almacen.moverAudio(audio.path, rutaFinal(audio.path, id));
+      movidos.push(audio);
+    }
+  } catch (e) {
+    await devolverAPending(almacen, id, movidos);
+    throw e;
+  }
+}
+
+// Deshace el movimiento: final/ -> pending/ (la ruta pendiente original).
+export async function devolverAPending(
+  almacen: AlmacenEnvios,
+  id: string,
+  audios: AudioEntrada[],
+): Promise<void> {
+  for (const audio of audios) {
+    await almacen.moverAudio(rutaFinal(audio.path, id), audio.path);
   }
 }
