@@ -4,6 +4,9 @@
 
 export type OpcionesCsp = { nonce: string; supabaseOrigen: string | null };
 
+// Cloudflare Turnstile: solo el script y el iframe del captcha del acceso de administración.
+const TURNSTILE_ORIGEN = "https://challenges.cloudflare.com";
+
 export function generarNonce(): string {
   return btoa(crypto.randomUUID());
 }
@@ -28,7 +31,8 @@ export function construirCsp({ nonce, supabaseOrigen }: OpcionesCsp): string {
     // 'unsafe-inline' en estilos: React y Next escriben atributos style en el HTML
     // del servidor (hidratacion). Solo afecta a estilos, no a scripts.
     "style-src 'self' 'unsafe-inline'",
-    `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'`,
+    `script-src 'self' 'nonce-${nonce}' 'strict-dynamic' ${TURNSTILE_ORIGEN}`,
+    `frame-src ${TURNSTILE_ORIGEN}`,
     ["connect-src 'self'", ...supabase].join(" "),
     ["media-src 'self' blob:", ...supabase].join(" "),
     "frame-ancestors 'none'",
