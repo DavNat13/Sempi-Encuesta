@@ -71,10 +71,10 @@ describe.each(CASOS)("página legal $nombre", ({ Pagina, md, version }) => {
 describe("contenido interno no se publica", () => {
   afterEach(() => cleanup());
 
-  it("/cookies no muestra la sección para quien implemente ni Turnstile", () => {
+  it("/cookies no muestra la sección para quien implemente, pero sí Cloudflare Turnstile", () => {
     render(<PaginaCookies />);
     expect(document.body.innerHTML).not.toContain("Notas para quien implemente");
-    expect(document.body.innerHTML).not.toContain("Turnstile");
+    expect(document.body.innerHTML).toContain("Cloudflare Turnstile");
   });
 
   it("/privacidad no muestra la nota para completar los campos", () => {

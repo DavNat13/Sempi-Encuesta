@@ -29,6 +29,7 @@ Solo la responsable. No existe una página pública de resultados. Los resultado
 Usamos proveedores técnicos que almacenan datos por cuenta de la responsable:
 - **Vercel**: alojamiento de la página.
 - **Supabase**: base de datos y almacenamiento privado de audios.
+- **Cloudflare (Turnstile)**: verificación anti bots solo en el acceso de administración. Procesa un token de verificación. La aplicación no envía tu IP a Cloudflare, pero el widget lo carga tu navegador, que como en cualquier sitio web puede revelar la IP a Cloudflare.
 
 Sus servidores pueden estar **fuera de Chile** (transferencia internacional de datos). Región utilizada: `[región]`. Los datos están protegidos por controles de acceso, cifrado en tránsito y almacenamiento privado (ver Seguridad).
 
