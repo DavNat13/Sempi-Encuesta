@@ -19,7 +19,14 @@ export async function manejarBorrado(request: Request, almacen: AlmacenAdmin): P
   const entrada = datos ? Object.fromEntries(datos) : {};
   const valido = esquemaBorrado.safeParse(entrada);
   if (!valido.success) return error(400, "Confirma el borrado para continuar.");
-  const borrado = await borrarEnvio(almacen, valido.data.id);
+  let borrado: boolean;
+  try {
+    borrado = await borrarEnvio(almacen, valido.data.id);
+  } catch {
+    // El detalle del fallo se queda en el adaptador: no se devuelve al cliente ni se registra contenido.
+    console.error("Admin: el borrado del envío falló.");
+    return error(500, "No se pudo completar el borrado. Inténtalo de nuevo.");
+  }
   if (!borrado) return error(404, "El envío no existe o ya fue borrado.");
   console.info("Admin: envío borrado.");
   return new Response(null, {

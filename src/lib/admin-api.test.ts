@@ -92,6 +92,27 @@ describe("borrado", () => {
   });
 });
 
+describe("borrado con fallo del almacenamiento", () => {
+  it("responde 500 con mensaje genérico y no borra la fila", async () => {
+    const almacen = crearAlmacenAdminFalso([envio]);
+    const roto = {
+      ...almacen,
+      borrarArchivos: async () => {
+        throw new Error("Detalle interno con la ruta final/secreta");
+      },
+    };
+    const r = await manejarBorrado(
+      peticion("https://x.test/api/admin/delete", formulario({ id: ID, confirmar: "si" }), conSesion()),
+      roto,
+    );
+    expect(r.status).toBe(500);
+    const cuerpo = await r.text();
+    expect(cuerpo).toContain("No se pudo completar el borrado");
+    expect(cuerpo).not.toContain("Detalle interno");
+    expect(almacen.registro).toEqual([]);
+  });
+});
+
 describe("exportación y audio", () => {
   it("el CSV llega sin enlaces, con BOM y sin caché ni indexación", async () => {
     const almacen = crearAlmacenAdminFalso([envio]);
