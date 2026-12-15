@@ -17,6 +17,7 @@ Encuesta para el proyecto de título SEMPI de Katalina Sandoval Garrido (Diseño
 4. Cumplir las políticas de privacidad y de uso (`docs/legal/`, proveedores).
 5. Seguridad excelente: anti inyección SQL, spam, bots, DDoS (`docs/08-seguridad.md`).
 6. Diseño 100 % personalizado, no de IA ni predeterminado; usar las skills de diseño.
+8. **Cero emojis** en interfaz, código, documentación, commits, PR y respuestas.
 7. Trabajar con **Sonnet 5.5**; **Opus 5.5 solo** si Sonnet no resuelve un problema.
 
 ## Resumen operativo

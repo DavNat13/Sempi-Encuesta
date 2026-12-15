@@ -14,7 +14,7 @@ Con esta encuesta quiero conocer cómo viven las parejas la organización de su 
 ## Sobre tus respuestas
 - Esta encuesta tiene **fines exclusivamente educativos**.
 - Tus respuestas son **confidenciales**: solo yo las leeré y no se publicarán con tu nombre.
-- Puedes responder **escribiendo o grabando tu voz** con el ícono 🎙️. Los audios son solo para mi análisis y no se mostrarán ni compartirán.
+- Puedes responder **escribiendo o grabando tu voz** con el ícono del micrófono. Los audios son solo para mi análisis y no se mostrarán ni compartirán.
 - Puedes **saltarte cualquier pregunta** que no quieras responder.
 
 ## Cómo cuidamos tus datos (resumen)
