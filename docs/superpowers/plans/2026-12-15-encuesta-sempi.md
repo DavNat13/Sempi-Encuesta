@@ -42,14 +42,12 @@
 - [ ] Verificar contrastes de la tabla de `docs/07-diseno.md` con una herramienta y corregir la tabla si algún par falla.
 - [ ] Commit: `feat: tokens de diseño y chequeo de caracteres de Broadley Script`.
 
-### Task 2: Sistema de diseño como componentes Next.js (sin HTML estático)
-**Decisión de Katalina (2026-12-15): no se hacen prototipos en HTML; el diseño se construye directo en Next.js.** Esta tarea se ejecuta **después de la Task 3** (necesita el proyecto). Los prototipos HTML descartados quedan en la etiqueta git `prototipos-html-descartados` solo como referencia de decisiones (cinta, sello perforado, hoja con espiral, micrófono con anillo de matasellos, portada en marino, barras por color).
-**Archivos:** crear `src/components/ui/{Hoja,Cinta,SelloProgreso,Boton,Campo,Escala,Casillas,Cifra,Sticker}.tsx`, `src/styles/{base,componentes}.css` (cada archivo ≤150 líneas), `src/app/diseno/page.tsx` (galería interna, `noindex`, se elimina antes de G9), `public/stickers/*.svg` (desde `design/stickers/`), pruebas de render.
-**Produce:** componentes sin lógica de negocio con props tipadas, usados por T15 a T22.
-- [ ] Con `design-taste-frontend`, `impeccable`, `frontend-design`, `ui-ux-pro-max` y `dataviz`, construir cada componente y la galería con todos sus estados (incluida la grabadora visual en todos sus estados, sin lógica).
-- [ ] Pruebas de render con Vitest + Testing Library: roles y etiquetas accesibles, `aria-live` en la grabadora, escala navegable con teclado, objetivos ≥ 44 px (clase), sin texto Broadley con caracteres ausentes (`assertBroadleySafe`).
-- [ ] Revisión por `ui-designer` y `accessibility-tester`; verificar en 320, 375 y 1280 px con el navegador integrado; **cero emojis**.
-- [ ] Katalina aprueba **G3** viendo la galería en vivo (`/diseno`). Commit: `feat: sistema de diseño como componentes de Next.js`.
+### Task 2: Portar los diseños aprobados a componentes Next.js
+**Decisión de Katalina (2026-12-15): sin prototipos HTML; los diseños ya hechos están aprobados (G3) y se implementan directo en el código real.** No hay galería ni ronda de diseño aparte: cada componente se porta cuando la tarea que lo usa lo necesita (T15 a T22), tomando como referencia la etiqueta git `prototipos-html-descartados` (cinta, sello perforado, hoja con espiral, micrófono con anillo de matasellos, portada en marino, barras por color, supresión complementaria en estadísticas) y los tokens de `src/styles/tokens.css`.
+**Archivos:** crear `src/components/ui/{Hoja,Cinta,SelloProgreso,Boton,Campo,Escala,Casillas,Cifra,Sticker}.tsx` y `src/styles/{base,componentes}.css` (≤150 líneas cada uno); stickers desde `design/stickers/` a `public/stickers/`.
+- [ ] Portar solo los componentes que T16 y T17 usan primero (Hoja, Cinta, SelloProgreso, Boton, Campo, Escala, Casillas, Sticker); el resto con T20 a T22.
+- [ ] Pruebas de render con Vitest + Testing Library: roles y etiquetas, escala con teclado, `assertBroadleySafe` en textos Broadley.
+- [ ] Cumplir las correcciones de accesibilidad ya acordadas (enlace de salto, foco, `role=alert`, textos alternativos de gráficos, objetivos ≥ 44 px, cero emojis). Commit: `feat: componentes de interfaz portados de los diseños aprobados`.
 
 ## Fase 4 · Base técnica y datos (puerta G4)
 
