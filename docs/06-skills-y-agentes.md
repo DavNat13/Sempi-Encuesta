@@ -61,8 +61,8 @@ Herramientas disponibles localmente en este entorno. Se invocan por su nombre; c
 | `general-purpose` | cualquiera | "Builder check": un lector fresco revisa que el documento baste para construir |
 
 ## Modelos (regla G)
-- Todo el trabajo y todos los agentes se ejecutan con **Sonnet 5.5** (`model: sonnet`).
-- **Opus 5.5 solo** como escalamiento cuando Sonnet no resuelva un problema tras intentarlo con `superpowers:systematic-debugging`; se informa a Katalina y se vuelve a Sonnet al resolverlo.
+- Todo el trabajo y todos los agentes se ejecutan con **Haiku 5.5** (`model: haiku`), por decisión de Katalina para ahorrar tokens.
+- **Sonnet 5.5** como escalamiento cuando Haiku no resuelva un problema tras intentarlo con `superpowers:systematic-debugging`; se informa a Katalina y se vuelve a Haiku al resolverlo.
 
 ## Diseño obligatorio (regla F)
 Ninguna pantalla se da por buena sin pasar por `design-taste-frontend`, `impeccable`, `frontend-design` y `ui-ux-pro-max`, y por la revisión de `ui-designer`. Se rechaza cualquier resultado con aspecto predeterminado.

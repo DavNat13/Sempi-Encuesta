@@ -30,17 +30,18 @@ Colores de marca (del PDF) más el azul marino del logo (muestreado del PDF).
 | Papel | `#FFFFFF` + textura | Superficie de lectura |
 
 ### Combinaciones de texto aprobadas (contraste WCAG AA)
-Cálculos aproximados de la revisión de diseño; **se re-verifican con herramienta antes de G3**, con el marino exacto.
+Verificado con `scripts/contraste.py` (luminancia relativa WCAG) el 2026-12-15, con el marino exacto. Mínimos: 4,5 texto normal, 3,0 texto grande.
 
 | Texto | Fondo | Uso permitido |
 |-------|-------|---------------|
 | Azul `#022BC1` | Blanco, lima, rosa | Texto principal y enlaces |
-| Marino `#222752` | Blanco, lima, rosa, fucsia, periwinkle | Texto normal; **texto de botones fucsia y periwinkle** |
+| Marino `#222752` | Blanco, lima, rosa, periwinkle | Texto normal (14,19 / 12,23 / 9,02 / 5,47) |
+| Marino `#222752` | Fucsia | **Solo texto grande** (4,10): botones fucsia con texto en negrita ≥ 18,66 px |
 | Oliva `#637600` | Blanco | Texto normal |
-| Oliva `#637600` | Lima, rosa | Solo texto grande (≥ 24 px, o ≥ 18,66 px en negrita) |
+| Oliva `#637600` | Lima, rosa | Solo texto grande (4,39 / 3,24; ≥ 24 px, o ≥ 18,66 px en negrita) |
 | Fucsia `#FA4078` | Blanco | Solo elementos gráficos o texto grande |
 | Blanco | Azul `#022BC1`, marino | Texto sobre fondos oscuros |
-| **Prohibido** | Blanco sobre fucsia, blanco sobre periwinkle | No pasa AA |
+| **Prohibido** | Blanco sobre fucsia (3,46), blanco sobre periwinkle (2,59) | No pasan AA en texto normal; periwinkle tampoco en texto grande |
 
 Los textos largos y de ayuda siempre van sobre **tarjeta sólida**, nunca directamente sobre la textura.
 

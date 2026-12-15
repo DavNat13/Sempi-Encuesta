@@ -9,7 +9,8 @@ C. **Máximo 150 líneas por archivo de código.** Si se pasa, se divide en mód
 D. **Cumplir las políticas de privacidad y de uso**: de la propia encuesta (`docs/legal/`) y de los proveedores (Vercel, Supabase, GitHub).
 E. **Seguridad excelente**: anti inyección SQL, anti spam, anti bots y mitigación de DDoS (ver [08-seguridad](08-seguridad.md)); es requisito de lanzamiento, no un extra.
 F. **Diseño 100 % personalizado, no de IA, nada predeterminado**, con buen juego de colores, usando obligatoriamente las skills de diseño (ver [06](06-skills-y-agentes.md) y [07](07-diseno.md)).
-G. **Modelos**: se trabaja con **Sonnet 5.5**. **Opus 5.5 solo** si Sonnet no logra resolver un problema, y se avisa a Katalina cuando se escale.
+H. **Cero emojis**: ni en la interfaz, ni en el código, ni en la documentación, ni en commits, PR o respuestas de Claude. Los íconos son dibujos propios (SVG o trazo).
+G. **Modelos**: se trabaja con **Haiku 5.5** (decisión de Katalina el 2026-12-15, para ahorrar tokens). Si la calidad de una tarea no alcanza, se escala a **Sonnet 5.5** y se avisa a Katalina.
 
 ## Personas y datos
 1. **Primero las personas.** Quien responde comparte experiencias y su voz; se lo trata con cuidado y transparencia.

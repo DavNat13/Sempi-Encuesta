@@ -1,0 +1,19 @@
+/* Tokens de diseño SEMPI (docs/07-diseno.md, sección Paleta). */
+:root {
+  /* Texto principal y logo */
+  --marino: #222752;
+  /* Acento fuerte, botón de sección 2, enlaces */
+  --azul: #022bc1;
+  /* Acentos suaves, bordes activos */
+  --periwinkle: #879aff;
+  /* Fondos cálidos */
+  --rosa: #ffbcd0;
+  /* Acciones principales, énfasis gráfico */
+  --fucsia: #fa4078;
+  /* Fondos de apoyo, resaltados */
+  --lima: #e7f6a2;
+  /* Títulos de apoyo, texto grande */
+  --oliva: #637600;
+  /* Superficie de lectura (se combina con textura) */
+  --papel: #ffffff;
+}
