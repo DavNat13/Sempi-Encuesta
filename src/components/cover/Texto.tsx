@@ -9,7 +9,11 @@ export function Texto({ partes }: { partes: Parte[] }) {
         typeof parte === "string" ? (
           <span key={indice}>{parte}</span>
         ) : (
-          <Link key={indice} href={parte.href} className="font-bold text-azul underline underline-offset-4">
+          <Link
+            key={indice}
+            href={parte.href}
+            className="inline-flex min-h-11 items-center py-2 font-bold text-azul underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--azul)]"
+          >
             {parte.texto}
           </Link>
         ),
