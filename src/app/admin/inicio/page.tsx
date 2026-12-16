@@ -3,6 +3,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { requireAdmin } from "@/lib/admin-guard";
+import { urlPublica } from "@/lib/compartir-encuesta";
+import { CompartirEncuesta } from "@/components/admin/compartir-encuesta";
 
 export const dynamic = "force-dynamic";
 
@@ -66,6 +68,7 @@ export default async function PaginaInicioAdmin() {
           </Link>
         ))}
       </nav>
+      <CompartirEncuesta href={urlPublica(process.env.NEXT_PUBLIC_SITE_URL)} />
     </main>
   );
 }
