@@ -13,8 +13,8 @@ export const metadata: Metadata = {
 export default function PaginaLoginAdmin() {
   const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "";
   return (
-    <main className="mx-auto flex min-h-screen max-w-2xl flex-col justify-center px-4 py-16">
-      <div className="pie__hoja flex flex-col gap-8">
+    <main className="mx-auto flex min-h-screen w-full flex-col justify-center px-5 py-16">
+      <div className="pie__hoja pie__hoja--acceso flex flex-col gap-8">
         <span className="pie__cinta pie__cinta--izq" aria-hidden="true" />
         <span className="pie__cinta pie__cinta--der" aria-hidden="true" />
         <div className="pie__cabecera">

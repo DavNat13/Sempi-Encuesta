@@ -1,0 +1,15 @@
+/* Acceso al panel admin: la hoja ocupa el ancho de su contenedor (móvil) y nunca pasa de 28 rem (escritorio). */
+
+.pie__hoja--acceso {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 28rem;
+  /* Móvil: el widget de Turnstile mide 300 px; con los bordes de 2 px debe quedar espacio para él. */
+  padding-inline: 0.875rem;
+}
+
+@media (min-width: 768px) {
+  .pie__hoja--acceso {
+    padding-inline: 2.5rem;
+  }
+}
