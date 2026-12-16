@@ -1,6 +1,7 @@
 "use client";
 
 import { AudioRecorder } from "@/components/audio/AudioRecorder";
+import { AgeInput } from "@/components/form/AgeInput";
 import { AgeRange } from "@/components/form/AgeRange";
 import { CheckboxGroup } from "@/components/form/CheckboxGroup";
 import { QuestionField } from "@/components/form/QuestionField";
@@ -51,6 +52,7 @@ export function PreguntaCampo({ pregunta: q, valor, onCambio, onGrabacion }: Pre
         />
       );
     case "edad":
+      return <AgeInput pregunta={q} valor={valor} onCambio={onCambio} />;
     case "opcion":
       return <AgeRange legend={q.text} opciones={q.options} valor={valor} onCambio={onCambio} />;
     case "si_no":

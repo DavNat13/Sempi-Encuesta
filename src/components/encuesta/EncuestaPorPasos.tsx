@@ -3,6 +3,7 @@
 import { Stepper } from "@/components/form/Stepper";
 import { BorradorPrompt } from "./BorradorPrompt";
 import { PreguntaCampo } from "./PreguntaCampo";
+import { PreguntaHoja } from "./PreguntaHoja";
 import { useEncuesta, type OpcionesEncuesta } from "./useEncuesta";
 
 // Encuesta de una sección, de a un paso. Los pasos visibles dependen de P23.
@@ -27,13 +28,14 @@ export function EncuestaPorPasos(opciones: OpcionesEncuesta) {
         textoSiguiente={textoSiguiente}
       >
         {e.preguntas.map((q) => (
-          <PreguntaCampo
-            key={q.key}
-            pregunta={q}
-            valor={e.answers[q.key] ?? ""}
-            onCambio={(v) => e.responder(q.key, v)}
-            onGrabacion={(g) => e.grabarAudio(q.key, g)}
-          />
+          <PreguntaHoja key={q.key} numero={q.n}>
+            <PreguntaCampo
+              pregunta={q}
+              valor={e.answers[q.key] ?? ""}
+              onCambio={(v) => e.responder(q.key, v)}
+              onGrabacion={(g) => e.grabarAudio(q.key, g)}
+            />
+          </PreguntaHoja>
         ))}
       </Stepper>
       {e.fallo ? (

@@ -29,10 +29,14 @@ describe("PreguntaCampo: despacho por tipo", () => {
     expect(screen.queryByText("Grabadora de prueba")).not.toBeInTheDocument();
   });
 
-  it("edad: rangos como radios", () => {
+  it("edad: campo numérico para escribir la edad en años", () => {
     montar(pregunta("casados", "p02"));
-    expect(screen.getByRole("radio", { name: "18–24" })).toBeInTheDocument();
-    expect(screen.getByRole("radio", { name: "45 o más" })).toBeInTheDocument();
+    const campo = screen.getByLabelText(pregunta("casados", "p02").text);
+    expect(campo.tagName).toBe("INPUT");
+    expect(campo).toHaveAttribute("inputmode", "numeric");
+    expect(campo).toHaveAttribute("maxLength", "3");
+    expect(screen.getByText("Escribe la edad en años")).toBeInTheDocument();
+    expect(screen.queryByRole("radio")).not.toBeInTheDocument();
   });
 
   it("opción: las opciones de la pregunta como radios", () => {

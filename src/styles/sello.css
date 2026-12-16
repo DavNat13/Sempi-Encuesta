@@ -63,6 +63,27 @@
   box-shadow: inset 0 0 0 3px var(--fucsia), inset 0 0 0 5px var(--marino);
 }
 
+/* Sello con el número de la pregunta: cuño redondeado sobre la esquina de la hoja */
+.sello-numero {
+  position: absolute;
+  top: -0.9rem;
+  left: -0.6rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--marino);
+  background: var(--lima);
+  border: var(--borde);
+  border-radius: 50% 44% 52% 48% / 46% 54% 46% 54%;
+  box-shadow: 3px 3px 0 var(--marino);
+  transform: rotate(-6deg);
+  pointer-events: none;
+}
+
 /* Casillas (consentimiento y piezas): cuadrito con marca de verificación dibujada en CSS */
 .casilla-sempi {
   appearance: none;

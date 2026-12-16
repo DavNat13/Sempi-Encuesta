@@ -1,6 +1,5 @@
 import type { Question } from "./types";
 import {
-  EDAD_RANGOS,
   ESCALA_1_5,
   FORMA_INVITACIONES,
   LUGAR_AIRE_LIBRE,
@@ -15,7 +14,7 @@ const CONDICION = { key: "p23", equals: "si" };
 // Sección 2 · ¡Nos vamos a casar! (texto según docs/10).
 export const POR_CASARSE: Question[] = [
   pregunta(1, 1, "corto", "¿Cómo les gustaría que los llamemos? (nombre de pila o apodo, opcional)"),
-  pregunta(2, 1, "edad", "¿En qué rango de edad están? (18–24 · 25–34 · 35–44 · 45 o más)", EDAD_RANGOS),
+  pregunta(2, 1, "edad", "¿En qué rango de edad están? (18–24 · 25–34 · 35–44 · 45 o más)"),
   pregunta(3, 1, "corto", "¿Para cuándo tienen pensado el matrimonio?"),
   pregunta(4, 1, "abierta", "¿Qué tipo de celebración están planeando? (civil, religiosa, ambas, íntima, grande, etc.)"),
   pregunta(5, 1, "numero", "¿Cuántos invitados tienen pensados, aproximadamente?"),

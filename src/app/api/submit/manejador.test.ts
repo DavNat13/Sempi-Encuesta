@@ -27,7 +27,7 @@ function cuerpo(extra: Record<string, unknown> = {}) {
     submissionId: ID,
     consentVersion: "v1",
     sessionToken: signSessionToken(ID, EMITIDO),
-    answers: { [BASE]: "hola" },
+    answers: { [BASE]: "30" },
     pieces: [],
     satisfaction: null,
     audios: [

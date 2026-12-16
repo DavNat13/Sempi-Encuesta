@@ -53,7 +53,6 @@ export function Portada() {
         <img src="/logo-sempi.gif" alt="Sempi, estudio creativo" className="h-[170px] w-auto justify-self-center md:h-[200px]" />
         <div className="portada-intro">
           <span className="cinta">{CINTA_TIEMPO}</span>
-          <p aria-hidden="true" className="portada-titulo-script">{PORTADA.marca}</p>
           <h1 className="portada-titulo">{PORTADA.titulo}</h1>
           {PORTADA.intro.map((parrafo) => (
             <p key={parrafo.slice(0, 20)}>{parrafo}</p>

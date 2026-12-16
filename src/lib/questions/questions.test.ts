@@ -89,13 +89,13 @@ describe("piezas y rangos de edad", () => {
     expect(EDAD_RANGOS).toEqual(["18–24", "25–34", "35–44", "45 o más"]);
   });
 
-  it("las casillas de piezas usan PIEZAS y las de edad usan EDAD_RANGOS", () => {
+  it("las casillas de piezas usan PIEZAS y las de edad no tienen opciones (se escribe la edad)", () => {
     const todas = [...getQuestions("casados"), ...getQuestions("por_casarse")];
     for (const q of todas.filter((x) => x.type === "casillas")) {
       expect(q.options).toEqual(PIEZAS);
     }
     for (const q of todas.filter((x) => x.type === "edad")) {
-      expect(q.options).toEqual(EDAD_RANGOS);
+      expect(q.options).toBeUndefined();
     }
   });
 });

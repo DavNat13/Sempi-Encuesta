@@ -50,7 +50,7 @@ export function Stepper({
         </div>
       </div>
 
-      <div className="hoja paso-hoja grid gap-6">{children}</div>
+      <div className="grid gap-6">{children}</div>
 
       <nav aria-label="Navegación del formulario" className="nav-sempi flex flex-wrap items-center justify-between gap-3">
         <button type="button" className={CLASE_ATRAS} onClick={onAtras} disabled={paso <= 1}>

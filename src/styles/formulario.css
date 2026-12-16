@@ -1,13 +1,4 @@
-/* Formulario por pasos: barra de sello, hoja por paso, casillas, boletos de edad y fichas. */
-
-.paso-hoja {
-  gap: 1.5rem;
-}
-
-.paso-hoja > * + * {
-  border-top: 2px dashed var(--linea);
-  padding-top: 1.5rem;
-}
+/* Formulario por pasos: barra de sello, una hoja por pregunta, casillas, boletos y fichas. */
 
 /* Botones de navegación del paso: sombra plana, mínimo 44 px */
 .nav-sempi .btn-sempi {

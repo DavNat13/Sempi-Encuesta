@@ -15,6 +15,7 @@ import {
   type Verificacion,
 } from "./submit-audios";
 import { guardarOCompensar } from "./submit-guardar";
+import { convertirEdades } from "./submit-edad";
 import { ErrorEnvio, conAlmacen } from "./submit-error";
 import {
   TIEMPO_MINIMO_ENVIO_MS,
@@ -50,7 +51,7 @@ export async function submitSurvey(
     throw new ErrorEnvio(400, "Envío demasiado rápido. Revisa tus respuestas antes de enviar.");
   }
   const id = sesion.id;
-  const reglas = separarCondicionales(section, entrada.answers, entrada.audios);
+  const reglas = separarCondicionales(section, convertirEdades(section, entrada.answers), entrada.audios);
   validarRutas(id, entrada.audios);
 
   const existente = await conAlmacen(() => almacen.buscarCodigo(id));
