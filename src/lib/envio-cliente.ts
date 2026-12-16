@@ -49,6 +49,14 @@ async function postJson(fetchFn: Fetch, url: string, cuerpo: unknown): Promise<R
   return datos;
 }
 
+// Espera a todas las subidas en paralelo. Si alguna falla, rechaza con su error solo cuando
+// terminaron todas, para no dejar subidas en vuelo al reintentar.
+export async function esperarTodas(subidas: Promise<unknown>[]): Promise<void> {
+  const resultados = await Promise.allSettled(subidas);
+  const fallo = resultados.find((r): r is PromiseRejectedResult => r.status === "rejected");
+  if (fallo) throw fallo.reason;
+}
+
 // Pide una URL firmada, sube el blob con PUT y devuelve la ruta pendiente y los datos del envío.
 export async function subirAudio(
   fetchFn: Fetch,

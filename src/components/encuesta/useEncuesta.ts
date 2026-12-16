@@ -6,7 +6,7 @@ import { pasosVisibles, preguntasDelPaso } from "@/components/form/pasos";
 import { clearDraft, loadDraft } from "@/lib/draft";
 import { crearAutoguardado, type Autoguardado } from "@/lib/draft-autoguardado";
 import { aplicarRespuesta } from "@/lib/draft-p23";
-import { ErrorEnvioCliente, MENSAJE_REINTENTAR, type AudioSubido, type GrabacionSubible } from "@/lib/envio-cliente";
+import { ErrorEnvioCliente, MENSAJE_REINTENTAR, esperarTodas, type AudioSubido, type GrabacionSubible } from "@/lib/envio-cliente";
 import { visibleQuestions, type Question, type Section } from "@/lib/questions";
 import { construirEnvio, type EnvioEncuesta } from "./construirEnvio";
 
@@ -95,16 +95,14 @@ export function useEncuesta({ section, onEnviar, subirAudio, onEnviado }: Opcion
     persistir(estado.answers);
   }
 
-  // Sube los audios visibles que aún no tienen ruta. Los ya subidos se reutilizan tras un fallo.
+  // Sube en paralelo los audios visibles sin ruta. Los ya subidos se reutilizan tras un fallo.
   async function subirPendientes(visibles: Set<string>): Promise<AudioSubido[]> {
-    for (const [clave, grabacion] of Object.entries(grabacionesRef.current)) {
-      if (!visibles.has(clave) || subidosRef.current[clave]) continue;
-      subidosRef.current[clave] = await subirAudio(clave, grabacion);
+    const pendientes = Object.entries(grabacionesRef.current).filter(([clave]) => visibles.has(clave) && !subidosRef.current[clave]);
+    await esperarTodas(pendientes.map(async ([clave, g]) => {
+      subidosRef.current[clave] = await subirAudio(clave, g);
       persistir(answers);
-    }
-    return Object.entries(subidosRef.current)
-      .filter(([clave]) => visibles.has(clave))
-      .map(([, audio]) => audio);
+    }));
+    return Object.entries(subidosRef.current).filter(([clave]) => visibles.has(clave)).map(([, audio]) => audio);
   }
 
   async function enviar() {

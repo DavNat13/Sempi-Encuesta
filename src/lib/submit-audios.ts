@@ -51,11 +51,14 @@ export async function verificarAudios(
   id: string,
   audios: AudioEntrada[],
 ): Promise<Verificacion> {
-  const pendientes = await almacen.listarPendientes(id);
+  // Una sola listación por carpeta, en paralelo (no una por audio).
+  const [pendientes, finales] = await Promise.all([
+    almacen.listarPendientes(id),
+    almacen.listarFinales(id),
+  ]);
   if (pendientes.length > LIMITES.audiosMax) {
     throw new ErrorEnvio(400, "Hay demasiados audios para este envío.");
   }
-  const finales = await almacen.listarFinales(id);
   const enPending = new Map(pendientes.map((p) => [p.path, p]));
   const enFinal = new Map(finales.map((f) => [f.path, f]));
   const aMover: AudioEntrada[] = [];
@@ -83,33 +86,30 @@ export function filasAudio(id: string, audios: AudioEntrada[]): AudioFila[] {
   }));
 }
 
-// Mueve cada audio a su ruta final. Idempotente: sirve para reintentos.
+// Mueve cada audio a su ruta final, en paralelo. Idempotente: sirve para reintentos.
 export async function moverAudios(
   almacen: AlmacenEnvios,
   id: string,
   audios: AudioEntrada[],
 ): Promise<void> {
-  for (const audio of audios) {
-    await almacen.moverAudio(audio.path, rutaFinal(audio.path, id));
-  }
+  await Promise.all(audios.map((a) => almacen.moverAudio(a.path, rutaFinal(a.path, id))));
 }
 
-// Como moverAudios, pero si un movimiento falla devuelve a pending/ los ya movidos y relanza.
+// Como moverAudios, pero espera a todos los movimientos (sin dejar ninguno en vuelo).
+// Si alguno falla, devuelve a pending/ los que sí se movieron y relanza el primer error.
 export async function moverOCompensar(
   almacen: AlmacenEnvios,
   id: string,
   audios: AudioEntrada[],
 ): Promise<void> {
-  const movidos: AudioEntrada[] = [];
-  try {
-    for (const audio of audios) {
-      await almacen.moverAudio(audio.path, rutaFinal(audio.path, id));
-      movidos.push(audio);
-    }
-  } catch (e) {
-    await devolverAPending(almacen, id, movidos);
-    throw e;
-  }
+  const resultados = await Promise.allSettled(
+    audios.map((a) => almacen.moverAudio(a.path, rutaFinal(a.path, id))),
+  );
+  const fallo = resultados.find((r): r is PromiseRejectedResult => r.status === "rejected");
+  if (!fallo) return;
+  const movidos = audios.filter((_, i) => resultados[i].status === "fulfilled");
+  await devolverAPending(almacen, id, movidos);
+  throw fallo.reason;
 }
 
 // Deshace el movimiento: final/ -> pending/. Se detiene en el primer fallo y devuelve los
