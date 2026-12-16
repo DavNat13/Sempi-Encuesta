@@ -3,14 +3,14 @@ import { FOCO } from "@/components/form/estilos";
 import { urlPublica } from "@/lib/compartir-encuesta";
 import { BotonCompartirCabecera } from "./BotonCompartirCabecera";
 
-// Cabecera de cada sección: flecha visible para volver a la portada, botón para compartir y logotipo SEMPI.
+// Cabecera de cada sección en tres columnas: flecha a la izquierda, logotipo SEMPI centrado y compartir a la derecha.
 export function CabeceraSeccion() {
   return (
-    <header className="flex flex-wrap items-center justify-between gap-4">
+    <header className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2">
       <Link
         href="/"
         aria-label="Volver a la portada"
-        className={`relative top-3 md:top-4 inline-flex size-12 items-center justify-center rounded-md border-2 border-marino bg-papel text-marino ${FOCO}`}
+        className={`justify-self-start inline-flex size-12 items-center justify-center rounded-md border-2 border-marino bg-papel text-marino ${FOCO}`}
       >
         <svg
           viewBox="0 0 24 24"
@@ -28,10 +28,10 @@ export function CabeceraSeccion() {
           <path d="m12 19-7-7 7-7" />
         </svg>
       </Link>
-      <div className="flex items-center gap-4">
+      {/* eslint-disable-next-line @next/next/no-img-element -- GIF animado del logotipo; no pasa por el optimizador */}
+      <img src="/logo-sempi.gif" alt="Sempi, estudio creativo" className="h-[140px] w-auto justify-self-center md:h-[170px]" />
+      <div className="justify-self-end">
         <BotonCompartirCabecera href={urlPublica(process.env.NEXT_PUBLIC_SITE_URL)} />
-        {/* eslint-disable-next-line @next/next/no-img-element -- GIF animado del logotipo; no pasa por el optimizador */}
-        <img src="/logo-sempi.gif" alt="Sempi, estudio creativo" className="h-[140px] w-auto md:h-[170px]" />
       </div>
     </header>
   );

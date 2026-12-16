@@ -39,7 +39,7 @@ export function BotonCompartirCabecera({ href }: Props) {
     <div className="flex flex-col items-end gap-2">
       <button type="button" onClick={pulsar} className="boton-compartir">
         <IconoCompartir />
-        Compartir
+        <span className="max-sm:sr-only">Compartir</span>
       </button>
       {!nativo && (
         <div className="flex flex-wrap items-center justify-end gap-x-4 gap-y-1 text-sm font-bold text-marino">
