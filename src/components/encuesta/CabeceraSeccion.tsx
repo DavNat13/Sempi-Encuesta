@@ -8,7 +8,7 @@ export function CabeceraSeccion() {
       <Link
         href="/"
         aria-label="Volver a la portada"
-        className={`inline-flex size-12 items-center justify-center rounded-md border-2 border-marino bg-papel text-marino ${FOCO}`}
+        className={`relative top-3 md:top-4 inline-flex size-12 items-center justify-center rounded-md border-2 border-marino bg-papel text-marino ${FOCO}`}
       >
         <svg
           viewBox="0 0 24 24"
