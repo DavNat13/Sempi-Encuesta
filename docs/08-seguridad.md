@@ -71,3 +71,13 @@ Se construye en `src/config/csp.ts` y la aplica `src/middleware.ts` con un nonce
 
 ## Verificación
 Ver pruebas S-xx en [11-pruebas-y-despliegue](11-pruebas-y-despliegue.md). La fase 7 incluye revisión con `security-auditor` y pruebas de acceso no autorizado con `penetration-tester`, solo sobre este sistema.
+
+### Alcance de las pruebas automáticas (tests/seguridad/)
+- Las pruebas de inyección (S-09, S-15) usan **almacenes falsos** en memoria. Demuestran que la validación Zod rechaza o neutraliza las cargas y que ningún valor llega al almacén sin tipo. **No demuestran la parametrización del cliente real** de Supabase: eso requiere una prueba contra una base de desarrollo (`tests/db/`, que necesita credenciales y queda para la fase 8).
+- Las pruebas de acceso (S-05, S-06, S-14) usan un almacén admin que lanza si se llama: si el control de sesión falla, la prueba falla y no toca ninguna base.
+- La CSP se prueba con el middleware real (`src/middleware.ts`): comprueba que la cabecera lleva nonce y que `script-src` no admite `'unsafe-inline'` ni `'unsafe-eval'`.
+
+### Dependencias (estado del 15 de diciembre de 2026)
+- `next` (15.5.31) es **dependencia de producción**, no de desarrollo. Su alerta de `postcss` (alta) está dentro de `next` y no tiene corrección sin pasar a next 16 (cambio de versión mayor, pendiente de decisión de Katalina).
+- `vite` no está en `package.json`: llega por `vitest` y `@vitejs/plugin-react`, que son de desarrollo. Pasó de 5.4.21 a 7.3.8 con `npm audit fix` (salto de versión mayor en una herramienta de desarrollo; las pruebas y el build pasan).
+- `vitest` y `tinypool` (críticas) son de desarrollo y no llegan al bundle de producción; su corrección exige vitest 5.
