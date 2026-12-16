@@ -70,7 +70,7 @@ describe("textos iguales al documento docs/legal/texto-de-consentimiento.md", ()
   it("casillas y nota de retiro, con el correo de contacto visible", () => {
     const lineas = bloque("Casillas (sin premarcar; ambas obligatorias para continuar)").map(plano);
     expect(lineas).toEqual([...PORTADA.casillas.map((c) => aTexto(c.partes)), PORTADA.retiro]);
-    expect(PORTADA.retiro).toContain("kata.proyecto.t@gmail.com");
+    expect(PORTADA.retiro).toContain("katasandovalgarrido@gmail.com");
   });
 
   it("elige tu sección: título y descripción de cada opción", () => {

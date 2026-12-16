@@ -34,9 +34,12 @@ export default async function PaginaDetalleAdmin({ params }: Props) {
 
   return (
     <main className="mx-auto flex max-w-3xl flex-col gap-8 px-6 py-10">
-      <Link href="/admin" className="btn-sempi btn-sempi--suave self-start">
-        Volver al listado
-      </Link>
+      <nav aria-label="Navegación del panel" className="flex flex-wrap gap-3">
+        <Link href="/admin/inicio" className="btn-sempi btn-sempi--suave">Volver al panel</Link>
+        <Link href="/admin" className="btn-sempi btn-sempi--suave">
+          Volver al listado
+        </Link>
+      </nav>
       <h1 className="text-3xl font-bold text-marino">Envío {envio.code}</h1>
       <DetalleEnvio
         section={envio.section}

@@ -13,7 +13,7 @@ const CAMPO = "w-full rounded-md border-2 border-marino bg-white px-3 py-2 text-
 
 export function FiltrosEstadisticas({ filtros }: { filtros: ValoresFiltro }) {
   return (
-    <form method="get" action="/admin/estadisticas" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <form method="get" action="/admin/estadisticas" className="hoja filtros-hoja grid sm:grid-cols-2 lg:grid-cols-4">
       <div className="flex flex-col gap-1">
         <label htmlFor="filtro-seccion" className="text-sm font-bold text-marino">Sección</label>
         <select id="filtro-seccion" name="seccion" defaultValue={filtros.seccion ?? "todas"} className={CAMPO}>
@@ -41,7 +41,7 @@ export function FiltrosEstadisticas({ filtros }: { filtros: ValoresFiltro }) {
         </select>
       </div>
       <div className="sm:col-span-2 lg:col-span-4">
-        <button type="submit" className="rounded-md bg-azul px-5 py-3 text-base font-bold text-white">
+        <button type="submit" className="btn-sempi btn-sempi--azul">
           Aplicar filtros
         </button>
       </div>

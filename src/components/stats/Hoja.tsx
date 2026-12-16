@@ -13,11 +13,10 @@ export function slugTitulo(titulo: string): string {
 export function Hoja({ titulo, children }: { titulo: string; children: ReactNode }) {
   const id = `${slugTitulo(titulo)}-bloque`;
   return (
-    <section
-      aria-labelledby={id}
-      className="flex flex-col gap-5 rounded-md border-2 border-marino bg-white p-5 shadow-[6px_6px_0_var(--marino)] md:p-7"
-    >
-      <h2 id={id} className="text-xl font-bold text-marino">{titulo}</h2>
+    <section aria-labelledby={id} className="hoja flex flex-col gap-5">
+      <h2 id={id} className="self-start">
+        <span className="cinta cinta--titulo">{titulo}</span>
+      </h2>
       {children}
     </section>
   );

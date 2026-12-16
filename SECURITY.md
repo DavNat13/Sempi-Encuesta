@@ -3,7 +3,7 @@
 Gracias por ayudar a proteger la encuesta del proyecto SEMPI y a sus participantes.
 
 ## Cómo reportar
-Escribe a **kata.proyecto.t@gmail.com** con:
+Escribe a **katasandovalgarrido@gmail.com** con:
 
 - una descripción clara de la vulnerabilidad;
 - los pasos para reproducirla;

@@ -48,9 +48,9 @@ export function Portada() {
 
   return (
     <main id="main" className="relative mx-auto grid max-w-2xl gap-8 px-5 py-8">
-      <header className="grid gap-5">
+      <header className="grid gap-5 pt-4 md:pt-6">
         {/* eslint-disable-next-line @next/next/no-img-element -- GIF animado del logotipo; no pasa por el optimizador */}
-        <img src="/logo-sempi.gif" alt="Sempi, estudio creativo" className="h-40 w-auto justify-self-start md:h-[200px]" />
+        <img src="/logo-sempi.gif" alt="Sempi, estudio creativo" className="h-[170px] w-auto justify-self-center md:h-[200px]" />
         <div className="portada-intro">
           <span className="cinta">{CINTA_TIEMPO}</span>
           <p aria-hidden="true" className="portada-titulo-script">{PORTADA.marca}</p>

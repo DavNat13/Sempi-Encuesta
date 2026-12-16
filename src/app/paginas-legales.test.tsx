@@ -96,7 +96,7 @@ describe("enlaces internos entre documentos", () => {
 
   it("muestra el correo de contacto de la política de privacidad", () => {
     render(<PaginaPrivacidad />);
-    expect(document.body.textContent).toContain("kata.proyecto.t@gmail.com");
+    expect(document.body.textContent).toContain("katasandovalgarrido@gmail.com");
   });
 
   it("deja visibles los campos [ ] que aún no se completan", () => {

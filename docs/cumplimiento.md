@@ -4,7 +4,7 @@
 
 ## 1. Responsable y contacto
 - Responsable: Katalina Sandoval Garrido, estudiante de Diseño Gráfico, Santo Tomás.
-- Contacto para derechos y consultas: `kata.proyecto.t@gmail.com` (pendiente de confirmar que está activo y revisado).
+- Contacto para derechos y consultas: `katasandovalgarrido@gmail.com` (pendiente de confirmar que está activo y revisado).
 
 ## 2. Inventario de datos
 Fuente: [09 §2](09-privacidad-y-cumplimiento.md#2-inventario-de-datos).

@@ -22,8 +22,11 @@ export default async function PaginaEstadisticas({ searchParams }: Props) {
 
   return (
     <main className="mx-auto flex max-w-5xl flex-col gap-8 px-6 py-10">
-      <header className="flex flex-col gap-2">
-        <Link href="/admin" className="text-sm font-bold text-azul underline">Volver a envíos</Link>
+      <header className="flex flex-col gap-4">
+        <nav aria-label="Navegación del panel" className="flex flex-wrap gap-3">
+          <Link href="/admin/inicio" className="btn-sempi btn-sempi--suave">Volver al panel</Link>
+          <Link href="/admin" className="btn-sempi btn-sempi--suave">Volver a envíos</Link>
+        </nav>
         <h1 className="text-2xl font-bold text-marino">Estadísticas</h1>
         <p className="text-marino">
           Resultados agregados de la encuesta. Los grupos con menos de 3 envíos no se muestran.

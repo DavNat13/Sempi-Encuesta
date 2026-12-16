@@ -1,0 +1,75 @@
+/* Administración: panel de inicio, cifras y bloques de estadísticas con el lenguaje SEMPI. */
+
+/* Hoja enlazable del panel: se eleva 2 px al pasar el puntero y se hunde al pulsar */
+.panel-hoja {
+  position: relative;
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+  padding: 2rem 1.5rem 1.75rem;
+  color: var(--marino);
+  text-decoration: none;
+  background: var(--papel);
+  border: var(--borde);
+  border-radius: var(--r-hoja);
+  box-shadow: var(--sombra-hoja);
+  transition: transform 0.15s var(--rebote), box-shadow 0.15s;
+}
+
+.panel-hoja:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 9px 9px 0 var(--periwinkle);
+}
+
+.panel-hoja:active {
+  transform: translate(3px, 3px);
+  box-shadow: 2px 2px 0 var(--periwinkle);
+}
+
+.panel-hoja:focus-visible {
+  outline: 3px solid var(--azul);
+  outline-offset: 4px;
+}
+
+/* Sello postal con el icono de cada sección; la perforación lo recorta */
+.panel-hoja__sello {
+  display: grid;
+  place-items: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  rotate: -6deg;
+  color: var(--marino);
+}
+
+.panel-hoja:nth-child(2) .panel-hoja__sello {
+  rotate: 5deg;
+}
+
+/* Cinta con el título de cada bloque: más grande que la cinta de la portada */
+.cinta--titulo {
+  font-size: 1.125rem;
+  padding: 6px 22px;
+}
+
+/* Cifra tipo sello: la sombra plana se aplica al contenedor, porque la máscara recorta la sombra del propio sello */
+.sello-cifra {
+  filter: drop-shadow(4px 4px 0 var(--marino));
+}
+
+.sello-cifra__cuerpo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  height: 100%;
+  padding: 1rem;
+  background: var(--lima);
+}
+
+/* Filtros de estadísticas: la hoja ya trae el borde y la sombra */
+.filtros-hoja {
+  gap: 1rem;
+}
+
+.filtros-hoja [type="submit"] {
+  justify-self: start;
+}

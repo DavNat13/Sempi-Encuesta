@@ -18,7 +18,7 @@ Contra envíos automatizados y spam, la portada de la encuesta usa una verificac
 Las cuentas de los proveedores usan autenticación de dos factores (2FA). Las dependencias se revisan con npm audit antes de cada despliegue.
 
 ## Reportar una vulnerabilidad
-Si encuentras una posible vulnerabilidad, escribe a kata.proyecto.t@gmail.com con una descripción y los pasos para reproducirla. Te pedimos divulgación responsable: no accedas a datos de otras personas, no alteres el servicio y espera un plazo razonable para corregirla antes de divulgarla. Las instrucciones completas están en el archivo SECURITY.md del repositorio.
+Si encuentras una posible vulnerabilidad, escribe a katasandovalgarrido@gmail.com con una descripción y los pasos para reproducirla. Te pedimos divulgación responsable: no accedas a datos de otras personas, no alteres el servicio y espera un plazo razonable para corregirla antes de divulgarla. Las instrucciones completas están en el archivo SECURITY.md del repositorio.
 
 ## Incidentes
 Si ocurriera un incidente que afecte tus datos, te avisaremos por el medio disponible y con la información necesaria.

@@ -29,6 +29,7 @@ export default async function PaginaAdmin({ searchParams }: Props) {
 
   return (
     <main className="mx-auto flex max-w-5xl flex-col gap-6 px-6 py-10">
+      <Link href="/admin/inicio" className="btn-sempi btn-sempi--suave self-start">Volver al panel</Link>
       <header className="flex flex-wrap items-center justify-between gap-4">
         <h1 className="text-3xl font-bold text-marino">Envíos recibidos</h1>
         <a href={exportar} className="btn-sempi">

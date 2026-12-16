@@ -30,7 +30,7 @@ export function FormularioLoginAdmin({ siteKey }: Props) {
         body: JSON.stringify({ password, turnstileToken }),
       });
       if (respuesta.ok) {
-        window.location.assign("/admin");
+        window.location.assign("/admin/inicio");
         return;
       }
       const cuerpo = (await respuesta.json().catch(() => ({}))) as { error?: string };

@@ -87,7 +87,7 @@ describe("Portada", () => {
 
   it("muestra la nota de retiro con el correo de contacto visible", () => {
     render(<Portada />);
-    expect(screen.getByText(/Puedes retirar tu consentimiento cuando quieras escribiendo a kata\.proyecto\.t@gmail\.com/)).toBeInTheDocument();
+    expect(screen.getByText(/Puedes retirar tu consentimiento cuando quieras escribiendo a katasandovalgarrido@gmail\.com/)).toBeInTheDocument();
   });
 
   it("enlaza la política de privacidad y los términos", () => {
