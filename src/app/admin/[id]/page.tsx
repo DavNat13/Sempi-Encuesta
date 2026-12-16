@@ -34,10 +34,10 @@ export default async function PaginaDetalleAdmin({ params }: Props) {
 
   return (
     <main className="mx-auto flex max-w-3xl flex-col gap-8 px-6 py-10">
-      <Link href="/admin" className="text-sm font-bold text-azul underline">
+      <Link href="/admin" className="btn-sempi btn-sempi--suave self-start">
         Volver al listado
       </Link>
-      <h1 className="text-2xl font-bold text-marino">Envío {envio.code}</h1>
+      <h1 className="text-3xl font-bold text-marino">Envío {envio.code}</h1>
       <DetalleEnvio
         section={envio.section}
         code={envio.code}

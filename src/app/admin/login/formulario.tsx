@@ -46,7 +46,7 @@ export function FormularioLoginAdmin({ siteKey }: Props) {
 
   return (
     <form onSubmit={enviar} className="flex w-full max-w-sm flex-col gap-5" noValidate>
-      <label className="flex flex-col gap-2 text-sm font-semibold text-marino">
+      <label className="flex flex-col gap-2 text-sm font-bold text-marino">
         Contraseña
         <input
           type="password"
@@ -55,20 +55,16 @@ export function FormularioLoginAdmin({ siteKey }: Props) {
           required
           disabled={sinClave}
           maxLength={1024}
-          className="rounded-md border-2 border-marino bg-white px-3 py-2 text-base font-normal"
+          className="min-h-12 rounded-[10px] border-2 border-marino bg-papel px-3 py-2 text-base font-normal text-marino focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-azul disabled:opacity-60"
         />
       </label>
       <div className="cf-turnstile" data-sitekey={siteKey} />
       {(sinClave || mensaje) && (
-        <p role="alert" className="text-sm font-semibold text-fucsia">
+        <p role="alert" className="rounded-[10px] border-2 border-marino bg-rosa px-3 py-2 text-sm font-bold text-marino">
           {sinClave ? AVISO_SIN_CLAVE : mensaje}
         </p>
       )}
-      <button
-        type="submit"
-        disabled={bloqueado}
-        className="rounded-md bg-marino px-4 py-3 font-semibold text-papel disabled:opacity-60"
-      >
+      <button type="submit" disabled={bloqueado} className="btn-sempi btn-sempi--azul btn-sempi--grande">
         {enviando ? "Verificando…" : "Entrar"}
       </button>
     </form>

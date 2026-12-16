@@ -19,17 +19,17 @@ export function DetalleEnvio({ section, code, created_at, answers, piezas, audio
   const respondidas = preguntas.filter((q) => answers[q.key]);
   return (
     <div className="flex flex-col gap-8 text-marino">
-      <dl className="grid grid-cols-2 gap-3 text-sm sm:grid-cols-3">
+      <dl className="hoja grid grid-cols-2 gap-4 text-sm sm:grid-cols-3">
         <div><dt className="font-bold">Código</dt><dd className="font-mono">{code}</dd></div>
-        <div><dt className="font-bold">Sección</dt><dd>{ETIQUETA_SECCION[section]}</dd></div>
+        <div><dt className="font-bold">Sección</dt><dd><span className="cinta">{ETIQUETA_SECCION[section]}</span></dd></div>
         <div><dt className="font-bold">Fecha</dt><dd>{formatearFecha(created_at)}</dd></div>
       </dl>
 
-      <section aria-labelledby="respuestas" className="flex flex-col gap-4">
+      <section aria-labelledby="respuestas" className="hoja flex flex-col gap-5">
         <h2 id="respuestas" className="text-xl font-bold">Respuestas</h2>
         {respondidas.length === 0 && <p className="text-sm">Este envío no tiene respuestas escritas.</p>}
         {respondidas.map((q) => (
-          <div key={q.key}>
+          <div key={q.key} className="flex flex-col gap-1 border-b border-marino/20 pb-4 last:border-b-0">
             <p className="text-sm font-bold">{q.n}. {q.text}</p>
             <p className="whitespace-pre-wrap text-base">{answers[q.key]}</p>
           </div>
@@ -42,7 +42,7 @@ export function DetalleEnvio({ section, code, created_at, answers, piezas, audio
         )}
       </section>
 
-      <section aria-labelledby="audios" className="flex flex-col gap-4">
+      <section aria-labelledby="audios" className="hoja flex flex-col gap-5">
         <h2 id="audios" className="text-xl font-bold">Audios</h2>
         {audios.length === 0 && <p className="text-sm">Este envío no tiene audios.</p>}
         {audios.map((a) => {
@@ -52,7 +52,7 @@ export function DetalleEnvio({ section, code, created_at, answers, piezas, audio
               <figcaption className="text-sm font-bold">
                 {pregunta ? `${pregunta.n}. ${pregunta.text}` : a.question_key} ({a.duration_s} s)
               </figcaption>
-              <audio controls preload="none" src={`/api/admin/audio?id=${a.id}`} className="w-full">
+              <audio controls preload="none" src={`/api/admin/audio?id=${a.id}`} className="w-full accent-azul">
                 Tu navegador no puede reproducir este audio.
               </audio>
             </figure>

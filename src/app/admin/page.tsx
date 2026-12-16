@@ -6,6 +6,7 @@ import { parsearListado, rangoPagina, totalPaginas } from "@/lib/admin-esquemas"
 import { almacenAdminSupabase } from "@/lib/admin-supabase";
 import { TablaEnvios } from "@/components/admin/tabla-envios";
 import { Paginacion } from "@/components/admin/paginacion";
+import { IconoDescarga } from "@/components/admin/iconos";
 
 export const dynamic = "force-dynamic";
 
@@ -28,18 +29,19 @@ export default async function PaginaAdmin({ searchParams }: Props) {
 
   return (
     <main className="mx-auto flex max-w-5xl flex-col gap-6 px-6 py-10">
-      <header className="flex flex-wrap items-end justify-between gap-4">
-        <h1 className="text-2xl font-bold text-marino">Envíos recibidos</h1>
-        <a href={exportar} className="rounded-md bg-marino px-4 py-2 text-sm font-bold text-white">
+      <header className="flex flex-wrap items-center justify-between gap-4">
+        <h1 className="text-3xl font-bold text-marino">Envíos recibidos</h1>
+        <a href={exportar} className="btn-sempi">
+          <IconoDescarga className="size-5" />
           Descargar CSV
         </a>
       </header>
-      <nav aria-label="Filtro por sección" className="flex gap-3 text-sm">
-        <Link href="/admin" className="font-bold text-azul underline">Todas</Link>
-        <Link href="/admin?seccion=casados" className="font-bold text-azul underline">Ya casados</Link>
-        <Link href="/admin?seccion=por_casarse" className="font-bold text-azul underline">Por casarse</Link>
+      <nav aria-label="Filtro por sección" className="flex flex-wrap gap-3">
+        <Link href="/admin" className="btn-sempi btn-sempi--suave">Todas</Link>
+        <Link href="/admin?seccion=casados" className="btn-sempi btn-sempi--suave">Ya casados</Link>
+        <Link href="/admin?seccion=por_casarse" className="btn-sempi btn-sempi--suave">Por casarse</Link>
       </nav>
-      <p className="text-sm text-marino">Total: {total}</p>
+      <p className="sello-perfo self-start bg-lima px-4 py-2 font-bold text-marino">Total: {total}</p>
       <TablaEnvios filas={filas} />
       <Paginacion pagina={actual} total={paginas} seccion={seccion} />
     </main>
