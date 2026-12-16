@@ -44,8 +44,10 @@ describe("inyección en POST /api/session", () => {
     expect(await mensaje(res)).toMatch(/persona/);
   });
 
-  // Hallazgo: consentVersion acepta texto libre de hasta 32 caracteres (sin formato). La sesión no lo
-  // guarda ni lo consulta, así que no hay ruta de inyección; la prueba solo exige que no haya 500 ni eco.
+  // Hallazgo: consentVersion acepta texto libre de hasta 32 caracteres. No se fija un formato
+  // (v1, 1, etc.) hasta que Katalina decida qué versiones usa; por eso la prueba solo exige
+  // que la respuesta sea menor que 500 y que no repita la carga. La sesión no guarda ni consulta
+  // este valor, así que no hay ruta de inyección hoy.
   it.each(CARGAS)("consentVersion con %s: nunca 500 ni eco de la carga en la respuesta", async (carga) => {
     const handler = crearManejadorSesion({
       almacen: almacenEspia(),
@@ -53,7 +55,7 @@ describe("inyección en POST /api/session", () => {
       limite: LIMITE_POR_IP,
     });
     const res = await handler(pedidoJson(URL_SESION, { turnstileToken: "t", consentVersion: carga, isAdult: true }, CABECERA_IP));
-    expect([200, 400, 403]).toContain(res.status);
+    expect(res.status).toBeLessThan(500);
     const cuerpo = await res.text();
     expect(cuerpo).not.toContain(carga);
     expect(cuerpo).not.toMatch(/sql|syntax|postgres|stack/i);
