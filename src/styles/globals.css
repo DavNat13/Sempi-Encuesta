@@ -8,6 +8,7 @@
 @import "./gracias.css";
 @import "./pie.css";
 @import "./admin.css";
+@import "./compartir.css";
 
 /* Los tokens de tokens.css alimentan las utilidades de Tailwind (bg-marino, text-fucsia, etc.). */
 @theme inline {

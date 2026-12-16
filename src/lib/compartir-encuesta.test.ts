@@ -84,3 +84,9 @@ describe("puedeCompartirNativo", () => {
     expect(puedeCompartirNativo(undefined)).toBe(false);
   });
 });
+
+describe("enlace de la cabecera de la encuesta", () => {
+  it("sin NEXT_PUBLIC_SITE_URL apunta a la raíz con el origen actual", () => {
+    expect(urlAbsoluta(urlPublica(undefined), "https://app.example")).toBe("https://app.example/");
+  });
+});

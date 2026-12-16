@@ -1,0 +1,45 @@
+/* Botón Compartir de la cabecera: sello de papel con sombra plana y esquinas de hoja. */
+.boton-compartir {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 1rem;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--marino);
+  background: var(--lima);
+  border: var(--borde);
+  border-radius: var(--r-hoja);
+  box-shadow: var(--sombra);
+  cursor: pointer;
+  transform: rotate(-2deg);
+  transition: transform 0.15s var(--rebote), box-shadow 0.15s;
+}
+
+.boton-compartir:hover {
+  transform: rotate(-2deg) translate(-1px, -1px);
+  box-shadow: 5px 5px 0 var(--marino);
+}
+
+.boton-compartir:active {
+  transform: rotate(-2deg) translate(3px, 3px);
+  box-shadow: 1px 1px 0 var(--marino);
+}
+
+.boton-compartir:focus-visible {
+  outline: 3px solid var(--azul);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boton-compartir,
+  .boton-compartir:hover,
+  .boton-compartir:active {
+    transition: none;
+    transform: rotate(-2deg);
+  }
+}

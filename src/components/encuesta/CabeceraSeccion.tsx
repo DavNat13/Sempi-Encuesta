@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { FOCO } from "@/components/form/estilos";
+import { urlPublica } from "@/lib/compartir-encuesta";
+import { BotonCompartirCabecera } from "./BotonCompartirCabecera";
 
-// Cabecera de cada sección: flecha visible para volver a la portada y logotipo SEMPI.
+// Cabecera de cada sección: flecha visible para volver a la portada, botón para compartir y logotipo SEMPI.
 export function CabeceraSeccion() {
   return (
     <header className="flex flex-wrap items-center justify-between gap-4">
@@ -26,8 +28,11 @@ export function CabeceraSeccion() {
           <path d="m12 19-7-7 7-7" />
         </svg>
       </Link>
-      {/* eslint-disable-next-line @next/next/no-img-element -- GIF animado del logotipo; no pasa por el optimizador */}
-      <img src="/logo-sempi.gif" alt="Sempi, estudio creativo" className="h-[140px] w-auto md:h-[170px]" />
+      <div className="flex items-center gap-4">
+        <BotonCompartirCabecera href={urlPublica(process.env.NEXT_PUBLIC_SITE_URL)} />
+        {/* eslint-disable-next-line @next/next/no-img-element -- GIF animado del logotipo; no pasa por el optimizador */}
+        <img src="/logo-sempi.gif" alt="Sempi, estudio creativo" className="h-[140px] w-auto md:h-[170px]" />
+      </div>
     </header>
   );
 }
