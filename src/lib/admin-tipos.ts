@@ -24,10 +24,19 @@ export interface FilaEnvio {
   audios: AudioFila[];
 }
 
+// Fila mínima del listado: solo lo que muestra la tabla (sin respuestas ni rutas de audio).
+export interface FilaListado {
+  id: string;
+  code: string;
+  section: Section;
+  created_at: string;
+  audios: Pick<AudioFila, "id">[];
+}
+
 // Interfaz inyectable: las pruebas usan un almacén falso; el real usa service role.
 export interface AlmacenAdmin {
   contarEnvios(seccion?: Section): Promise<number>;
-  listarEnvios(seccion: Section | undefined, desde: number, hasta: number): Promise<FilaEnvio[]>;
+  listarEnvios(seccion: Section | undefined, desde: number, hasta: number): Promise<FilaListado[]>;
   listarParaExportar(seccion?: Section): Promise<FilaEnvio[]>;
   obtenerEnvio(id: string): Promise<FilaEnvio | null>;
   obtenerAudio(id: string): Promise<{ storage_path: string } | null>;

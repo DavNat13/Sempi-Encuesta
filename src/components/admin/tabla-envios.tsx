@@ -1,9 +1,9 @@
 // Tabla del listado de envíos. Muestra código, sección, fecha y conteos; nunca el contenido de las respuestas.
 import Link from "next/link";
-import type { FilaEnvio } from "@/lib/admin-tipos";
+import type { FilaListado } from "@/lib/admin-tipos";
 import { ETIQUETA_SECCION, formatearFecha } from "./etiquetas";
 
-export function TablaEnvios({ filas }: { filas: FilaEnvio[] }) {
+export function TablaEnvios({ filas }: { filas: FilaListado[] }) {
   if (filas.length === 0) {
     return (
       <div className="hoja text-marino">
