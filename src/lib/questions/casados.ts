@@ -4,7 +4,7 @@ import { ESCALA_1_5, FORMA_INVITACIONES, LUGAR_AIRE_LIBRE, PIEZAS, pregunta } fr
 // Sección 1 · ¡Ya nos casamos! (texto según docs/10).
 export const CASADOS: Question[] = [
   pregunta(1, 1, "corto", "¿Cómo les gustaría que los llamemos? (nombre de pila o apodo, opcional)"),
-  pregunta(2, 1, "edad", "¿En qué rango de edad están? (18–24 · 25–34 · 35–44 · 45 o más)"),
+  pregunta(2, 1, "edad", "¿Qué edad tienen? (escríbanla en años)"),
   pregunta(3, 1, "numero", "¿En qué año se casaron?"),
   pregunta(4, 1, "abierta", "¿Qué tipo de celebración tuvieron? (civil, religiosa, ambas, íntima, grande, etc.)"),
   pregunta(5, 1, "numero", "¿Cuántos invitados tuvieron, aproximadamente?"),

@@ -85,6 +85,7 @@ export function filaPrevia(): FilaEnvio {
     pieces: [],
     satisfaction: 4,
     hasStationery: null,
+    ageRange: null,
     audios: [],
   };
 }

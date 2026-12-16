@@ -79,6 +79,7 @@ export const almacenEnviosSupabase: AlmacenEnvios = {
       p_pieces: fila.pieces,
       p_satisfaction: fila.satisfaction,
       p_has_stationery: fila.hasStationery,
+      p_age_range: fila.ageRange,
       p_audios: fila.audios.map((a) => ({
         question_key: a.questionKey,
         storage_path: a.storagePath,

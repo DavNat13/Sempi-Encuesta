@@ -21,7 +21,7 @@ Los "pasos" también son propuesta; siguen los encabezados del brief.
 | N° | Pregunta | Tipo |
 |----|----------|------|
 | 1 | ¿Cómo les gustaría que los llamemos? (nombre de pila o apodo, opcional) | corto |
-| 2 | ¿En qué rango de edad están? (18–24 · 25–34 · 35–44 · 45 o más) | edad: Escribe la edad en años; se guarda solo el rango |
+| 2 | ¿Qué edad tienen? (escríbanla en años) | edad: Escribe la edad en años; se guarda solo el rango |
 | 3 | ¿En qué año se casaron? | número † |
 | 4 | ¿Qué tipo de celebración tuvieron? (civil, religiosa, ambas, íntima, grande, etc.) | abierta † |
 | 5 | ¿Cuántos invitados tuvieron, aproximadamente? | número † |
@@ -77,7 +77,7 @@ Totales: 29 preguntas · 21 abiertas con voz, 1 corta, 1 de edad, 2 numéricas, 
 | N° | Pregunta | Tipo |
 |----|----------|------|
 | 1 | ¿Cómo les gustaría que los llamemos? (nombre de pila o apodo, opcional) | corto |
-| 2 | ¿En qué rango de edad están? (18–24 · 25–34 · 35–44 · 45 o más) | edad: Escribe la edad en años; se guarda solo el rango |
+| 2 | ¿Qué edad tienen? (escríbanla en años) | edad: Escribe la edad en años; se guarda solo el rango |
 | 3 | ¿Para cuándo tienen pensado el matrimonio? | corto † |
 | 4 | ¿Qué tipo de celebración están planeando? (civil, religiosa, ambas, íntima, grande, etc.) | abierta † |
 | 5 | ¿Cuántos invitados tienen pensados, aproximadamente? | número † |

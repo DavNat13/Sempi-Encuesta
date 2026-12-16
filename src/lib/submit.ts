@@ -15,7 +15,7 @@ import {
   type Verificacion,
 } from "./submit-audios";
 import { guardarOCompensar } from "./submit-guardar";
-import { convertirEdades } from "./submit-edad";
+import { convertirEdades, rangoEdadDe } from "./submit-edad";
 import { ErrorEnvio, conAlmacen } from "./submit-error";
 import {
   TIEMPO_MINIMO_ENVIO_MS,
@@ -51,7 +51,8 @@ export async function submitSurvey(
     throw new ErrorEnvio(400, "Envío demasiado rápido. Revisa tus respuestas antes de enviar.");
   }
   const id = sesion.id;
-  const reglas = separarCondicionales(section, convertirEdades(section, entrada.answers), entrada.audios);
+  const convertidas = convertirEdades(section, entrada.answers);
+  const reglas = separarCondicionales(section, convertidas, entrada.audios);
   validarRutas(id, entrada.audios);
 
   const existente = await conAlmacen(() => almacen.buscarCodigo(id));
@@ -82,6 +83,7 @@ export async function submitSurvey(
     pieces: entrada.pieces,
     satisfaction: entrada.satisfaction,
     hasStationery: estadoP23(section, reglas.answers),
+    ageRange: rangoEdadDe(section, convertidas),
     audios: filasAudio(id, reglas.audios),
   };
   const code = await guardarOCompensar(almacen, id, reglas.audios, fila);

@@ -15,3 +15,11 @@ export function convertirEdades(section: Section, respuestas: Record<string, str
   }
   return convertidas;
 }
+
+// Rango ya convertido de la pregunta de edad (o null si no se escribió). Se lee después
+// de convertirEdades, así que el valor ya es un rango y nunca el número escrito.
+export function rangoEdadDe(section: Section, respuestas: Record<string, string>): string | null {
+  const pregunta = getQuestions(section).find((q) => q.type === "edad");
+  const valor = pregunta ? respuestas[pregunta.key]?.trim() : undefined;
+  return valor ? valor : null;
+}

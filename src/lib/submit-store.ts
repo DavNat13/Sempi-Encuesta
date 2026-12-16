@@ -22,6 +22,8 @@ export type FilaEnvio = {
   pieces: string[];
   satisfaction: number | null;
   hasStationery: boolean | null;
+  // Rango de edad (18-24, 25-34, 35-44, 45+) o null. Nunca el número escrito.
+  ageRange: string | null;
   audios: AudioFila[];
 };
 

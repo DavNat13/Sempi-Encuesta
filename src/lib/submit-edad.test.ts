@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { convertirEdades } from "./submit-edad";
+import { convertirEdades, rangoEdadDe } from "./submit-edad";
 import { ErrorEnvio } from "./submit-error";
 
 describe("convertirEdades", () => {
@@ -23,5 +23,16 @@ describe("convertirEdades", () => {
       expect((e as ErrorEnvio).estado).toBe(400);
       expect((e as ErrorEnvio).message).toContain("18 años");
     }
+  });
+});
+
+describe("rangoEdadDe", () => {
+  it("devuelve el rango ya convertido de la pregunta de edad", () => {
+    const convertidas = convertirEdades("casados", { p02: "45" });
+    expect(rangoEdadDe("casados", convertidas)).toBe("45+");
+  });
+
+  it("devuelve null si la edad no se escribió", () => {
+    expect(rangoEdadDe("por_casarse", { p02: "" })).toBeNull();
   });
 });
