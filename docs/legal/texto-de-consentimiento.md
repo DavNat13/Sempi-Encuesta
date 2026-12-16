@@ -1,7 +1,7 @@
-# Texto de portada y consentimiento — BORRADOR v0.1
+# Texto de portada y consentimiento — versión 1.0
 
-> Borrador para revisión de Katalina. No es asesoría jurídica. Los campos entre `[corchetes]` se completan antes de publicar.
-> Versión: `consent-v0.1` · Fecha: `[fecha de publicación]`
+> Este texto no es asesoría jurídica.
+> Versión: `consent-v1.0` · Fecha: 16 de diciembre de 2026
 
 ## Portada
 
@@ -38,7 +38,7 @@ Con esta encuesta quiero conocer cómo viven las parejas la organización de su 
 ## Mensaje final
 ¡Gracias por tu tiempo! Tus respuestas me ayudan muchísimo a construir SEMPI. Si conoces a otra pareja que quiera participar, compártele esta encuesta.
 
-**Tu código de envío es `[CÓDIGO]`.** Guárdalo: con él puedo encontrar y borrar tus respuestas si me lo pides.
+**Tu código de envío aparece en pantalla al terminar.** Guárdalo: con él puedo encontrar y borrar tus respuestas si me lo pides.
 
 ## Notas para quien implemente
 - Registrar por envío: `consent_version`, `consent_at`, `is_adult`.

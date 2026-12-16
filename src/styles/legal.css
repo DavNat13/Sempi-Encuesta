@@ -1,0 +1,117 @@
+/* Páginas legales: hoja de papelería del pie (pie.css) con cinta como etiqueta de cada sección y sello de regreso. */
+
+.legal {
+  padding-top: 2.5rem;
+}
+
+.legal__hoja {
+  overflow-wrap: anywhere;
+  color: var(--marino);
+}
+
+.legal__volver {
+  display: flex;
+  margin: 0.5rem 0 1.5rem;
+}
+
+.legal__volver--pie {
+  margin: 1.5rem 0 0;
+}
+
+.legal__sello {
+  gap: 0.5rem;
+  max-width: 100%;
+  --giro: -1.2deg;
+}
+
+.legal__titulo {
+  margin: 0 0 1.25rem;
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* Etiqueta de sección: tira de cinta rosa con bordes dentados, como en el pie */
+.legal__cinta {
+  display: inline-block;
+  max-width: 100%;
+  margin: 2rem 0 0.75rem;
+  padding: 0.5rem 1.25rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.35;
+  background: color-mix(in srgb, var(--rosa) 90%, transparent);
+  transform: rotate(-1deg);
+  clip-path: polygon(
+    0 0, 2% 12%, 0 25%, 2% 38%, 0 50%, 2% 62%, 0 75%, 2% 88%, 0 100%,
+    100% 100%, 98% 88%, 100% 75%, 98% 62%, 100% 50%, 98% 38%, 100% 25%, 98% 12%, 100% 0
+  );
+}
+
+.legal__subtitulo {
+  margin: 1.5rem 0 0.5rem;
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.legal__parrafo,
+.legal__lista {
+  margin: 0.75rem 0;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.legal__lista {
+  padding-left: 1.5rem;
+  list-style: disc;
+}
+
+.legal__lista li + li {
+  margin-top: 0.25rem;
+}
+
+.legal__hoja a:not(.pie__sello) {
+  color: var(--azul);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.legal__cita {
+  margin: 1.25rem 0;
+  padding: 0.75rem 1rem;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  background: color-mix(in srgb, var(--lima) 55%, #fff);
+  border: var(--borde);
+  border-radius: 6px 12px 6px 10px;
+}
+
+.legal__tabla {
+  margin: 1.25rem 0;
+  overflow-x: auto;
+}
+
+.legal__tabla table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  text-align: left;
+}
+
+.legal__tabla th {
+  padding: 0.5rem;
+  font-weight: 600;
+  border-bottom: 2px solid var(--marino);
+}
+
+.legal__tabla td {
+  padding: 0.5rem;
+  vertical-align: top;
+  border-bottom: 1px dashed var(--marino);
+}
+
+@media (min-width: 768px) {
+  .legal__titulo {
+    font-size: 2.25rem;
+  }
+}

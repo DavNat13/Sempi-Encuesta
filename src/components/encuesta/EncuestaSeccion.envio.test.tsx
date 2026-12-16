@@ -41,7 +41,7 @@ function fetchFalso(estadoEnvio: number) {
 }
 
 function prepararSesion() {
-  sessionStorage.setItem("sempi-consentimiento", JSON.stringify({ version: "consent-v0.1", aceptado: true }));
+  sessionStorage.setItem("sempi-consentimiento", JSON.stringify({ version: "consent-v1.0", aceptado: true }));
   sessionStorage.setItem("sempi-sesion-envio", SESION.sessionToken);
   sessionStorage.setItem("sempi-id-envio", SESION.submissionId);
 }

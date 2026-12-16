@@ -1,12 +1,11 @@
 import Link from "next/link";
-import { FOCO } from "@/components/form/estilos";
 
-// Botón de regreso a la portada, con la flecha en línea de la marca: sello de papel, borde marino y sombra plana.
+// Botón de regreso a la portada, con la flecha en línea de la marca: mismo sello que los enlaces del pie.
 export function VolverAlInicio() {
   return (
     <Link
       href="/"
-      className={`inline-flex min-h-11 min-w-11 items-center gap-2 rounded-md border-2 border-marino bg-papel px-4 py-2 text-sm font-semibold text-marino shadow-[3px_3px_0_var(--marino)] transition-transform hover:-translate-y-0.5 ${FOCO}`}
+      className="pie__sello legal__sello"
     >
       <svg
         viewBox="0 0 24 24"

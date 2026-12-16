@@ -3,7 +3,7 @@
 // de gracias. No contiene datos personales ni se envía a ningún servidor.
 import type { Almacen } from "./draft";
 
-export const VERSION_CONSENTIMIENTO = "consent-v0.1";
+export const VERSION_CONSENTIMIENTO = "consent-v1.0";
 const CLAVE_CONSENTIMIENTO = "sempi-consentimiento";
 const CLAVE_CODIGO = "sempi-codigo-envio";
 const CLAVE_SESION = "sempi-sesion-envio";

@@ -16,7 +16,7 @@ describe("EncuestaSeccion", () => {
   });
 
   it("con consentimiento muestra el título de la sección y la encuesta", async () => {
-    sessionStorage.setItem("sempi-consentimiento", JSON.stringify({ version: "consent-v0.1", aceptado: true }));
+    sessionStorage.setItem("sempi-consentimiento", JSON.stringify({ version: "consent-v1.0", aceptado: true }));
     render(<EncuestaSeccion section="casados" />);
     expect(await screen.findByText("Paso 1 de 5")).toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 1, name: "¡Ya nos casamos!" })).toBeInTheDocument();

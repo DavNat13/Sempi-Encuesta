@@ -3,10 +3,11 @@ import { type Bloque, parsearMarkdown } from "@/lib/legal/parser";
 import { textoInline } from "./inline";
 import { VolverAlInicio } from "./VolverAlInicio";
 
+// Título principal sobre la hoja; cada sección (h2) lleva una cinta adhesiva como etiqueta.
 const TITULOS = {
-  1: "mb-6 text-3xl font-bold leading-tight text-marino",
-  2: "mt-10 mb-3 text-xl font-semibold text-marino",
-  3: "mt-6 mb-2 text-lg font-semibold text-marino",
+  1: "legal__titulo",
+  2: "legal__cinta",
+  3: "legal__subtitulo",
 } as const;
 
 function renderBloque(bloque: Bloque, clave: number): ReactNode {
@@ -21,19 +22,19 @@ function renderBloque(bloque: Bloque, clave: number): ReactNode {
     }
     case "parrafo":
       return (
-        <p key={clave} className="my-3 leading-relaxed">
+        <p key={clave} className="legal__parrafo">
           {textoInline(bloque.texto)}
         </p>
       );
     case "cita":
       return (
-        <blockquote key={clave} className="my-5 rounded-lg border-l-4 border-periwinkle bg-papel p-4 text-sm">
+        <blockquote key={clave} className="legal__cita">
           {textoInline(bloque.texto)}
         </blockquote>
       );
     case "lista":
       return (
-        <ul key={clave} className="my-3 list-disc space-y-1 pl-6 leading-relaxed">
+        <ul key={clave} className="legal__lista">
           {bloque.items.map((item, i) => (
             <li key={i}>{textoInline(item)}</li>
           ))}
@@ -41,12 +42,12 @@ function renderBloque(bloque: Bloque, clave: number): ReactNode {
       );
     case "tabla":
       return (
-        <div key={clave} className="my-5 overflow-x-auto">
-          <table className="w-full border-collapse text-left text-sm">
+        <div key={clave} className="legal__tabla">
+          <table>
             <thead>
               <tr>
                 {bloque.cabecera.map((celda, i) => (
-                  <th key={i} className="border-b-2 border-marino px-2 py-2 font-semibold">
+                  <th key={i}>
                     {textoInline(celda)}
                   </th>
                 ))}
@@ -54,9 +55,9 @@ function renderBloque(bloque: Bloque, clave: number): ReactNode {
             </thead>
             <tbody>
               {bloque.filas.map((fila, i) => (
-                <tr key={i} className="border-b border-periwinkle/60 align-top">
+                <tr key={i}>
                   {fila.map((celda, j) => (
-                    <td key={j} className="px-2 py-2">
+                    <td key={j}>
                       {textoInline(celda)}
                     </td>
                   ))}
@@ -69,16 +70,21 @@ function renderBloque(bloque: Bloque, clave: number): ReactNode {
   }
 }
 
-// Muestra un documento legal (Markdown) como página de lectura.
+// Muestra un documento legal (Markdown) como hoja de papelería, con el mismo lenguaje visual del pie.
 export function DocumentoLegal({ md }: { md: string }) {
   return (
-    <main id="main" className="mx-auto max-w-2xl px-5 py-10 sm:py-14">
-      <div className="mb-8">
-        <VolverAlInicio />
-      </div>
-      <article>{parsearMarkdown(md).map(renderBloque)}</article>
-      <div className="mt-12 border-t-2 border-dashed border-periwinkle pt-6">
-        <VolverAlInicio />
+    <main id="main" className="pie legal">
+      <div className="pie__hoja legal__hoja">
+        <span className="pie__cinta pie__cinta--izq" aria-hidden="true" />
+        <span className="pie__cinta pie__cinta--der" aria-hidden="true" />
+        <div className="legal__volver">
+          <VolverAlInicio />
+        </div>
+        <article>{parsearMarkdown(md).map(renderBloque)}</article>
+        <hr className="pie__linea" />
+        <div className="legal__volver legal__volver--pie">
+          <VolverAlInicio />
+        </div>
       </div>
     </main>
   );

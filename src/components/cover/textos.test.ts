@@ -7,7 +7,7 @@ import { PORTADA, TEXTOS_BROADLEY, type Parte } from "./textos";
 // Fuente de verdad: docs/legal/texto-de-consentimiento.md (leído tal cual, sin copiarlo).
 const DOC = readFileSync(resolve(process.cwd(), "docs/legal/texto-de-consentimiento.md"), "utf8").replace(/\r\n/g, "\n");
 
-// Texto plano de una línea del documento: quita la sintaxis Markdown del borrador.
+// Texto plano de una línea del documento: quita la sintaxis Markdown del documento.
 function plano(linea: string): string {
   return linea
     .replace(/^- /, "")

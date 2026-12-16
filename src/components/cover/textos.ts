@@ -1,4 +1,4 @@
-// Textos de la portada y del consentimiento (docs/legal/texto-de-consentimiento.md, versión consent-v0.1).
+// Textos de la portada y del consentimiento (docs/legal/texto-de-consentimiento.md, versión consent-v1.0).
 // Copia literal del documento: el correo de contacto es katasandovalgarrido@gmail.com. Lo verifica
 // textos.test.ts leyendo el documento real.
 export const TEXTOS_BROADLEY = ["Sempi", "Gracias"] as const;

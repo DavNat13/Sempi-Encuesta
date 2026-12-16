@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { leerCodigoEnvio } from "@/lib/sesion-publica";
 
-// Mensaje final de docs/10 (textos fijos). Con código, va en la misma oración que en el borrador.
+// Mensaje final de docs/10 (textos fijos). Con código, va en la misma oración que en el documento.
 export function Gracias() {
   const [codigo, setCodigo] = useState<string | null | undefined>(undefined);
 

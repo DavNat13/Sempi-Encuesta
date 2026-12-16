@@ -27,7 +27,7 @@ describe("consentimiento de la sesión", () => {
     const almacen = almacenFalso();
     expect(guardarConsentimiento(almacen)).toBe(true);
     expect(tieneConsentimiento(almacen)).toBe(true);
-    expect(VERSION_CONSENTIMIENTO).toBe("consent-v0.1");
+    expect(VERSION_CONSENTIMIENTO).toBe("consent-v1.0");
   });
 
   it("un registro de otra versión o dañado no cuenta", () => {
