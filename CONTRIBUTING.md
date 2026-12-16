@@ -1,6 +1,17 @@
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/cabecera-contribuir-oscuro.svg">
+  <img src="assets/readme/cabecera-contribuir.svg" alt="Cabecera del documento CONTRIBUIR del proyecto SEMPI: Solo por invitación y con consentimiento escrito. Encuesta SEMPI, proyecto de título de Katalina Sandoval Garrido." width="100%">
+</picture>
+
+</div>
+
 # Cómo contribuir
 
 Este proyecto es un trabajo académico. Las contribuciones son **solo por invitación y con consentimiento escrito** de Katalina Sandoval Garrido y David Nahuelcar Tecas. Un pull request sin invitación previa no será aceptado.
+
+<img align="center" src="assets/readme/separador.svg" alt="Separador de sección" width="100%">
 
 ## Reglas
 - Commits, pull requests y merges **siempre en español**.
@@ -15,8 +26,12 @@ Este proyecto es un trabajo académico. Las contribuciones son **solo por invita
 - No pidas datos que no se usen (correo, teléfono, apellidos, RUT).
 - Sigue la línea gráfica y las reglas de `docs/05-reglas-de-oro.md` y `docs/07-diseno.md`.
 
+<img align="center" src="assets/readme/separador.svg" alt="Separador de sección" width="100%">
+
 ## Seguridad
 Las vulnerabilidades se reportan en privado, según [SECURITY.md](SECURITY.md).
+
+<img align="center" src="assets/readme/separador.svg" alt="Separador de sección" width="100%">
 
 ## Conducta
 Todas las personas que participan deben cumplir el [Código de conducta](CODE_OF_CONDUCT.md).
