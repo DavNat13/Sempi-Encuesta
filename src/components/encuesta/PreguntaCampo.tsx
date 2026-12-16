@@ -7,11 +7,13 @@ import { QuestionField } from "@/components/form/QuestionField";
 import { ScaleInput } from "@/components/form/ScaleInput";
 import { SiNo } from "@/components/form/SiNo";
 import type { Question } from "@/lib/questions";
+import type { Grabacion } from "@/components/audio/useRecorder";
 
 export interface PreguntaCampoProps {
   pregunta: Question;
   valor: string;
   onCambio: (valor: string) => void;
+  onGrabacion?: (grabacion: Grabacion | null) => void;
 }
 
 // Las casillas se guardan como lista JSON en la respuesta de su pregunta.
@@ -25,13 +27,13 @@ function leerCasillas(valor: string): string[] {
 }
 
 // Elige el control según el tipo de la pregunta (docs/07, componentes clave).
-export function PreguntaCampo({ pregunta: q, valor, onCambio }: PreguntaCampoProps) {
+export function PreguntaCampo({ pregunta: q, valor, onCambio, onGrabacion }: PreguntaCampoProps) {
   switch (q.type) {
     case "abierta":
       return (
         <div className="grid gap-5">
           <QuestionField pregunta={q} valor={valor} onCambio={onCambio} />
-          <AudioRecorder />
+          <AudioRecorder onCambio={onGrabacion} />
         </div>
       );
     case "corto":

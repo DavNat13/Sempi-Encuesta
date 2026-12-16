@@ -7,11 +7,11 @@ const CLAVE_CASILLAS = getQuestions("casados").find((q) => q.type === "casillas"
 describe("construirEnvio", () => {
   it("quita P19 de answers y envía sus piezas marcadas en pieces", () => {
     const envio = construirEnvio("casados", {
-      p1: "Respuesta de prueba",
+      p01: "Respuesta de prueba",
       [CLAVE_CASILLAS]: JSON.stringify([PIEZAS[0], PIEZAS[2]]),
     });
     expect(envio.answers).not.toHaveProperty(CLAVE_CASILLAS);
-    expect(envio.answers).toEqual({ p1: "Respuesta de prueba" });
+    expect(envio.answers).toEqual({ p01: "Respuesta de prueba" });
     expect(envio.pieces).toEqual([PIEZAS[0], PIEZAS[2]]);
   });
 
@@ -23,8 +23,26 @@ describe("construirEnvio", () => {
     expect(roto.answers).not.toHaveProperty(CLAVE_CASILLAS);
   });
 
-  it("sin casillas marcadas, pieces va vacío", () => {
-    const envio = construirEnvio("por_casarse", { p2: "x" });
-    expect(envio).toEqual({ answers: { p2: "x" }, pieces: [] });
+  it("sin casillas marcadas, pieces va vacío y satisfaction es null", () => {
+    const envio = construirEnvio("por_casarse", { p01: "x" });
+    expect(envio).toEqual({ answers: { p01: "x" }, pieces: [], satisfaction: null });
+  });
+
+  it("P23 'no' no envía las respuestas condicionales ni sus audios", () => {
+    const envio = construirEnvio("por_casarse", { p23: "no", p24: "respuesta oculta", p33: "4" });
+    expect(envio.answers).toEqual({ p23: "no" });
+    expect(envio.satisfaction).toBeNull();
+  });
+
+  it("P23 'si' envía las respuestas condicionales y toma P33 como satisfacción", () => {
+    const envio = construirEnvio("por_casarse", { p23: "si", p24: "Con una imprenta", p33: "4" });
+    expect(envio.answers).toEqual({ p23: "si", p24: "Con una imprenta", p33: "4" });
+    expect(envio.satisfaction).toBe(4);
+  });
+
+  it("satisfaction toma P28 en casados y solo acepta enteros de 1 a 5", () => {
+    expect(construirEnvio("casados", { p28: "5" }).satisfaction).toBe(5);
+    expect(construirEnvio("casados", { p28: "9" }).satisfaction).toBeNull();
+    expect(construirEnvio("casados", { p28: "2.5" }).satisfaction).toBeNull();
   });
 });

@@ -7,6 +7,12 @@ export const VERSION_CONSENTIMIENTO = "consent-v0.1";
 const CLAVE_CONSENTIMIENTO = "sempi-consentimiento";
 const CLAVE_CODIGO = "sempi-codigo-envio";
 const CLAVE_SESION = "sempi-sesion-envio";
+const CLAVE_ID_ENVIO = "sempi-id-envio";
+
+export interface SesionEnvio {
+  sessionToken: string;
+  submissionId: string;
+}
 
 // Sin almacenamiento disponible (SSR o navegador que lo bloquea) no se guarda nada.
 function resolverAlmacen(almacen?: Almacen): Almacen | null {
@@ -59,6 +65,40 @@ export function guardarSesionEnvio(sessionToken: string, almacen?: Almacen): voi
     destino?.setItem(CLAVE_SESION, sessionToken);
   } catch {
     // Sin acción: el envío pedirá una sesión nueva más adelante.
+  }
+}
+
+// Id del envío que devuelve POST /api/session. /api/submit lo exige junto al token.
+export function guardarIdEnvio(submissionId: string, almacen?: Almacen): void {
+  const destino = resolverAlmacen(almacen);
+  try {
+    destino?.setItem(CLAVE_ID_ENVIO, submissionId);
+  } catch {
+    // Sin acción: sin id el envío pedirá volver a la portada.
+  }
+}
+
+// Devuelve la sesión solo si están ambos datos; si falta uno, null.
+export function leerSesionEnvio(almacen?: Almacen): SesionEnvio | null {
+  const destino = resolverAlmacen(almacen);
+  if (!destino) return null;
+  try {
+    const sessionToken = destino.getItem(CLAVE_SESION);
+    const submissionId = destino.getItem(CLAVE_ID_ENVIO);
+    return sessionToken && submissionId ? { sessionToken, submissionId } : null;
+  } catch {
+    return null;
+  }
+}
+
+// Tras un envío confirmado, la sesión ya no sirve: la siguiente encuesta pide una nueva en la portada.
+export function borrarSesionEnvio(almacen?: Almacen): void {
+  const destino = resolverAlmacen(almacen);
+  try {
+    destino?.removeItem(CLAVE_SESION);
+    destino?.removeItem(CLAVE_ID_ENVIO);
+  } catch {
+    // Sin acción: la sesión caduca sola en el servidor.
   }
 }
 

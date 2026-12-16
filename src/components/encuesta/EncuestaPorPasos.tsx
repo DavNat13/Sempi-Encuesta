@@ -27,12 +27,18 @@ export function EncuestaPorPasos(opciones: OpcionesEncuesta) {
         textoSiguiente={textoSiguiente}
       >
         {e.preguntas.map((q) => (
-          <PreguntaCampo key={q.key} pregunta={q} valor={e.answers[q.key] ?? ""} onCambio={(v) => e.responder(q.key, v)} />
+          <PreguntaCampo
+            key={q.key}
+            pregunta={q}
+            valor={e.answers[q.key] ?? ""}
+            onCambio={(v) => e.responder(q.key, v)}
+            onGrabacion={(g) => e.grabarAudio(q.key, g)}
+          />
         ))}
       </Stepper>
       {e.fallo ? (
         <p role="alert" className="m-0 rounded-md bg-rosa px-4 py-3 text-base font-bold text-marino">
-          No pudimos enviar tu encuesta todavía.
+          {e.fallo}
         </p>
       ) : null}
     </div>
