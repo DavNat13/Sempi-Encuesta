@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="t d">
+<title id="t">Encuesta SEMPI</title>
+<desc id="d">Proyecto de título de Katalina Sandoval Garrido, Diseño Gráfico, Santo Tomás.</desc>
+<defs><pattern id="g" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#2a3070" stroke-width="1"/></pattern></defs>
+<rect width="1200" height="360" fill="#161a3a"/><rect width="1200" height="360" fill="url(#g)"/>
+<rect x="56" y="48" width="1088" height="290" rx="14" fill="#fa4078"/>
+<rect x="48" y="40" width="1088" height="290" rx="14" fill="#222752" stroke="#879aff" stroke-width="3"/>
+<polygon points="90,22 250,26 246,56 92,52 96,46 90,38 96,30" fill="#FFBCD0" fill-opacity="0.92" transform="rotate(-4 170 40)"/>
+<polygon points="940,24 1100,20 1104,52 944,56 950,48 944,40 950,32" fill="#E7F6A2" fill-opacity="0.95" transform="rotate(4 1020 38)"/>
+<g transform="rotate(8 1000 150)">
+<path d="M880 90h100a14 14 0 1 1 28 0h40v50a14 14 0 1 0 0 28v50H880z" fill="#FA4078" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"/>
+<text x="975" y="148" text-anchor="middle" font-family="Poppins, 'Arial Black', Arial, sans-serif" font-weight="800" font-size="22" fill="#ffffff">Encuesta</text>
+<text x="975" y="176" text-anchor="middle" font-family="Poppins, 'Arial Black', Arial, sans-serif" font-weight="800" font-size="22" fill="#ffffff">de título</text>
+</g>
+<text x="84" y="132" font-family="Poppins, 'Arial Black', Arial, sans-serif" font-weight="800" font-size="30" fill="#e7f6a2" letter-spacing="6">SEMPI</text>
+<text x="80" y="222" font-family="Poppins, 'Arial Black', Arial, sans-serif" font-weight="900" font-size="82" fill="#ffffff" textLength="740" lengthAdjust="spacingAndGlyphs">Encuesta SEMPI</text>
+<path d="M82 238q60-12 120 0t120 0t120 0t120 0" fill="none" stroke="#FA4078" stroke-width="5" stroke-linecap="round"/>
+<text x="82" y="272" font-family="Poppins, 'Arial Black', Arial, sans-serif" font-weight="600" font-size="19" fill="#d6dcff">Proyecto de título · Katalina Sandoval Garrido · Diseño Gráfico, Santo Tomás</text>
+<rect x="70" y="294" width="32" height="22" rx="4" fill="#222752" stroke="#ffffff" stroke-width="2"/><rect x="114" y="294" width="32" height="22" rx="4" fill="#022BC1" stroke="#ffffff" stroke-width="2"/><rect x="158" y="294" width="32" height="22" rx="4" fill="#879AFF" stroke="#ffffff" stroke-width="2"/><rect x="202" y="294" width="32" height="22" rx="4" fill="#FFBCD0" stroke="#ffffff" stroke-width="2"/><rect x="246" y="294" width="32" height="22" rx="4" fill="#FA4078" stroke="#ffffff" stroke-width="2"/><rect x="290" y="294" width="32" height="22" rx="4" fill="#E7F6A2" stroke="#ffffff" stroke-width="2"/><rect x="334" y="294" width="32" height="22" rx="4" fill="#637600" stroke="#ffffff" stroke-width="2"/>
+</svg>

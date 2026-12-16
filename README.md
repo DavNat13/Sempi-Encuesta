@@ -1,32 +1,60 @@
 <div align="center">
 
-<img src="public/logo-sempi.gif" alt="Sempi, estudio creativo" height="112">
-
-# Encuesta SEMPI
-
-**Proyecto de título SEMPI · Katalina Sandoval Garrido · Diseño Gráfico, Santo Tomás**
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/banner-oscuro.svg">
+  <img src="assets/readme/banner-claro.svg" alt="Encuesta SEMPI. Proyecto de título de Katalina Sandoval Garrido, Diseño Gráfico, Santo Tomás." width="100%">
+</picture>
 
 Encuesta web con respuestas escritas o con voz, confidenciales.
 
-<a href="https://sempiencuesta-iota.vercel.app"><kbd>&nbsp;Ver el sitio en vivo&nbsp;</kbd></a>
+<a href="https://sempiencuesta-iota.vercel.app"><kbd>&nbsp;En vivo&nbsp;</kbd></a>
 &nbsp;
 <a href="SECURITY.md"><kbd>&nbsp;Seguridad&nbsp;</kbd></a>
 &nbsp;
 <a href="CONTRIBUTING.md"><kbd>&nbsp;Contribuir&nbsp;</kbd></a>
 &nbsp;
 <a href="LICENSE"><kbd>&nbsp;Licencia&nbsp;</kbd></a>
+&nbsp;
+<a href="CODE_OF_CONDUCT.md"><kbd>&nbsp;Código de conducta&nbsp;</kbd></a>
 
 </div>
 
-<hr>
+<img align="center" src="assets/readme/separador.svg" alt="" width="100%">
 
-> La línea gráfica del proyecto (hoja de papelería, cinta adhesiva, sellos, sombra plana, paleta marino, azul, periwinkle, rosa, fucsia, lima y oliva, con Poppins y Broadley Script) está definida en `src/styles/tokens.css`, `src/styles/pie.css` y en `docs/07-diseno.md`. GitHub no permite cargar esas hojas de estilo en un README, por eso esta página usa solo HTML básico.
-
-## Propósito
+## Qué es
 
 SEMPI es el proyecto de título de Katalina Sandoval Garrido (Diseño Gráfico, Santo Tomás). Esta encuesta recoge las respuestas de las personas participantes, que pueden escribir o grabar su voz. Las respuestas son confidenciales y solo las ve Katalina.
 
-Sitio en vivo: <https://sempiencuesta-iota.vercel.app>
+| Dato | Detalle |
+| --- | --- |
+| Sitio en vivo | <https://sempiencuesta-iota.vercel.app> |
+| Idioma | Español de Chile |
+| Respuestas | Escritas o con voz |
+| Visibilidad | Solo Katalina, en un área privada |
+
+<img align="center" src="assets/readme/separador.svg" alt="" width="100%">
+
+## Para quién
+
+| Quién | Qué hace aquí |
+| --- | --- |
+| Personas participantes | Responden la encuesta pública, escribiendo o grabando su voz |
+| Katalina Sandoval Garrido | Revisa envíos, escucha audios y consulta estadísticas en `/admin` |
+| Equipo de desarrollo | Mantiene el código por invitación y con consentimiento escrito |
+
+<img align="center" src="assets/readme/separador.svg" alt="" width="100%">
+
+## Cómo funciona
+
+| Pieza | Descripción |
+| --- | --- |
+| Recorridos | Preguntas en español de Chile, con recorridos según las respuestas de cada persona |
+| Audios | Suben directo a un bucket privado con URL firmada de corta duración; nunca hay URL pública |
+| Panel privado | `/admin`, acceso solo para Katalina, para revisar envíos y escuchar audios |
+| Estadísticas | `/admin/estadisticas`, datos agregados en el servidor con un mínimo de 3 envíos por grupo para no exponer a nadie |
+| Resultados públicos | No existen |
+
+<img align="center" src="assets/readme/separador.svg" alt="" width="100%">
 
 ## Tecnologías
 
@@ -40,11 +68,7 @@ Sitio en vivo: <https://sempiencuesta-iota.vercel.app>
 | Cloudflare Turnstile | Verificación anti bots |
 | Vitest y Playwright | Pruebas unitarias y de extremo a extremo |
 
-## Funciones
-
-- **Encuesta pública:** preguntas en español de Chile, con respuestas escritas o con voz. Los audios suben directo a un bucket privado con URL firmada de corta duración.
-- **Área privada `/admin`:** acceso solo para Katalina, para revisar envíos y escuchar audios.
-- **Estadísticas `/admin/estadisticas`:** datos agregados en el servidor, con un grupo mínimo de 3 envíos para no exponer a nadie. No existe una página pública de resultados.
+<img align="center" src="assets/readme/separador.svg" alt="" width="100%">
 
 ## Cómo correrlo en local
 
@@ -58,45 +82,55 @@ npm run dev
 
 Luego abre <http://localhost:3000>. Las variables están explicadas dentro de `.env.example`.
 
+<img align="center" src="assets/readme/separador.svg" alt="" width="100%">
+
 ## Scripts
 
 | Comando | Qué hace |
 | --- | --- |
 | `npm run dev` | Servidor de desarrollo |
-| `npm run build` | Compilación de producción |
-| `npm run start` | Sirve la compilación de producción |
 | `npm run typecheck` | Revisión de tipos con `tsc --noEmit` |
 | `npm run lint` | ESLint y revisión del máximo de 150 líneas por archivo de código |
 | `npm test` | Pruebas unitarias con Vitest |
 | `npm run test:e2e` | Pruebas de extremo a extremo con Playwright |
+| `npm run build` | Compilación de producción |
+| `npm run start` | Sirve la compilación de producción |
 
-## Estructura del proyecto
+<img align="center" src="assets/readme/separador.svg" alt="" width="100%">
+
+## Estructura de carpetas
 
 | Carpeta | Contenido |
 | --- | --- |
 | `src/app/` | Páginas y rutas: portada, `encuesta`, `gracias`, `admin`, `api` y páginas legales |
 | `src/components/` | Componentes de interfaz (portada, formulario, audio, admin, estadísticas, pie) |
-| `src/lib/` | Lógica del servidor y del cliente: preguntas, validación, sesión, límites de uso, estadísticas |
+| `src/lib/` | Lógica: preguntas, validación, sesión, límites de uso, estadísticas |
+| `src/config/` | Cabeceras de seguridad y política CSP |
 | `src/styles/` | Tokens de diseño y hojas de estilo por pieza |
 | `supabase/` | Migraciones y guía de la base de datos |
 | `tests/` y `e2e/` | Pruebas de seguridad, de base de datos y de extremo a extremo |
 | `scripts/` | Utilidades: revisión de líneas, contraste y retención |
-| `docs/` | Documentación del proyecto, diseño, seguridad y borradores legales (`docs/legal/`) |
-| `public/` | Logotipo y stickers |
+| `docs/` | Documentación, diseño, seguridad y borradores legales (`docs/legal/`) |
+| `design/` y `public/` | Stickers y logotipo |
+| `assets/readme/` | Imágenes SVG de este README |
+
+<img align="center" src="assets/readme/separador.svg" alt="" width="100%">
 
 ## Seguridad
 
 Las tablas tienen RLS activada sin políticas públicas, la clave `service role` solo se usa en módulos `server-only`, los audios nunca tienen URL pública y hay medidas contra inyección SQL, spam, bots y abuso. El detalle está en [`docs/08-seguridad.md`](docs/08-seguridad.md). Para reportar una vulnerabilidad lee [`SECURITY.md`](SECURITY.md).
 
+<img align="center" src="assets/readme/separador.svg" alt="" width="100%">
+
 ## Contribuir
 
 Las contribuciones son solo por invitación y con consentimiento escrito. Lee [`CONTRIBUTING.md`](CONTRIBUTING.md) y el [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md).
 
+<img align="center" src="assets/readme/separador.svg" alt="" width="100%">
+
 ## Licencia
 
-Todos los derechos reservados. Ver [`LICENSE`](LICENSE).
-
-<hr>
+Todos los derechos reservados. El uso solo es posible con el consentimiento de Katalina Sandoval Garrido y David Nahuelcar Tecas. Ver [`LICENSE`](LICENSE).
 
 <div align="center">
 

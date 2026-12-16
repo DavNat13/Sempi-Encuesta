@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="28" viewBox="0 0 1200 28" role="img" aria-label="Separador">
+<path d="M10 14q40-10 80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0" fill="none" stroke="#879AFF" stroke-width="3" stroke-linecap="round" stroke-dasharray="14 9"/>
+<polygon points="540,6 640,4 642,22 538,24 543,15" fill="#FFBCD0" fill-opacity="0.95"/>
+<circle cx="520" cy="14" r="4" fill="#FA4078"/><circle cx="660" cy="14" r="4" fill="#637600"/>
+<rect x="676" y="10" width="10" height="8" rx="2" fill="#E7F6A2" stroke="#637600" stroke-width="1.5"/>
+</svg>
