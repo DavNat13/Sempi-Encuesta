@@ -1,7 +1,6 @@
-# Política de cookies y almacenamiento — BORRADOR v0.1
+# Política de cookies y almacenamiento
 
-> Borrador para revisión de Katalina; no es asesoría jurídica.
-> Versión: `cookies-v0.1` · Vigente desde: `[fecha]`
+Documento versión 1.0 · Vigente desde el 16 de diciembre de 2026
 
 ## Resumen
 Esta encuesta **no usa cookies de analítica, publicidad ni seguimiento**, y solo carga un script de terceros: el de Cloudflare Turnstile, en la portada de la encuesta y en el acceso de administración. Solo usa almacenamiento técnico necesario para que funcione, por lo que no se muestra un banner de cookies.
@@ -9,7 +8,7 @@ Esta encuesta **no usa cookies de analítica, publicidad ni seguimiento**, y sol
 ## Qué se guarda en tu dispositivo
 | Nombre | Tipo | Para qué | Duración |
 |--------|------|----------|----------|
-| Borrador de respuestas (`sempi-draft-v…`) | `localStorage` | Que no pierdas lo que ya escribiste si recargas | Hasta que envíes, elijas "Empezar de nuevo" o limpies el navegador |
+| Respuestas en curso (`sempi-draft-v…`) | `localStorage` | Que no pierdas lo que ya escribiste si recargas | Hasta que envíes, elijas "Empezar de nuevo" o limpies el navegador |
 | Marca de sesión de envío | `sessionStorage` o cookie técnica | Identificar tu envío en curso | Hasta cerrar la pestaña o enviar |
 | Sesión de administración | Cookie `httpOnly`, `Secure`, `SameSite=Strict` | Solo para la autora; no se crea si participas | ≤ 8 horas |
 
@@ -24,7 +23,3 @@ Limpia los datos del sitio en la configuración de tu navegador, o usa "Empezar 
 
 ## Cambios
 Si algún día se agregara otro tipo de cookie, se actualizará esta política y se pedirá tu consentimiento antes.
-
-## Notas para quien implemente
-- Mantener la promesa: sin analítica de terceros. Las fuentes se sirven desde el propio sitio (Poppins por @fontsource; Broadley Script no se sirve desde servidores externos).
-- Turnstile (Cloudflare) ya está en uso en la portada de la encuesta y en el acceso de administración. Mantener esta sección alineada con esa implementación.

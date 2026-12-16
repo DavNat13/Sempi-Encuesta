@@ -1,7 +1,6 @@
-# Política de privacidad — BORRADOR v0.1
+# Política de privacidad
 
-> Borrador para revisión de Katalina; no es asesoría jurídica. Completar `[campos]` y contrastar con la Ley N° 19.628 y la Ley N° 21.719 antes de publicar.
-> Versión: `privacy-v0.1` · Vigente desde: `[fecha]`
+Documento versión 1.0 · Vigente desde el 16 de diciembre de 2026
 
 ## 1. Quién es responsable
 **Katalina Sandoval Garrido**, estudiante de Diseño Gráfico de Santo Tomás, responsable de esta encuesta desarrollada para su proyecto de título SEMPI. Contacto: `katasandovalgarrido@gmail.com`.
@@ -23,21 +22,21 @@ Exclusivamente para **fines educativos**: analizar cómo las parejas buscan y co
 Por tu **consentimiento**, que das marcando "Acepto participar" y "Soy mayor de 18 años". Puedes retirarlo en cualquier momento.
 
 ## 5. Quién accede
-Solo la responsable. No existe una página pública de resultados. Los resultados del proyecto se presentarán de forma agregada o con citas que no permitan identificarte `[confirmar]`.
+Solo la responsable. No existe una página pública de resultados. Los resultados del proyecto se presentarán de forma agregada o con citas que no permitan identificarte.
 
 ## 6. Dónde se guardan y quién los procesa
 Usamos proveedores técnicos que almacenan datos por cuenta de la responsable:
-- **Vercel**: alojamiento de la página.
-- **Supabase**: base de datos y almacenamiento privado de audios.
+- **Vercel**: alojamiento de la página, en Estados Unidos.
+- **Supabase**: base de datos y almacenamiento privado de audios, en la región de São Paulo, Brasil.
 - **Cloudflare (Turnstile)**: verificación de visitantes en la portada de la encuesta y en el acceso de administración. Procesa un token de verificación. La aplicación no envía tu IP a Cloudflare, pero el widget lo carga tu navegador, que como en cualquier sitio web puede revelar la IP a Cloudflare.
 
-Sus servidores pueden estar **fuera de Chile** (transferencia internacional de datos). Región utilizada: `[región]`. Los datos están protegidos por controles de acceso, cifrado en tránsito y almacenamiento privado (ver Seguridad).
+Por eso tus datos se almacenan **fuera de Chile** (transferencia internacional de datos): la base de datos en Brasil y el sitio en Estados Unidos. Los datos están protegidos por controles de acceso, cifrado en tránsito y almacenamiento privado (ver Seguridad).
 
 ## 7. Cuánto tiempo los conservamos
-Hasta la **aprobación del título más 6 meses** (fecha estimada de borrado: `[fecha]`). Luego se eliminan todos los datos y audios, incluidas las copias de análisis.
+Hasta la **aprobación del título más 6 meses**. Luego se eliminan todos los datos y audios, incluidas las copias de análisis.
 
 ## 8. Tus derechos
-Puedes pedir **acceso** a tus datos, **rectificarlos**, **borrarlos**, **oponerte** a su tratamiento y **recibirlos** en un formato utilizable. Escribe a `katasandovalgarrido@gmail.com` con tu **código de envío**; responderé en un máximo de `[15 días hábiles]`. Si no estás conforme, puedes recurrir a la autoridad de protección de datos que corresponda.
+Puedes pedir **acceso** a tus datos, **rectificarlos**, **borrarlos**, **oponerte** a su tratamiento y **recibirlos** en un formato utilizable. Escribe a `katasandovalgarrido@gmail.com` con tu **código de envío**; responderé en un máximo de **15 días hábiles**. Si no estás conforme, puedes recurrir a la autoridad de protección de datos que corresponda.
 
 ## 9. Menores de edad
 Esta encuesta es **solo para personas mayores de 18 años**. Si crees que respondió un menor, escríbenos y borraremos esos datos.

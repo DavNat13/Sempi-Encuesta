@@ -15,7 +15,7 @@ function nodoDeToken(token: string, clave: number): ReactNode {
   }
   if (token.startsWith("`")) {
     return (
-      <code key={clave} className="rounded bg-lima px-1 text-sm text-marino">
+      <code key={clave} className="rounded bg-periwinkle/15 px-1 text-sm text-marino">
         {token.slice(1, -1)}
       </code>
     );

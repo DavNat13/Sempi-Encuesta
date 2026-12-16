@@ -1,9 +1,10 @@
 // Resumen público de seguridad (basado en docs/08-seguridad.md). Deliberadamente genérico:
 // no describe controles internos, umbrales ni configuraciones que ayuden a un atacante.
-export const CONTENIDO_SEGURIDAD = `# Seguridad · RESUMEN PÚBLICO v0.1
+export const CONTENIDO_SEGURIDAD = `# Seguridad
 
-> Resumen público de las medidas de seguridad de esta encuesta.
-> Versión: \`seguridad-v0.1\` · Vigente desde: \`[fecha]\`
+Documento versión 1.0 · Vigente desde el 16 de diciembre de 2026
+
+Resumen público de las medidas de seguridad de esta encuesta.
 
 ## Cómo protegemos tus respuestas
 - **Acceso restringido.** Las respuestas y los audios solo los puede revisar la responsable del proyecto, con autenticación.

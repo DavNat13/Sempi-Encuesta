@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { type Bloque, parsearMarkdown } from "@/lib/legal/parser";
-import { versionPublica } from "@/lib/legal/publico";
 import { textoInline } from "./inline";
+import { VolverAlInicio } from "./VolverAlInicio";
 
 const TITULOS = {
   1: "mb-6 text-3xl font-bold leading-tight text-marino",
@@ -27,7 +27,7 @@ function renderBloque(bloque: Bloque, clave: number): ReactNode {
       );
     case "cita":
       return (
-        <blockquote key={clave} className="my-5 rounded-lg border-l-4 border-periwinkle bg-lima/40 p-4 text-sm">
+        <blockquote key={clave} className="my-5 rounded-lg border-l-4 border-periwinkle bg-papel p-4 text-sm">
           {textoInline(bloque.texto)}
         </blockquote>
       );
@@ -73,7 +73,13 @@ function renderBloque(bloque: Bloque, clave: number): ReactNode {
 export function DocumentoLegal({ md }: { md: string }) {
   return (
     <main id="main" className="mx-auto max-w-2xl px-5 py-10 sm:py-14">
-      <article>{parsearMarkdown(versionPublica(md)).map(renderBloque)}</article>
+      <div className="mb-8">
+        <VolverAlInicio />
+      </div>
+      <article>{parsearMarkdown(md).map(renderBloque)}</article>
+      <div className="mt-12 border-t-2 border-dashed border-periwinkle pt-6">
+        <VolverAlInicio />
+      </div>
     </main>
   );
 }
