@@ -28,8 +28,14 @@ export function CabeceraSeccion() {
           <path d="m12 19-7-7 7-7" />
         </svg>
       </Link>
-      {/* eslint-disable-next-line @next/next/no-img-element -- GIF animado del logotipo; no pasa por el optimizador */}
-      <img src="/logo-sempi.gif" alt="Sempi, estudio creativo" className="h-[140px] w-auto justify-self-center md:h-[170px]" />
+      <Link
+        href="/"
+        aria-label="Volver al inicio de la encuesta"
+        className={`justify-self-center rounded-md ${FOCO}`}
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element -- GIF animado del logotipo; no pasa por el optimizador */}
+        <img src="/logo-sempi.gif" alt="Sempi, estudio creativo" className="block h-[140px] w-auto md:h-[170px]" />
+      </Link>
       <div className="justify-self-end">
         <BotonCompartirCabecera href={urlPublica(process.env.NEXT_PUBLIC_SITE_URL)} />
       </div>
